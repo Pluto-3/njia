@@ -21,18 +21,18 @@ async def geocode(place: str) -> tuple[float, float]:
         return float(results[0]["lon"]), float(results[0]["lat"])
 
 
-async def _nearest_node(db: AsyncSession, lng: float, lat: float) -> int:
+async def _nearest_vertex(db: AsyncSession, lng: float, lat: float) -> int:
     row = await db.execute(
         text("""
-            SELECT source FROM road_edges
-            ORDER BY geom <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
+            SELECT id FROM ways_vertices_pgr
+            ORDER BY the_geom <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
             LIMIT 1
         """),
         {"lng": lng, "lat": lat},
     )
     result = row.fetchone()
     if not result:
-        raise ValueError("No road network nodes found near coordinates.")
+        raise ValueError("No road network vertices found near coordinates.")
     return result[0]
 
 
@@ -42,18 +42,18 @@ async def _run_dijkstra(
     rows = await db.execute(
         text("""
             SELECT
-                r.id,
-                ST_X(ST_StartPoint(r.geom)) AS lng,
-                ST_Y(ST_StartPoint(r.geom)) AS lat,
-                COALESCE(r.name, 'Unnamed Road') AS name,
-                r.name_sw,
-                r.quality,
-                r.length_m
+                w.gid AS id,
+                ST_X(ST_StartPoint(w.the_geom)) AS lng,
+                ST_Y(ST_StartPoint(w.the_geom)) AS lat,
+                COALESCE(w.name, 'Unnamed Road') AS name,
+                w.name_sw,
+                COALESCE(w.quality, 0.5) AS quality,
+                w.length_m
             FROM pgr_dijkstra(
-                'SELECT id, source, target, cost, reverse_cost FROM road_edges',
+                'SELECT gid AS id, source, target, cost, reverse_cost FROM ways WHERE cost > 0',
                 :start, :end, directed := false
             ) d
-            JOIN road_edges r ON r.id = d.edge
+            JOIN ways w ON w.gid = d.edge
             WHERE d.edge > 0
             ORDER BY d.path_seq
         """),
@@ -65,12 +65,11 @@ async def _run_dijkstra(
 async def compute(
     db: AsyncSession, req: RouteRequest
 ) -> tuple[RouteOption, list[RouteOption]]:
-    # Geocode if string, parse if coordinate string
     origin_lng, origin_lat = await geocode(req.origin)
     dest_lng, dest_lat = await geocode(req.destination)
 
-    start_node = await _nearest_node(db, origin_lng, origin_lat)
-    end_node = await _nearest_node(db, dest_lng, dest_lat)
+    start_node = await _nearest_vertex(db, origin_lng, origin_lat)
+    end_node = await _nearest_vertex(db, dest_lng, dest_lat)
 
     edges = await _run_dijkstra(db, start_node, end_node)
     if not edges:
@@ -93,7 +92,7 @@ async def compute(
         distance_km=round(distance_km, 2),
         optimized_for="time",
     )
-    return primary, []  # alternatives in Sprint 3
+    return primary, []
 
 
 async def get_risks(
@@ -105,7 +104,7 @@ async def get_risks(
     month = departure.month
     points_wkt = ", ".join(
         f"ST_SetSRID(ST_MakePoint({w.lng}, {w.lat}), 4326)"
-        for w in route.waypoints[:50]  # sample first 50 waypoints
+        for w in route.waypoints[:50]
     )
     rows = await db.execute(
         text(f"""
@@ -121,11 +120,7 @@ async def get_risks(
         {"month": month},
     )
     return [
-        RiskFlag(
-            segment=row.name,
-            type=row.risk_type,
-            severity=row.severity,
-        )
+        RiskFlag(segment=row.name, type=row.risk_type, severity=row.severity)
         for row in rows.fetchall()
     ]
 

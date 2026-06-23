@@ -1,4 +1,4 @@
-DB_URL ?= postgresql://njia:njia@localhost:5432/njia
+DB_URL ?= postgresql://njia:njia@localhost:5433/njia
 PBF_DIR := data/raw
 PIPELINE := data/pipeline
 

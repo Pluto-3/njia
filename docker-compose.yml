@@ -1,12 +1,14 @@
 services:
   db:
-    image: postgis/postgis:15-3.4
+    build:
+      context: .
+      dockerfile: Dockerfile.db
     environment:
       POSTGRES_USER: njia
       POSTGRES_PASSWORD: njia
       POSTGRES_DB: njia
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - njia_pgdata:/var/lib/postgresql/data
       - ./data:/docker-entrypoint-initdb.d

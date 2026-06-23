@@ -22,7 +22,7 @@ async def get_for_route(db: AsyncSession, route: RouteOption) -> list[Checkpoint
             WHERE ST_DWithin(
                 location::geography,
                 ST_GeomFromText(:wkt, 4326)::geography,
-                15000  -- within 15km of route line
+                15000
             )
             ORDER BY avg_wait_hours DESC
         """),

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- East Africa freight routing configuration for osm2pgrouting -->
+  <!-- penalty: lower = preferred. Inverse maps to our quality score. -->
+  <type name="highway" id="1">
+    <class name="motorway"     id="101" penalty="1.0"/>
+    <class name="trunk"        id="102" penalty="1.1"/>
+    <class name="primary"      id="103" penalty="1.2"/>
+    <class name="secondary"    id="104" penalty="1.4"/>
+    <class name="tertiary"     id="105" penalty="1.8"/>
+    <class name="unclassified" id="106" penalty="2.5"/>
+    <class name="residential"  id="107" penalty="3.0"/>
+    <class name="service"      id="108" penalty="3.5"/>
+    <class name="track"        id="109" penalty="5.0"/>
+    <class name="road"         id="110" penalty="2.5"/>
+    <!-- Exclude non-freight ways -->
+    <class name="footway"      id="111" penalty="-1.0"/>
+    <class name="cycleway"     id="112" penalty="-1.0"/>
+    <class name="path"         id="113" penalty="-1.0"/>
+    <class name="steps"        id="114" penalty="-1.0"/>
+    <class name="pedestrian"   id="115" penalty="-1.0"/>
+  </type>
+</configuration>
