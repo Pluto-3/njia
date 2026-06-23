@@ -60,10 +60,10 @@ SELECT
     )) AS quality,
 
     -- Split each way into individual vertex-pair segments
-    (seg.geom).geom AS geom
+    seg.geom AS geom
 
 FROM osm_roads r,
-     LATERAL ST_DumpSegments(r.geom) AS seg;
+     LATERAL ST_DumpSegments(r.geom) AS seg(path, geom);
 
 -- Mark zero-quality segments impassable
 UPDATE road_edges SET road_type = 'impassable' WHERE quality = 0.0;
