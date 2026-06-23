@@ -6,7 +6,7 @@ DB_URL="$2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # osm2pgrouting requires OSM XML — use filtered highway XML
-OSM_FILE="${PBF%.pbf}-highways.osm"
+OSM_FILE="$(dirname "$PBF")/east-africa-highways.osm"
 if [[ ! -f "$OSM_FILE" ]]; then
     echo "Highway OSM XML not found: $OSM_FILE"
     echo "Run 'make filter' first (step 02b)."
