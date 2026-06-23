@@ -2,23 +2,25 @@ DB_URL ?= postgresql://njia:njia@localhost:5433/njia
 PBF_DIR := data/raw
 PIPELINE := data/pipeline
 
-.PHONY: help setup db-up db-down pipeline download merge load classify topology seed
+.PHONY: help setup db-up db-down pipeline download merge filter load classify topology seed verify
 
 help:
 	@echo "Njia pipeline commands:"
-	@echo "  make setup      Install system dependencies (osm2pgsql, osmium-tool)"
-	@echo "  make db-up      Start PostGIS container"
-	@echo "  make db-down    Stop PostGIS container"
-	@echo "  make pipeline   Run full OSM pipeline (download → load → classify → topology → seed)"
+	@echo "  make setup      Install system dependencies (osm2pgrouting, osmium-tool)"
+	@echo "  make db-up      Start PostGIS+pgRouting container"
+	@echo "  make db-down    Stop container"
+	@echo "  make pipeline   Run full pipeline (download → merge → filter → load → classify → topology → seed)"
 	@echo "  make download   Download TZ/KE/UG PBF extracts from Geofabrik"
-	@echo "  make merge      Merge country PBFs into single east-africa.osm.pbf"
-	@echo "  make load       Load merged PBF into PostGIS via osm2pgsql"
-	@echo "  make classify   Apply road quality scores from OSM tags"
-	@echo "  make topology   Build pgRouting topology on road_edges"
+	@echo "  make merge      Merge country PBFs into east-africa.osm.pbf"
+	@echo "  make filter     Extract highways only, convert to OSM XML for osm2pgrouting"
+	@echo "  make load       Load highway XML into PostGIS via osm2pgrouting"
+	@echo "  make classify   Apply quality scores from OSM class_id"
+	@echo "  make topology   Add indexes, verify connectivity"
 	@echo "  make seed       Insert known checkpoints and risk zones"
+	@echo "  make verify     Run test route query (Dar → Dodoma)"
 
 setup:
-	sudo apt-get install -y osm2pgsql osmium-tool
+	sudo apt-get install -y osm2pgrouting osmium-tool
 
 db-up:
 	docker compose up -d db
@@ -29,7 +31,7 @@ db-up:
 db-down:
 	docker compose down
 
-pipeline: download merge load classify topology seed
+pipeline: download merge filter load classify topology seed
 	@echo "Pipeline complete. Road network is queryable."
 
 download:
@@ -38,6 +40,9 @@ download:
 
 merge:
 	bash $(PIPELINE)/02_merge.sh $(PBF_DIR)
+
+filter:
+	bash $(PIPELINE)/02b_filter.sh $(PBF_DIR)
 
 load:
 	bash $(PIPELINE)/03_load.sh $(PBF_DIR)/east-africa.osm.pbf "$(DB_URL)"
@@ -51,3 +56,6 @@ topology:
 seed:
 	psql "$(DB_URL)" -f data/seed/checkpoints.sql
 	psql "$(DB_URL)" -f data/seed/risk_zones.sql
+
+verify:
+	psql "$(DB_URL)" -f $(PIPELINE)/verify.sql
