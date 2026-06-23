@@ -1,55 +1,78 @@
--- Add Njia quality scores to the ways table created by osm2pgrouting
--- ways table already has: gid, name, source, target, cost, reverse_cost, the_geom, length_m, class_id
+-- Populate road_edges from osm_roads using ST_DumpSegments.
+-- ST_DumpSegments splits each way linestring into individual vertex-pair
+-- segments. Each segment's endpoints are exact OSM node coordinates, so
+-- ways sharing an OSM node produce segments with identical endpoint
+-- coordinates — pgr_createTopology connects them without gaps.
 
--- Add our columns
-ALTER TABLE ways
-    ADD COLUMN IF NOT EXISTS quality    NUMERIC(3,2),
-    ADD COLUMN IF NOT EXISTS road_type  TEXT,
-    ADD COLUMN IF NOT EXISTS name_sw    TEXT;
+TRUNCATE road_edges;
 
--- Map osm2pgrouting class_id to quality score and road_type
--- class_ids match mapconfig.xml
-UPDATE ways SET
-    road_type = CASE class_id
-        WHEN 101 THEN 'tarmac'
-        WHEN 102 THEN 'tarmac'
-        WHEN 103 THEN 'tarmac'
-        WHEN 104 THEN 'tarmac'
-        WHEN 105 THEN 'tarmac'
-        WHEN 106 THEN 'murram'
-        WHEN 107 THEN 'murram'
-        WHEN 108 THEN 'murram'
-        WHEN 109 THEN 'seasonal'
-        WHEN 110 THEN 'murram'
+INSERT INTO road_edges (osm_id, name, name_sw, road_type, quality, geom)
+SELECT
+    r.osm_id,
+    r.name,
+    r.name_sw,
+
+    -- Road type from highway class + surface tags
+    CASE
+        WHEN r.surface IN ('asphalt', 'paved', 'concrete')   THEN 'tarmac'
+        WHEN r.surface IN ('gravel', 'compacted')             THEN 'murram'
+        WHEN r.surface IN ('dirt', 'earth', 'mud', 'sand')   THEN 'seasonal'
+        WHEN r.highway IN ('motorway', 'trunk', 'primary')   THEN 'tarmac'
+        WHEN r.highway = 'secondary'                          THEN 'tarmac'
+        WHEN r.highway = 'tertiary'                           THEN 'tarmac'
         ELSE 'murram'
-    END,
-    quality = CASE class_id
-        WHEN 101 THEN 1.00
-        WHEN 102 THEN 0.95
-        WHEN 103 THEN 0.85
-        WHEN 104 THEN 0.75
-        WHEN 105 THEN 0.60
-        WHEN 106 THEN 0.45
-        WHEN 107 THEN 0.40
-        WHEN 108 THEN 0.35
-        WHEN 109 THEN 0.20
-        WHEN 110 THEN 0.40
-        ELSE 0.35
-    END;
+    END AS road_type,
 
--- Override cost with quality-weighted cost (length / quality = higher cost for bad roads)
-UPDATE ways
-SET
-    cost         = length_m / GREATEST(quality, 0.01),
-    reverse_cost = CASE WHEN reverse_cost < 0 THEN -1
-                        ELSE length_m / GREATEST(quality, 0.01)
-                   END;
+    -- Quality score from highway class + surface + smoothness
+    GREATEST(0.0, LEAST(1.0,
+        CASE r.highway
+            WHEN 'motorway'      THEN 1.00
+            WHEN 'trunk'         THEN 0.95
+            WHEN 'primary'       THEN 0.85
+            WHEN 'secondary'     THEN 0.75
+            WHEN 'tertiary'      THEN 0.60
+            WHEN 'unclassified'  THEN 0.45
+            ELSE 0.35
+        END
+        + CASE r.surface
+            WHEN 'asphalt'    THEN  0.10
+            WHEN 'paved'      THEN  0.10
+            WHEN 'concrete'   THEN  0.08
+            WHEN 'gravel'     THEN  0.00
+            WHEN 'compacted'  THEN -0.05
+            WHEN 'dirt'       THEN -0.15
+            WHEN 'earth'      THEN -0.15
+            WHEN 'mud'        THEN -0.30
+            WHEN 'sand'       THEN -0.20
+            ELSE 0.00
+        END
+        + CASE r.smoothness
+            WHEN 'excellent'       THEN  0.05
+            WHEN 'good'            THEN  0.02
+            WHEN 'intermediate'    THEN  0.00
+            WHEN 'bad'             THEN -0.10
+            WHEN 'very_bad'        THEN -0.20
+            WHEN 'horrible'        THEN -0.30
+            WHEN 'very_horrible'   THEN -0.40
+            WHEN 'impassable'      THEN -1.00
+            ELSE 0.00
+        END
+    )) AS quality,
 
-ANALYZE ways;
+    -- Split each way into individual vertex-pair segments
+    (seg.geom).geom AS geom
+
+FROM osm_roads r,
+     LATERAL ST_DumpSegments(r.geom) AS seg;
+
+-- Mark zero-quality segments impassable
+UPDATE road_edges SET road_type = 'impassable' WHERE quality = 0.0;
+
+ANALYZE road_edges;
 
 SELECT road_type, COUNT(*) AS segments,
        ROUND(AVG(quality)::numeric, 3) AS avg_quality,
        ROUND((SUM(length_m)/1000)::numeric) AS total_km
-FROM ways
+FROM road_edges
 GROUP BY road_type
 ORDER BY avg_quality DESC;
