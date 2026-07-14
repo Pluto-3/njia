@@ -28,10 +28,15 @@ VALUES
  ST_SetSRID(ST_MakePoint(30.7833, -2.3667), 4326), 12.0,
  'Single-lane bridge; major bottleneck on Dar-Kigali corridor. Up to 48hr in peak.'),
 
--- Tanzania → Zambia (Kasumulu)
+-- Tanzania → Malawi (Kasumulu)
 ('Kasumulu / Songwe', 'Mpaka wa Kasumulu', 'TZ', 'MW',
  ST_SetSRID(ST_MakePoint(33.9306, -9.5708), 4326), 14.0,
- 'TZ-Malawi/Zambia crossing on TANZAM Highway. COMESA paperwork intensive.'),
+ 'TZ-Malawi crossing near Mbeya. COMESA paperwork intensive.'),
+
+-- Tanzania → Zambia (Tunduma / Nakonde)
+('Tunduma / Nakonde', 'Mpaka wa Tunduma',     'TZ', 'ZM',
+ ST_SetSRID(ST_MakePoint(32.7658, -9.2975), 4326), 14.0,
+ 'Main TZ-Zambia crossing on TANZAM Highway. Serves Dar-Lusaka corridor. SADC/COMESA paperwork, heavy freight truck queues.'),
 
 -- Kenya → Uganda
 ('Malaba', 'Mpaka wa Malaba',              'KE', 'UG',
