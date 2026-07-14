@@ -37,3 +37,21 @@ CREATE TABLE IF NOT EXISTS risk_zones (
     active_months INT[],  -- e.g. {3,4,5} for Mar-May
     geom        GEOMETRY(Polygon, 4326)
 );
+
+-- API keys (hashed at rest — see data/pipeline/create_api_key.py for issuance)
+CREATE TABLE IF NOT EXISTS api_keys (
+    id          SERIAL PRIMARY KEY,
+    key_hash    TEXT UNIQUE NOT NULL,
+    tier        TEXT NOT NULL CHECK (tier IN ('free', 'paid')),
+    active      BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Per-request usage log — doubles as rate-limit counter and billing/analytics source
+CREATE TABLE IF NOT EXISTS api_usage (
+    id          BIGSERIAL PRIMARY KEY,
+    api_key_id  INT NOT NULL REFERENCES api_keys(id),
+    called_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_api_usage_key_date ON api_usage(api_key_id, called_at);

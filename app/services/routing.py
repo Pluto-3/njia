@@ -1,5 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import text
+from sqlalchemy import text, bindparam, BigInteger
 from app.schemas.route import RouteRequest, RouteOption, Waypoint, RiskFlag, SeasonInfo
 from datetime import date
 import httpx
@@ -24,7 +24,7 @@ async def geocode(place: str) -> tuple[float, float]:
 async def _nearest_vertex(db: AsyncSession, lng: float, lat: float) -> int:
     row = await db.execute(
         text("""
-            SELECT id FROM ways_vertices_pgr
+            SELECT id FROM road_edges_vertices_pgr
             ORDER BY the_geom <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
             LIMIT 1
         """),
@@ -42,21 +42,24 @@ async def _run_dijkstra(
     rows = await db.execute(
         text("""
             SELECT
-                w.gid AS id,
-                ST_X(ST_StartPoint(w.the_geom)) AS lng,
-                ST_Y(ST_StartPoint(w.the_geom)) AS lat,
+                w.id AS id,
+                ST_X(ST_StartPoint(w.geom)) AS lng,
+                ST_Y(ST_StartPoint(w.geom)) AS lat,
                 COALESCE(w.name, 'Unnamed Road') AS name,
                 w.name_sw,
                 COALESCE(w.quality, 0.5) AS quality,
                 w.length_m
             FROM pgr_dijkstra(
-                'SELECT gid AS id, source, target, cost, reverse_cost FROM ways WHERE cost > 0',
+                'SELECT id, source, target, cost, reverse_cost FROM road_edges WHERE cost > 0',
                 :start, :end, directed := false
             ) d
-            JOIN ways w ON w.gid = d.edge
+            JOIN road_edges w ON w.id = d.edge
             WHERE d.edge > 0
             ORDER BY d.path_seq
-        """),
+        """).bindparams(
+            bindparam("start", type_=BigInteger),
+            bindparam("end", type_=BigInteger),
+        ),
         {"start": start_node, "end": end_node},
     )
     return [dict(row._mapping) for row in rows.fetchall()]
