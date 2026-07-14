@@ -37,10 +37,31 @@ async def _nearest_vertex(db: AsyncSession, lng: float, lat: float) -> int:
 
 
 async def _run_dijkstra(
-    db: AsyncSession, start_node: int, end_node: int
+    db: AsyncSession,
+    start_node: int,
+    end_node: int,
+    origin_lng: float,
+    origin_lat: float,
+    dest_lng: float,
+    dest_lat: float,
 ) -> list[dict]:
+    # pgr_dijkstra's edges_sql loads its ENTIRE result set into memory to build
+    # the routing graph — with no bounding box, that's all 19.9M rows on every
+    # call (~40s, and enough to get the query OOM-killed under test). Scoping
+    # to a padded envelope around origin/destination keeps it to the relevant
+    # region. Padding is a heuristic (25% of the leg's span, 1 degree minimum
+    # ~111km) to allow for real detours around lakes/parks/missing roads —
+    # may need tuning against real corridors.
+    padding = max(1.0, 0.25 * max(abs(dest_lng - origin_lng), abs(dest_lat - origin_lat)))
+    min_lng, max_lng = sorted((origin_lng, dest_lng))
+    min_lat, max_lat = sorted((origin_lat, dest_lat))
+    envelope = (
+        f"ST_MakeEnvelope({min_lng - padding}, {min_lat - padding}, "
+        f"{max_lng + padding}, {max_lat + padding}, 4326)"
+    )
+
     rows = await db.execute(
-        text("""
+        text(f"""
             SELECT
                 w.id AS id,
                 ST_X(ST_StartPoint(w.geom)) AS lng,
@@ -50,7 +71,8 @@ async def _run_dijkstra(
                 COALESCE(w.quality, 0.5) AS quality,
                 w.length_m
             FROM pgr_dijkstra(
-                'SELECT id, source, target, cost, reverse_cost FROM road_edges WHERE cost > 0',
+                'SELECT id, source, target, cost, reverse_cost FROM road_edges
+                 WHERE cost > 0 AND geom && {envelope}',
                 :start, :end, directed := false
             ) d
             JOIN road_edges w ON w.id = d.edge
@@ -74,7 +96,9 @@ async def compute(
     start_node = await _nearest_vertex(db, origin_lng, origin_lat)
     end_node = await _nearest_vertex(db, dest_lng, dest_lat)
 
-    edges = await _run_dijkstra(db, start_node, end_node)
+    edges = await _run_dijkstra(
+        db, start_node, end_node, origin_lng, origin_lat, dest_lng, dest_lat
+    )
     if not edges:
         raise ValueError("No route found between the given points.")
 
