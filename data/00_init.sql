@@ -55,3 +55,13 @@ CREATE TABLE IF NOT EXISTS api_usage (
 );
 
 CREATE INDEX IF NOT EXISTS idx_api_usage_key_date ON api_usage(api_key_id, called_at);
+
+-- Tarmac-only vertex set, precomputed once (not per-request) so routing can
+-- snap onto the fast tarmac backbone without scanning all of road_edges.
+-- Populated by data/pipeline/06_tarmac_vertices.sql after topology is built.
+CREATE TABLE IF NOT EXISTS tarmac_vertices (
+    id       BIGINT PRIMARY KEY,
+    the_geom GEOMETRY(Point, 4326)
+);
+
+CREATE INDEX IF NOT EXISTS idx_tarmac_vertices_geom ON tarmac_vertices USING GIST(the_geom);

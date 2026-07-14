@@ -21,10 +21,18 @@ async def geocode(place: str) -> tuple[float, float]:
         return float(results[0]["lon"]), float(results[0]["lat"])
 
 
-async def _nearest_vertex(db: AsyncSession, lng: float, lat: float) -> int:
+async def _nearest_vertex(
+    db: AsyncSession, lng: float, lat: float, tarmac_only: bool = False
+) -> tuple[int, float, float]:
+    # tarmac_vertices is precomputed (data/pipeline/06_tarmac_vertices.sql) —
+    # only ~13.4% of vertices touch a tarmac edge, so this table lets the
+    # hierarchical router snap onto the fast backbone without scanning
+    # road_edges_vertices_pgr and filtering per request.
+    table = "tarmac_vertices" if tarmac_only else "road_edges_vertices_pgr"
     row = await db.execute(
-        text("""
-            SELECT id FROM road_edges_vertices_pgr
+        text(f"""
+            SELECT id, ST_X(the_geom) AS lng, ST_Y(the_geom) AS lat
+            FROM {table}
             ORDER BY the_geom <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
             LIMIT 1
         """),
@@ -33,7 +41,7 @@ async def _nearest_vertex(db: AsyncSession, lng: float, lat: float) -> int:
     result = row.fetchone()
     if not result:
         raise ValueError("No road network vertices found near coordinates.")
-    return result[0]
+    return result.id, result.lng, result.lat
 
 
 async def _run_dijkstra(
@@ -44,21 +52,30 @@ async def _run_dijkstra(
     origin_lat: float,
     dest_lng: float,
     dest_lat: float,
+    road_type: str | None = None,
+    min_padding: float = 1.0,
 ) -> list[dict]:
     # pgr_dijkstra's edges_sql loads its ENTIRE result set into memory to build
     # the routing graph — with no bounding box, that's all 19.9M rows on every
     # call (~40s, and enough to get the query OOM-killed under test). Scoping
     # to a padded envelope around origin/destination keeps it to the relevant
-    # region. Padding is a heuristic (25% of the leg's span, 1 degree minimum
-    # ~111km) to allow for real detours around lakes/parks/missing roads —
-    # may need tuning against real corridors.
-    padding = max(1.0, 0.25 * max(abs(dest_lng - origin_lng), abs(dest_lat - origin_lat)))
+    # region. Padding is a heuristic (25% of the leg's span, min_padding floor)
+    # to allow for real detours around lakes/parks/missing roads — may need
+    # tuning against real corridors. min_padding is lower for short local legs
+    # (hierarchical routing) than the long-haul default, since a 1-degree floor
+    # would blow up what's meant to be a small last-mile hop.
+    padding = max(min_padding, 0.25 * max(abs(dest_lng - origin_lng), abs(dest_lat - origin_lat)))
     min_lng, max_lng = sorted((origin_lng, dest_lng))
     min_lat, max_lat = sorted((origin_lat, dest_lat))
     envelope = (
         f"ST_MakeEnvelope({min_lng - padding}, {min_lat - padding}, "
         f"{max_lng + padding}, {max_lat + padding}, 4326)"
     )
+    # road_type is only ever passed as a hardcoded literal from within this
+    # module (e.g. "tarmac"), never user input — safe to interpolate directly.
+    # Quotes are doubled ('' not ") since this sits inside pgr_dijkstra's own
+    # single-quoted edges_sql string argument, not the outer query.
+    type_filter = f"AND road_type = ''{road_type}''" if road_type else ""
 
     rows = await db.execute(
         text(f"""
@@ -72,7 +89,7 @@ async def _run_dijkstra(
                 w.length_m
             FROM pgr_dijkstra(
                 'SELECT id, source, target, cost, reverse_cost FROM road_edges
-                 WHERE cost > 0 AND geom && {envelope}',
+                 WHERE cost > 0 {type_filter} AND geom && {envelope}',
                 :start, :end, directed := false
             ) d
             JOIN road_edges w ON w.id = d.edge
@@ -87,18 +104,75 @@ async def _run_dijkstra(
     return [dict(row._mapping) for row in rows.fetchall()]
 
 
+async def _try_hierarchical_route(
+    db: AsyncSession,
+    start_node: int,
+    start_lng: float,
+    start_lat: float,
+    end_node: int,
+    end_lng: float,
+    end_lat: float,
+) -> list[dict]:
+    """Fast path: local leg(s) onto the tarmac backbone + a tarmac-only
+    long-haul leg. Returns [] on any failure so compute() can fall back to
+    the slower but proven full-graph search."""
+    try:
+        tarmac_start, ts_lng, ts_lat = await _nearest_vertex(
+            db, start_lng, start_lat, tarmac_only=True
+        )
+        tarmac_end, te_lng, te_lat = await _nearest_vertex(
+            db, end_lng, end_lat, tarmac_only=True
+        )
+    except ValueError:
+        return []
+
+    edges: list[dict] = []
+
+    if start_node != tarmac_start:
+        leg = await _run_dijkstra(
+            db, start_node, tarmac_start, start_lng, start_lat, ts_lng, ts_lat,
+            min_padding=0.2,
+        )
+        if not leg:
+            return []
+        edges.extend(leg)
+
+    highway = await _run_dijkstra(
+        db, tarmac_start, tarmac_end, ts_lng, ts_lat, te_lng, te_lat,
+        road_type="tarmac",
+    )
+    if not highway:
+        return []
+    edges.extend(highway)
+
+    if end_node != tarmac_end:
+        leg = await _run_dijkstra(
+            db, tarmac_end, end_node, te_lng, te_lat, end_lng, end_lat,
+            min_padding=0.2,
+        )
+        if not leg:
+            return []
+        edges.extend(leg)
+
+    return edges
+
+
 async def compute(
     db: AsyncSession, req: RouteRequest
 ) -> tuple[RouteOption, list[RouteOption]]:
     origin_lng, origin_lat = await geocode(req.origin)
     dest_lng, dest_lat = await geocode(req.destination)
 
-    start_node = await _nearest_vertex(db, origin_lng, origin_lat)
-    end_node = await _nearest_vertex(db, dest_lng, dest_lat)
+    start_node, start_lng, start_lat = await _nearest_vertex(db, origin_lng, origin_lat)
+    end_node, end_lng, end_lat = await _nearest_vertex(db, dest_lng, dest_lat)
 
-    edges = await _run_dijkstra(
-        db, start_node, end_node, origin_lng, origin_lat, dest_lng, dest_lat
+    edges = await _try_hierarchical_route(
+        db, start_node, start_lng, start_lat, end_node, end_lng, end_lat
     )
+    if not edges:
+        edges = await _run_dijkstra(
+            db, start_node, end_node, origin_lng, origin_lat, dest_lng, dest_lat
+        )
     if not edges:
         raise ValueError("No route found between the given points.")
 

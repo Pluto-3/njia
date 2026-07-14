@@ -2,7 +2,7 @@ DB_URL ?= postgresql://njia:njia@localhost:5433/njia
 PBF_DIR := data/raw
 PIPELINE := data/pipeline
 
-.PHONY: help setup db-up db-down pipeline download merge filter load classify topology seed verify
+.PHONY: help setup db-up db-down pipeline download merge filter load classify topology tarmac-vertices seed verify
 
 help:
 	@echo "Njia pipeline commands:"
@@ -16,6 +16,7 @@ help:
 	@echo "  make load       Load highway XML into PostGIS via osm2pgrouting"
 	@echo "  make classify   Apply quality scores from OSM class_id"
 	@echo "  make topology   Add indexes, verify connectivity"
+	@echo "  make tarmac-vertices  Precompute tarmac-only vertex set for fast routing"
 	@echo "  make seed       Insert known checkpoints and risk zones"
 	@echo "  make verify     Run test route query (Dar → Dodoma)"
 
@@ -31,7 +32,7 @@ db-up:
 db-down:
 	docker compose down
 
-pipeline: download merge filter load classify topology seed
+pipeline: download merge filter load classify topology tarmac-vertices seed
 	@echo "Pipeline complete. Road network is queryable."
 
 download:
@@ -52,6 +53,9 @@ classify:
 
 topology:
 	psql "$(DB_URL)" -f $(PIPELINE)/05_topology.sql
+
+tarmac-vertices:
+	psql "$(DB_URL)" -f $(PIPELINE)/06_tarmac_vertices.sql
 
 seed:
 	psql "$(DB_URL)" -f data/seed/checkpoints.sql
