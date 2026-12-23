@@ -1,6 +1,6 @@
 # OSRM migration — replace pgRouting path-finding to hit the SRS's <800ms target
 
-**Planned 2026-07-14, for a future session — not yet executed.**
+**Done 2026-12-23. See `osrm_results.md` for what was built and measured.**
 
 ## Context
 

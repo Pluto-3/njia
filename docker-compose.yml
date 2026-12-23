@@ -13,5 +13,14 @@ services:
       - njia_pgdata:/var/lib/postgresql/data
       - ./data:/docker-entrypoint-initdb.d
 
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld /data/east-africa.osrm
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - ./data/raw/osrm:/data:ro
+    mem_limit: 3g
+
 volumes:
   njia_pgdata:

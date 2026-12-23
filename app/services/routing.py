@@ -1,8 +1,13 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text, bindparam, BigInteger
+from app.core.config import settings
 from app.schemas.route import RouteRequest, RouteOption, Waypoint, RiskFlag, SeasonInfo
+from app.services import osrm
 from datetime import date
+import logging
 import httpx
+
+logger = logging.getLogger(__name__)
 
 
 async def geocode(place: str) -> tuple[float, float]:
@@ -157,12 +162,9 @@ async def _try_hierarchical_route(
     return edges
 
 
-async def compute(
-    db: AsyncSession, req: RouteRequest
-) -> tuple[RouteOption, list[RouteOption]]:
-    origin_lng, origin_lat = await geocode(req.origin)
-    dest_lng, dest_lat = await geocode(req.destination)
-
+async def _pgrouting_route(
+    db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float
+) -> list[dict]:
     start_node, start_lng, start_lat = await _nearest_vertex(db, origin_lng, origin_lat)
     end_node, end_lng, end_lat = await _nearest_vertex(db, dest_lng, dest_lat)
 
@@ -173,6 +175,27 @@ async def compute(
         edges = await _run_dijkstra(
             db, start_node, end_node, origin_lng, origin_lat, dest_lng, dest_lat
         )
+    return edges
+
+
+async def find_edges(
+    db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float
+) -> list[dict]:
+    if settings.ROUTING_ENGINE == "osrm":
+        try:
+            return await osrm.route(origin_lng, origin_lat, dest_lng, dest_lat)
+        except osrm.OsrmUnavailable as e:
+            logger.warning("OSRM unavailable, using pgRouting: %s", e)
+    return await _pgrouting_route(db, origin_lng, origin_lat, dest_lng, dest_lat)
+
+
+async def compute(
+    db: AsyncSession, req: RouteRequest
+) -> tuple[RouteOption, list[RouteOption]]:
+    origin_lng, origin_lat = await geocode(req.origin)
+    dest_lng, dest_lat = await geocode(req.destination)
+
+    edges = await find_edges(db, origin_lng, origin_lat, dest_lng, dest_lat)
     if not edges:
         raise ValueError("No route found between the given points.")
 

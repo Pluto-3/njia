@@ -1,9 +1,14 @@
+from typing import Literal
+
 from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     DATABASE_URL: str
+    ROUTING_ENGINE: Literal["pgrouting", "osrm"] = "pgrouting"
+    OSRM_URL: str = "http://localhost:5001"
+    OSRM_TIMEOUT_SECONDS: float = 3.0
     API_KEY_HEADER: str = "Authorization"
     FREE_TIER_DAILY_LIMIT: int = 100
     PAID_TIER_DAILY_LIMIT: int = 10000
