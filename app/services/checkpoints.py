@@ -1,15 +1,16 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text
 from app.schemas.route import RouteOption, Checkpoint
+from app.services.geo import route_wkt
 
 
 async def get_for_route(db: AsyncSession, route: RouteOption) -> list[Checkpoint]:
     if not route.waypoints:
         return []
 
-    # Build a linestring from route waypoints for spatial proximity check
-    coords = ", ".join(f"{w.lng} {w.lat}" for w in route.waypoints)
-    linestring_wkt = f"LINESTRING({coords})"
+    # route_wkt yields a POINT for a one-waypoint route: a one-point
+    # LINESTRING is invalid geometry and PostGIS errors on it.
+    linestring_wkt = route_wkt((w.lng, w.lat) for w in route.waypoints)
 
     rows = await db.execute(
         text("""

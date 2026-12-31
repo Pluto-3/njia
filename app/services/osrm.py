@@ -3,7 +3,6 @@ import httpx
 from app.core.config import settings
 
 RATE = 22
-MAX_SNAP_M = 50_000
 
 
 class OsrmUnavailable(Exception):
@@ -59,6 +58,6 @@ async def route(origin_lng: float, origin_lat: float, dest_lng: float, dest_lat:
         edges = to_edges(body["routes"][0])
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as e:
         raise OsrmUnavailable(repr(e)) from e
-    if max(snaps) > MAX_SNAP_M:
+    if max(snaps) > settings.MAX_SNAP_KM * 1000:
         raise ValueError("Origin or destination is too far from the road network.")
     return edges
