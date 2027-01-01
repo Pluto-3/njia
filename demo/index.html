@@ -9,11 +9,11 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8eaee);--muted:light-dark(#5b636e,#9aa3ad);--line:light-dark(#dfe3e8,#2a3038);--panel:light-dark(#f5f7f9,#161a21);--accent:#0a5cff;--good:#00a05a;--mid:#ffb400;--bad:#e6261f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh}
 header{padding:14px 18px;border-bottom:1px solid var(--line)}
 h1{font-size:22px;line-height:1.1;margin:0}
 header p{margin:4px 0 0;color:var(--muted);font-size:14px}
-main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);height:calc(100dvh - 70px)}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);min-height:0}
 aside{padding:16px 18px;overflow-y:auto;border-right:1px solid var(--line);background:var(--panel)}
 #map{height:100%;min-height:420px}
 form{display:grid;gap:10px}
@@ -23,7 +23,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
-#msg{margin-top:14px;padding:10px 12px;border-radius:8px;display:none;font-size:15px}
+#msg{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:15px}#msg:empty{padding:0}
 #msg.err{display:block;background:light-dark(#fde8e7,#3a1614);color:light-dark(#8a1410,#ffb3ad)}
 #msg.info{display:block;background:light-dark(#e8f0ff,#12203d)}
 #out{margin-top:14px;display:none}
@@ -34,8 +34,9 @@ button:disabled{opacity:.6;cursor:wait}
 h2{font-size:15px;margin:16px 0 6px}
 ul{margin:0;padding-left:18px;font-size:14px}
 .key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
 .key i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);height:auto}aside{border-right:0;border-bottom:1px solid var(--line)}#map{height:70vh}}
+@media(max-width:760px){body{display:block;height:auto}main{grid-template-columns:minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid var(--line)}#map{height:70vh}}
 </style>
 </head>
 <body>
@@ -57,18 +58,19 @@ ul{margin:0;padding-left:18px;font-size:14px}
       <label>Language
         <select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
       </label>
-      <label>API key <input id="key" type="password" required autocomplete="off" placeholder="Issued with create_api_key.py"></label>
+      <label>API key <input id="key" type="password" required autocomplete="new-password" placeholder="Issued with create_api_key.py"></label>
       <button id="go" type="submit">Find route</button>
     </form>
-    <div id="msg" role="status"></div>
+    <div id="msg" aria-live="polite"></div>
     <div id="out">
       <div class="figs" id="figs"></div>
-      <div class="key"><span><i style="background:var(--good)"></i>Good road</span><span><i style="background:var(--mid)"></i>Fair</span><span><i style="background:var(--bad)"></i>Poor</span></div>
+      <div class="key"><span><i style="background:var(--good)"></i>Good road (0.75 and up)</span><span><i style="background:var(--mid)"></i>Fair (0.5 to 0.75, or unknown)</span><span><i style="background:var(--bad)"></i>Poor (under 0.5)</span></div>
+      <p class="note">The line joins the start of each road segment, so it stops just short of the destination.</p>
       <h2>Checkpoints</h2><ul id="cps"></ul>
       <h2>Risks</h2><ul id="risks"></ul>
     </div>
   </aside>
-  <div id="map" aria-label="Route map"></div>
+  <div id="map" role="region" aria-label="Route map"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
@@ -81,20 +83,32 @@ ul{margin:0;padding-left:18px;font-size:14px}
   const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   $('departure_date').value = today.toISOString().slice(0, 10);
 
-  const map = L.map('map').setView([-3.5, 35.5], 6);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(map);
-  const layer = L.layerGroup().addTo(map);
+  // If the map library didn't load (offline, blocked, integrity mismatch) the
+  // form still works and shows the figures; only the drawing is skipped.
+  let map = null, layer = null;
+  if (typeof L !== 'undefined') {
+    map = L.map('map').setView([-3.5, 35.5], 6);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  } else {
+    show('err', 'The map library did not load, so routes show as figures only. Check internet access.');
+  }
+  const clearMap = () => { if (layer) layer.clearLayers(); };
 
   // Same thresholds as the key under the figures.
   const band = q => q >= 0.75 ? '#00a05a' : q >= 0.5 ? '#ffb400' : '#e6261f';
 
-  function show(kind, text) { const m = $('msg'); m.className = kind; m.textContent = text; }
+  function show(kind, text) {
+    const m = $('msg'); m.className = kind; m.textContent = text;
+    m.setAttribute('aria-live', kind === 'err' ? 'assertive' : 'polite');
+  }
 
   // Consecutive waypoints of the same quality band become one polyline, so a
   // route of thousands of segments draws as a handful of layers.
   function drawRoute(wps) {
+    if (!layer || !wps.length) return;
     let run = [], cur = null;
     const flush = () => { if (run.length > 1) L.polyline(run, {color: cur, weight: 5, opacity: .9}).addTo(layer); };
     for (const w of wps) {
@@ -110,9 +124,9 @@ ul{margin:0;padding-left:18px;font-size:14px}
   }
 
   function render(d) {
-    layer.clearLayers();
+    clearMap();
     drawRoute(d.route.waypoints);
-    for (const c of d.checkpoints) {
+    if (layer) for (const c of d.checkpoints) {
       L.circleMarker([c.lat, c.lng], {radius: 7, color: '#111418', weight: 2, fillColor: '#ffb400', fillOpacity: 1})
         .bindTooltip(`${esc(c.name)}: about ${esc(c.avg_wait_hours)} h wait`).addTo(layer);
     }
@@ -131,13 +145,15 @@ ul{margin:0;padding-left:18px;font-size:14px}
       : '<li>None flagged for this month</li>';
     $('out').style.display = 'block';
     show('info', `${d.season.name}: ${d.season.risk_level} seasonal risk.`);
+    if (map && window.matchMedia('(max-width: 760px)').matches) $('map').scrollIntoView({behavior: 'smooth'});
   }
 
   // FastAPI returns detail as a string (our own 422/503/401) or as a list of
   // validation errors.
   function errorText(status, body) {
     const d = body && body.detail;
-    const text = Array.isArray(d) ? d.map(x => x.msg).join('. ') : d;
+    const field = x => { const f = Array.isArray(x.loc) ? x.loc.at(-1) : null; return f && f !== 'body' ? `${String(f).replaceAll('_', ' ')}: ` : ''; };
+    const text = Array.isArray(d) ? d.map(x => field(x) + (x.msg ?? '')).filter(Boolean).join('. ') : d;
     if (status === 401) return text || 'That API key was not accepted.';
     if (status === 429) return text || 'This key has used its requests for today.';
     if (status === 503) return text || 'A service Njia depends on is down. Try again shortly.';
@@ -153,20 +169,30 @@ ul{margin:0;padding-left:18px;font-size:14px}
       departure_date: $('departure_date').value, truck_class: $('truck_class').value,
       language: $('language').value,
     };
+    const done = () => { go.disabled = false; go.textContent = 'Find route'; };
+    let r;
     try {
-      const r = await fetch('/v1/route', {
+      r = await fetch('/v1/route', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${$('key').value.trim()}`},
         body: JSON.stringify(body),
       });
-      let data = null; try { data = await r.json(); } catch {}
-      if (!r.ok) { layer.clearLayers(); show('err', errorText(r.status, data)); return; }
-      render(data);
     } catch (err) {
-      show('err', 'Could not reach the Njia API. Is it running?');
-    } finally {
-      go.disabled = false; go.textContent = 'Find route';
+      // fetch also throws here for a key with characters a header can't carry
+      clearMap(); done();
+      show('err', err instanceof TypeError && /header/i.test(err.message)
+        ? 'That API key has characters that can\'t be sent. Check it and try again.'
+        : 'Could not reach the Njia API. Is it running?');
+      return;
     }
+    let data = null; try { data = await r.json(); } catch {}
+    done();
+    if (!r.ok) { clearMap(); show('err', errorText(r.status, data)); return; }
+    if (!data || !data.route || !Array.isArray(data.route.waypoints) || !data.route.waypoints.length) {
+      clearMap(); show('err', 'The API sent back an answer this page could not read.'); return;
+    }
+    try { render(data); }
+    catch (err) { console.error(err); clearMap(); show('err', 'The API sent back an answer this page could not read.'); }
   });
 }
 </script>
