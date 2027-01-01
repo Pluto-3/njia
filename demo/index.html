@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Njia route map</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8eaee);--muted:light-dark(#5b636e,#9aa3ad);--line:light-dark(#dfe3e8,#2a3038);--panel:light-dark(#f5f7f9,#161a21);--accent:#0a5cff;--good:#00a05a;--mid:#ffb400;--bad:#e6261f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;line-height:1.1;margin:0}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);height:calc(100dvh - 70px)}
+aside{padding:16px 18px;overflow-y:auto;border-right:1px solid var(--line);background:var(--panel)}
+#map{height:100%;min-height:420px}
+form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:14px;padding:10px 12px;border-radius:8px;display:none;font-size:15px}
+#msg.err{display:block;background:light-dark(#fde8e7,#3a1614);color:light-dark(#8a1410,#ffb3ad)}
+#msg.info{display:block;background:light-dark(#e8f0ff,#12203d)}
+#out{margin-top:14px;display:none}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fig b{display:block;font-size:20px}
+.fig span{font-size:13px;color:var(--muted)}
+h2{font-size:15px;margin:16px 0 6px}
+ul{margin:0;padding-left:18px;font-size:14px}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);height:auto}aside{border-right:0;border-bottom:1px solid var(--line)}#map{height:70vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Njia route map</h1>
+  <p>Plan a freight route across Tanzania, Kenya and Uganda and see it on the map.</p>
+</header>
+<main>
+  <aside>
+    <form id="f">
+      <label>From <input id="origin" required value="Dar es Salaam" autocomplete="off"></label>
+      <label>To <input id="destination" required value="Dodoma" autocomplete="off"></label>
+      <div class="row">
+        <label>Departure <input id="departure_date" type="date" required></label>
+        <label>Truck
+          <select id="truck_class"><option value="semi">Semi</option><option value="rigid">Rigid</option><option value="tanker">Tanker</option></select>
+        </label>
+      </div>
+      <label>Language
+        <select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
+      </label>
+      <label>API key <input id="key" type="password" required autocomplete="off" placeholder="Issued with create_api_key.py"></label>
+      <button id="go" type="submit">Find route</button>
+    </form>
+    <div id="msg" role="status"></div>
+    <div id="out">
+      <div class="figs" id="figs"></div>
+      <div class="key"><span><i style="background:var(--good)"></i>Good road</span><span><i style="background:var(--mid)"></i>Fair</span><span><i style="background:var(--bad)"></i>Poor</span></div>
+      <h2>Checkpoints</h2><ul id="cps"></ul>
+      <h2>Risks</h2><ul id="risks"></ul>
+    </div>
+  </aside>
+  <div id="map" aria-label="Route map"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script>
+{
+  // Served by the API at /demo, so it calls /v1/route on the same origin (no CORS).
+  // The API key is typed in and kept only in memory for this tab; it is never stored.
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  $('departure_date').value = today.toISOString().slice(0, 10);
+
+  const map = L.map('map').setView([-3.5, 35.5], 6);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+
+  // Same thresholds as the key under the figures.
+  const band = q => q >= 0.75 ? '#00a05a' : q >= 0.5 ? '#ffb400' : '#e6261f';
+
+  function show(kind, text) { const m = $('msg'); m.className = kind; m.textContent = text; }
+
+  // Consecutive waypoints of the same quality band become one polyline, so a
+  // route of thousands of segments draws as a handful of layers.
+  function drawRoute(wps) {
+    let run = [], cur = null;
+    const flush = () => { if (run.length > 1) L.polyline(run, {color: cur, weight: 5, opacity: .9}).addTo(layer); };
+    for (const w of wps) {
+      const b = band(w.road_quality_score), p = [w.lat, w.lng];
+      if (b !== cur) { if (run.length) run.push(p); flush(); run = [p]; cur = b; }
+      else run.push(p);
+    }
+    flush();
+    const s = wps[0], e = wps[wps.length - 1];
+    L.circleMarker([s.lat, s.lng], {radius: 8, color: '#fff', weight: 2, fillColor: '#0a5cff', fillOpacity: 1}).bindTooltip('Start').addTo(layer);
+    L.circleMarker([e.lat, e.lng], {radius: 8, color: '#fff', weight: 2, fillColor: '#111418', fillOpacity: 1}).bindTooltip('End').addTo(layer);
+    map.fitBounds(wps.map(w => [w.lat, w.lng]), {padding: [30, 30]});
+  }
+
+  function render(d) {
+    layer.clearLayers();
+    drawRoute(d.route.waypoints);
+    for (const c of d.checkpoints) {
+      L.circleMarker([c.lat, c.lng], {radius: 7, color: '#111418', weight: 2, fillColor: '#ffb400', fillOpacity: 1})
+        .bindTooltip(`${esc(c.name)}: about ${esc(c.avg_wait_hours)} h wait`).addTo(layer);
+    }
+    const e = d.estimates;
+    $('figs').innerHTML = [
+      [`${d.route.distance_km.toLocaleString()} km`, 'Distance'],
+      [`${e.transit_hours_min}–${e.transit_hours_max} h`, 'Driving time'],
+      [`${Math.round(e.fuel_litres).toLocaleString()} L`, 'Fuel'],
+      [`${Math.round(e.fuel_cost_tzs).toLocaleString()} TZS`, 'Fuel cost'],
+    ].map(([v, l]) => `<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    $('cps').innerHTML = d.checkpoints.length
+      ? d.checkpoints.map(c => `<li>${esc(c.name)}, about ${esc(c.avg_wait_hours)} h wait</li>`).join('')
+      : '<li>None on this route</li>';
+    $('risks').innerHTML = d.risks.length
+      ? d.risks.map(r => `<li>${esc(r.segment)}: ${esc(r.type.replaceAll('_', ' '))}, ${esc(r.severity)}</li>`).join('')
+      : '<li>None flagged for this month</li>';
+    $('out').style.display = 'block';
+    show('info', `${d.season.name}: ${d.season.risk_level} seasonal risk.`);
+  }
+
+  // FastAPI returns detail as a string (our own 422/503/401) or as a list of
+  // validation errors.
+  function errorText(status, body) {
+    const d = body && body.detail;
+    const text = Array.isArray(d) ? d.map(x => x.msg).join('. ') : d;
+    if (status === 401) return text || 'That API key was not accepted.';
+    if (status === 429) return text || 'This key has used its requests for today.';
+    if (status === 503) return text || 'A service Njia depends on is down. Try again shortly.';
+    return text || `Request failed (${status}).`;
+  }
+
+  $('f').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const go = $('go'); go.disabled = true; go.textContent = 'Finding route…';
+    $('out').style.display = 'none'; show('info', 'Looking up places and the route…');
+    const body = {
+      origin: $('origin').value, destination: $('destination').value,
+      departure_date: $('departure_date').value, truck_class: $('truck_class').value,
+      language: $('language').value,
+    };
+    try {
+      const r = await fetch('/v1/route', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${$('key').value.trim()}`},
+        body: JSON.stringify(body),
+      });
+      let data = null; try { data = await r.json(); } catch {}
+      if (!r.ok) { layer.clearLayers(); show('err', errorText(r.status, data)); return; }
+      render(data);
+    } catch (err) {
+      show('err', 'Could not reach the Njia API. Is it running?');
+    } finally {
+      go.disabled = false; go.textContent = 'Find route';
+    }
+  });
+}
+</script>
+</body>
+</html>
