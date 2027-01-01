@@ -2,7 +2,7 @@ DB_URL ?= postgresql://njia:njia@localhost:5433/njia
 PBF_DIR := data/raw
 PIPELINE := data/pipeline
 
-.PHONY: help setup db-up db-down pipeline download merge filter load classify topology tarmac-vertices seed verify
+.PHONY: help setup db-up db-down pipeline download merge filter load classify topology tarmac-vertices seed verify osrm-build osrm-up
 
 help:
 	@echo "Njia pipeline commands:"
@@ -17,6 +17,8 @@ help:
 	@echo "  make classify   Apply quality scores from OSM class_id"
 	@echo "  make topology   Add indexes, verify connectivity"
 	@echo "  make tarmac-vertices  Precompute tarmac-only vertex set for fast routing"
+	@echo "  make osrm-build Build the fast routing network (needs about 6 GB of free memory)"
+	@echo "  make osrm-up    Start the fast routing engine"
 	@echo "  make seed       Insert known checkpoints and risk zones"
 	@echo "  make verify     Run test route query (Dar → Dodoma)"
 
@@ -32,7 +34,7 @@ db-up:
 db-down:
 	docker compose down
 
-pipeline: download merge filter load classify topology tarmac-vertices seed
+pipeline: download merge filter load classify topology tarmac-vertices seed osrm-build
 	@echo "Pipeline complete. Road network is queryable."
 
 download:
@@ -63,3 +65,9 @@ seed:
 
 verify:
 	psql "$(DB_URL)" -f $(PIPELINE)/verify.sql
+
+osrm-build:
+	bash $(PIPELINE)/07_osrm_build.sh $(PBF_DIR)
+
+osrm-up:
+	docker compose up -d osrm

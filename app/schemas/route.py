@@ -1,16 +1,33 @@
-from pydantic import BaseModel, Field
-from typing import Literal, Optional
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+from pydantic_core import PydanticCustomError
+from typing import Annotated, Literal, Optional
 from datetime import date
 
 
+# Place names are forwarded to Nominatim: strip whitespace and bound the length
+# so empty, whitespace-only or megabyte-sized strings are rejected here (422)
+# instead of becoming an upstream call.
+PlaceName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)]
+
+
 class RouteRequest(BaseModel):
-    origin: str = Field(..., examples=["Dar es Salaam Port, Tanzania"])
-    destination: str = Field(..., examples=["Kigali, Rwanda"])
+    origin: PlaceName = Field(..., examples=["Dar es Salaam Port, Tanzania"])
+    destination: PlaceName = Field(..., examples=["Kampala, Uganda"])
     truck_class: Literal["rigid", "semi", "tanker"] = "semi"
     cargo_type: Literal["dry_goods", "perishable", "fuel", "construction"] = "dry_goods"
     departure_date: date
     alternatives: int = Field(default=1, ge=0, le=3)
     language: Literal["en", "sw"] = "en"
+
+    @model_validator(mode="after")
+    def _distinct_endpoints(self):
+        if " ".join(self.origin.casefold().split()) == " ".join(self.destination.casefold().split()):
+            # PydanticCustomError keeps a plain-string message in the 422 body
+            # (no exception object in the error ctx for FastAPI to serialise).
+            raise PydanticCustomError(
+                "same_place", "origin and destination must be different places"
+            )
+        return self
 
 
 class Waypoint(BaseModel):

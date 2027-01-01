@@ -21,7 +21,7 @@ Authorization: Bearer <api-key>
 
 {
   "origin": "Dar es Salaam Port, Tanzania",
-  "destination": "Kigali, Rwanda",
+  "destination": "Kampala, Uganda",
   "truck_class": "semi",
   "cargo_type": "dry_goods",
   "departure_date": "2026-09-01",
@@ -29,6 +29,8 @@ Authorization: Bearer <api-key>
   "language": "en"
 }
 ```
+
+Places more than `MAX_SNAP_KM` (default 25 km) from the road network get a 422. The network covers Tanzania, Kenya and Uganda, so Rwanda and Zambia destinations are refused until their data is added.
 
 Returns a primary route plus alternatives, each with waypoints (road-quality-scored), distance, checkpoints, risk flags, seasonal risk level, and fuel/time estimates.
 
@@ -53,5 +55,8 @@ uvicorn app.main:app --reload
 ## Tests
 
 ```bash
+pip install -r requirements.txt
 pytest
 ```
+
+The tests fake the database and HTTP calls, so no running Postgres is needed.

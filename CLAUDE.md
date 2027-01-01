@@ -4,7 +4,7 @@ FastAPI service that computes routes across a road network built from OSM data f
 
 ## Status
 
-S1-S3 done and verified live (health, geocoding, checkpoints/risk/season annotation). S4 (routing) is functionally correct but slow — see "Known issue" below, which is the current focus.
+S1-S3 done and verified live (health, geocoding, checkpoints/risk/season annotation). S4 (routing) is fast since 2026-12-23, see "Routing engines" below.
 
 ## Structure
 
@@ -17,7 +17,7 @@ app/
   db/session.py        async SQLAlchemy session
   schemas/route.py      RouteRequest/RouteOption/Waypoint/RiskFlag/SeasonInfo
   services/
-    routing.py         path-finding — CURRENT MIGRATION TARGET, see below
+    routing.py         path-finding, engine switch and fallback
     checkpoints.py      checkpoint annotation
     fuel.py              fuel-stop logic
 data/
@@ -35,13 +35,14 @@ njia-notes/            planning docs — NOT code, read before touching related 
 
 Stack: FastAPI + PostGIS/pgRouting (via Docker Compose, `Dockerfile.db`) + asyncpg. `make db-up`/`make db-down` manage the DB container. `make pipeline` rebuilds the road network from scratch — slow, only needed after data changes.
 
-## Known issue — routing is slow, migration planned but not executed
+## Routing engines
 
-`POST /v1/route` (`app/services/routing.py`) works correctly against the live DB but takes **~9s per request** against the SRS's **<800ms p95** target. Root cause: `pgr_dijkstra`'s per-call graph build has a hard ~6-8s floor at this scale — confirmed not a tuning problem (every query-level fix was tried: bbox tightening, corridor buffering, tarmac-only filtering, hierarchical tarmac-backbone routing — all measured, none get under the floor).
+`ROUTING_ENGINE` picks the path-finder. `osrm` answers in about 25 to 55 ms. `pgrouting` is the old path at about 8 to 9 s, and is also the automatic fallback when OSRM is down, slow or returns nonsense.
 
-**Full design already written, not yet built: `njia-notes/osrm_migration_plan.md`.** Short version: move path-finding out of pgRouting into an OSRM sidecar (Docker), port the existing road-quality Lua weight formula, keep Postgres for checkpoints/risk/season/quality-annotation, fall back to pgRouting if OSRM is unreachable. Known-good baseline to verify against: Dar→Dodoma, 450.21km via pgRouting.
-
-Read that file in full before starting — it has the exact steps, file-level changes to `routing.py`, and a verification checklist.
+- `app/services/osrm.py` calls OSRM. `find_edges` in `app/services/routing.py` chooses the engine.
+- `data/routing/osrm_truck.lua` is the truck profile. Its quality numbers must match `data/pipeline/04_classify.sql`, and its `RATE` must match `RATE` in `app/services/osrm.py`.
+- `make osrm-build` thins the road points and builds the network (about 4 minutes, needs about 6 GB of free memory). `make osrm-up` starts the engine.
+- Results, decisions and open items: `njia-notes/osrm_results.md`.
 
 ## Conventions
 
