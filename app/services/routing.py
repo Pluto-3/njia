@@ -3,27 +3,70 @@ from sqlalchemy import text, bindparam, BigInteger
 from app.core.config import settings
 from app.schemas.route import RouteRequest, RouteOption, Waypoint, RiskFlag, SeasonInfo
 from app.services import osrm
+from app.services.geo import haversine_km, route_wkt
+from app.services.season import season_for
 from datetime import date
 import logging
 import httpx
 
 logger = logging.getLogger(__name__)
 
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 
-async def geocode(place: str) -> tuple[float, float]:
+
+class GeocodingUnavailable(Exception):
+    """The geocoding service failed (network error, timeout, non-2xx or a
+    malformed body). Distinct from ValueError, which means the place itself
+    couldn't be resolved — that's the caller's input, this is ours/upstream."""
+
+
+async def geocode(place: str, client: httpx.AsyncClient | None = None) -> tuple[float, float]:
     """Resolve place name to (lng, lat) using Nominatim."""
-    async with httpx.AsyncClient() as client:
+    owns_client = client is None
+    client = client or httpx.AsyncClient()
+    try:
         r = await client.get(
-            "https://nominatim.openstreetmap.org/search",
+            NOMINATIM_URL,
             params={"q": place, "format": "json", "limit": 1},
             headers={"User-Agent": "Njia-RoutingEngine/1.0"},
             timeout=10,
         )
         r.raise_for_status()
         results = r.json()
-        if not results:
-            raise ValueError(f"Could not geocode: {place!r}")
-        return float(results[0]["lon"]), float(results[0]["lat"])
+    except (httpx.HTTPError, ValueError) as e:
+        # httpx.HTTPError covers timeouts, connection errors and 4xx/5xx
+        # (raise_for_status); ValueError covers a non-JSON body.
+        raise GeocodingUnavailable(f"Geocoding service error for {place!r}: {e}") from e
+    finally:
+        if owns_client:
+            await client.aclose()
+
+    if not results:
+        raise ValueError(f"Could not geocode: {place!r}")
+    try:
+        lng, lat = float(results[0]["lon"]), float(results[0]["lat"])
+    except (KeyError, TypeError, ValueError, IndexError) as e:
+        raise GeocodingUnavailable(f"Unexpected geocoding response for {place!r}") from e
+    return lng, lat
+
+
+# Two places closer than this are treated as the same place.
+SAME_PLACE_KM = 0.1
+
+
+def _check_snap(label: str, lng: float, lat: float, v_lng: float, v_lat: float) -> None:
+    """pgRouting path: reject a point whose nearest road vertex is too far away.
+    Without this a place outside the network (outside TZ/KE/UG, or a namesake
+    abroad) is silently snapped to whatever vertex is closest, possibly hundreds
+    of km off, and the route is returned as if it went there. OSRM does the same
+    check with its own snap distances (osrm.route), against the same setting."""
+    dist = haversine_km(lng, lat, v_lng, v_lat)
+    if dist > settings.MAX_SNAP_KM:
+        raise ValueError(
+            f"{label} is too far from the road network: {dist:.0f} km to the nearest "
+            f"road (limit {settings.MAX_SNAP_KM:g} km). Njia currently covers "
+            f"Tanzania, Kenya and Uganda."
+        )
 
 
 async def _nearest_vertex(
@@ -34,11 +77,19 @@ async def _nearest_vertex(
     # hierarchical router snap onto the fast backbone without scanning
     # road_edges_vertices_pgr and filtering per request.
     table = "tarmac_vertices" if tarmac_only else "road_edges_vertices_pgr"
+    # _run_dijkstra skips 'impassable' edges, so a vertex touched only by them
+    # is a dead end: snapping to it would strand the route. tarmac_vertices only
+    # holds vertices of 'tarmac' edges, so it needs no filter.
+    routable = "" if tarmac_only else """
+            WHERE EXISTS (SELECT 1 FROM road_edges e WHERE e.source = v.id
+                          AND e.road_type IS DISTINCT FROM 'impassable')
+               OR EXISTS (SELECT 1 FROM road_edges e WHERE e.target = v.id
+                          AND e.road_type IS DISTINCT FROM 'impassable')"""
     row = await db.execute(
         text(f"""
-            SELECT id, ST_X(the_geom) AS lng, ST_Y(the_geom) AS lat
-            FROM {table}
-            ORDER BY the_geom <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
+            SELECT v.id, ST_X(v.the_geom) AS lng, ST_Y(v.the_geom) AS lat
+            FROM {table} v{routable}
+            ORDER BY v.the_geom <-> ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)
             LIMIT 1
         """),
         {"lng": lng, "lat": lat},
@@ -82,6 +133,10 @@ async def _run_dijkstra(
     # single-quoted edges_sql string argument, not the outer query.
     type_filter = f"AND road_type = ''{road_type}''" if road_type else ""
 
+    # The 'impassable' clause in edges_sql below: 04_classify.sql marks
+    # quality-0 segments 'impassable', but 05_topology.sql still gives them a
+    # finite cost (length / 0.01), so without it they stay routable, just
+    # penalised.
     rows = await db.execute(
         text(f"""
             SELECT
@@ -94,7 +149,8 @@ async def _run_dijkstra(
                 w.length_m
             FROM pgr_dijkstra(
                 'SELECT id, source, target, cost, reverse_cost FROM road_edges
-                 WHERE cost > 0 {type_filter} AND geom && {envelope}',
+                 WHERE cost > 0 AND road_type IS DISTINCT FROM ''impassable''
+                   {type_filter} AND geom && {envelope}',
                 :start, :end, directed := false
             ) d
             JOIN road_edges w ON w.id = d.edge
@@ -166,7 +222,16 @@ async def _pgrouting_route(
     db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float
 ) -> list[dict]:
     start_node, start_lng, start_lat = await _nearest_vertex(db, origin_lng, origin_lat)
+    _check_snap("Origin", origin_lng, origin_lat, start_lng, start_lat)
     end_node, end_lng, end_lat = await _nearest_vertex(db, dest_lng, dest_lat)
+    _check_snap("Destination", dest_lng, dest_lat, end_lng, end_lat)
+
+    if start_node == end_node:
+        # pgr_dijkstra returns no rows for start == end, which used to surface
+        # as a misleading "No route found".
+        raise ValueError(
+            "Origin and destination resolve to the same point on the road network."
+        )
 
     edges = await _try_hierarchical_route(
         db, start_node, start_lng, start_lat, end_node, end_lng, end_lat
@@ -194,6 +259,9 @@ async def compute(
 ) -> tuple[RouteOption, list[RouteOption]]:
     origin_lng, origin_lat = await geocode(req.origin)
     dest_lng, dest_lat = await geocode(req.destination)
+    # Engine-independent: two different names can geocode to one spot.
+    if haversine_km(origin_lng, origin_lat, dest_lng, dest_lat) < SAME_PLACE_KM:
+        raise ValueError("Origin and destination are the same place.")
 
     edges = await find_edges(db, origin_lng, origin_lat, dest_lng, dest_lat)
     if not edges:
@@ -225,23 +293,22 @@ async def get_risks(
     if not route.waypoints:
         return []
 
-    month = departure.month
-    points_wkt = ", ".join(
-        f"ST_SetSRID(ST_MakePoint({w.lng}, {w.lat}), 4326)"
-        for w in route.waypoints[:50]
-    )
+    # The whole route, not a prefix: waypoints are one per edge (segment-level),
+    # so the old [:50] cap covered only the first few km of a long-haul route
+    # and missed every risk zone after that.
+    wkt = route_wkt((w.lng, w.lat) for w in route.waypoints)
     rows = await db.execute(
-        text(f"""
+        text("""
             SELECT DISTINCT rz.name, rz.risk_type, rz.severity
             FROM risk_zones rz
             WHERE :month = ANY(rz.active_months)
               AND ST_DWithin(
                   rz.geom::geography,
-                  ST_Union(ARRAY[{points_wkt}])::geography,
+                  ST_GeomFromText(:wkt, 4326)::geography,
                   5000
               )
         """),
-        {"month": month},
+        {"month": departure.month, "wkt": wkt},
     )
     return [
         RiskFlag(segment=row.name, type=row.risk_type, severity=row.severity)
@@ -250,12 +317,4 @@ async def get_risks(
 
 
 async def get_season(departure: date) -> SeasonInfo:
-    month = departure.month
-    if month in (3, 4, 5):
-        return SeasonInfo(name="Long Rains (Masika)", risk_level="high")
-    elif month in (10, 11, 12):
-        return SeasonInfo(name="Short Rains (Vuli)", risk_level="moderate")
-    elif month in (6, 7, 8, 9):
-        return SeasonInfo(name="Dry Season (Kiangazi)", risk_level="low")
-    else:
-        return SeasonInfo(name="Dry Season (Kipupwe)", risk_level="low")
+    return season_for(departure)
