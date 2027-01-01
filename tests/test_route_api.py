@@ -6,6 +6,7 @@ from app.core.auth import verify_api_key
 from app.db.session import get_db
 from app.main import app
 from app.services import routing
+from app.services.places import GeocodingUnavailable
 from tests.fakes import FakeDB
 
 BODY = {"origin": "Dar es Salaam", "destination": "Dodoma", "departure_date": "2027-07-15"}
@@ -30,7 +31,7 @@ async def _post(body):
 @pytest.mark.asyncio
 async def test_geocoder_outage_is_503_not_500(authed, monkeypatch):
     async def boom(db, req):
-        raise routing.GeocodingUnavailable("nominatim down")
+        raise GeocodingUnavailable("nominatim down")
     monkeypatch.setattr(routing, "compute", boom)
     r = await _post(BODY)
     assert r.status_code == 503 and r.headers["retry-after"] == "30"

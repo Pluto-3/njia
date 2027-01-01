@@ -2,66 +2,13 @@
 sqlalchemy, pydantic-settings, pytest-asyncio); DB access is faked."""
 from datetime import date
 
-import httpx
 import pytest
 
 from app.core.config import Settings
 from app.schemas.route import RouteOption, RouteRequest, Waypoint
-from app.services import checkpoints, routing
+from app.services import borders, routing
+from app.services.places import Place
 from tests.fakes import FakeDB, FakeResult, row
-
-
-def _client(handler):
-    return httpx.AsyncClient(transport=httpx.MockTransport(handler))
-
-
-# --- geocode -----------------------------------------------------------------
-
-@pytest.mark.asyncio
-async def test_geocode_ok():
-    def h(req):
-        assert req.url.params["q"] == "Dodoma"
-        return httpx.Response(200, json=[{"lon": "35.74", "lat": "-6.16"}])
-    async with _client(h) as c:
-        assert await routing.geocode("Dodoma", client=c) == (35.74, -6.16)
-
-
-@pytest.mark.asyncio
-async def test_geocode_no_result_is_value_error():
-    async with _client(lambda req: httpx.Response(200, json=[])) as c:
-        with pytest.raises(ValueError, match="Could not geocode"):
-            await routing.geocode("Nowhereville", client=c)
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("status", [429, 500, 503])
-async def test_geocode_upstream_http_error_is_unavailable(status):
-    async with _client(lambda req: httpx.Response(status)) as c:
-        with pytest.raises(routing.GeocodingUnavailable):
-            await routing.geocode("Dodoma", client=c)
-
-
-@pytest.mark.asyncio
-async def test_geocode_timeout_is_unavailable():
-    def h(req):
-        raise httpx.ReadTimeout("timed out", request=req)
-    async with _client(h) as c:
-        with pytest.raises(routing.GeocodingUnavailable):
-            await routing.geocode("Dodoma", client=c)
-
-
-@pytest.mark.asyncio
-async def test_geocode_non_json_body_is_unavailable():
-    async with _client(lambda req: httpx.Response(200, text="<html>rate limited</html>")) as c:
-        with pytest.raises(routing.GeocodingUnavailable):
-            await routing.geocode("Dodoma", client=c)
-
-
-@pytest.mark.asyncio
-async def test_geocode_malformed_result_is_unavailable():
-    async with _client(lambda req: httpx.Response(200, json=[{"name": "x"}])) as c:
-        with pytest.raises(routing.GeocodingUnavailable):
-            await routing.geocode("Dodoma", client=c)
 
 
 # --- compute -----------------------------------------------------------------
@@ -77,8 +24,8 @@ def _patch(monkeypatch, places, vertices, hier=(EDGE,), full=(EDGE,)):
     list of calls made to each search so tests can check the fallback."""
     calls = {"hier": [], "full": []}
 
-    async def fake_geocode(place, client=None):
-        return places[place]
+    async def fake_resolve(db, query, side, client=None):
+        return Place(query, query, *places[query])
 
     async def fake_nearest(db, lng, lat, tarmac_only=False):
         return vertices[(lng, lat)]
@@ -92,7 +39,8 @@ def _patch(monkeypatch, places, vertices, hier=(EDGE,), full=(EDGE,)):
         return list(full)
 
     monkeypatch.setattr(routing.settings, "ROUTING_ENGINE", "pgrouting")
-    monkeypatch.setattr(routing, "geocode", fake_geocode)
+    monkeypatch.setattr(routing.places, "resolve", fake_resolve)
+    monkeypatch.setattr(routing, "today", lambda: date(2027, 1, 1))
     monkeypatch.setattr(routing, "_nearest_vertex", fake_nearest)
     monkeypatch.setattr(routing, "_try_hierarchical_route", fake_hier)
     monkeypatch.setattr(routing, "_run_dijkstra", fake_full)
@@ -118,13 +66,13 @@ async def test_compute_rejects_kigali(monkeypatch):
         {"Dar es Salaam": DAR, "Dodoma": kigali},
         {DAR: (1, *DAR), kigali: (442275, 30.1027488, -1.6290307)},
     )
-    with pytest.raises(ValueError, match="Destination is too far from the road network: 36 km"):
+    with pytest.raises(ValueError, match="Destination is too far from the road network: 36 km.*'Dodoma' was read as Dodoma"):
         await routing.compute(FakeDB(), REQ)
 
 
 @pytest.mark.asyncio
 async def test_compute_rejects_destination_far_from_network(monkeypatch):
-    # "Dodoma" geocodes to Paris; nearest vertex is in East Africa, ~6,100 km off
+    # "Dodoma" is read as Paris; nearest vertex is in East Africa, ~6,100 km off
     _patch(
         monkeypatch,
         {"Dar es Salaam": DAR, "Dodoma": (2.35, 48.86)},
@@ -145,10 +93,10 @@ async def test_compute_snap_limit_boundary_on_origin(monkeypatch, km, ok):
         {DAR: (1, *vertex), DODOMA: (2, *DODOMA)},
     )
     if ok:
-        primary, _ = await routing.compute(FakeDB(), REQ)
+        primary = (await routing.compute(FakeDB(), REQ)).primary
         assert primary.distance_km == 1.5
     else:
-        with pytest.raises(ValueError, match="Origin is too far"):
+        with pytest.raises(ValueError, match="Origin is too far.*'Dar es Salaam' was read as"):
             await routing.compute(FakeDB(), REQ)
 
 
@@ -183,8 +131,8 @@ async def test_compute_happy_path_uses_hierarchical_only(monkeypatch):
         {"Dar es Salaam": DAR, "Dodoma": DODOMA},
         {DAR: (1, *DAR), DODOMA: (2, *DODOMA)},
     )
-    primary, alts = await routing.compute(FakeDB(), REQ)
-    assert primary.distance_km == 1.5 and alts == []
+    plan = await routing.compute(FakeDB(), REQ)
+    assert plan.primary.distance_km == 1.5 and plan.alternatives == []
     assert calls["hier"] == [(1, *DAR, 2, *DODOMA)] and calls["full"] == []
 
 
@@ -196,7 +144,7 @@ async def test_compute_falls_back_to_full_search(monkeypatch):
         {DAR: (1, *DAR), DODOMA: (2, *DODOMA)},
         hier=(),
     )
-    primary, _ = await routing.compute(FakeDB(), REQ)
+    primary = (await routing.compute(FakeDB(), REQ)).primary
     assert primary.distance_km == 1.5
     # full search runs start->end node with the geocoded points for its envelope
     assert calls["full"] == [(1, 2, *DAR, *DODOMA)]
@@ -241,7 +189,7 @@ async def test_get_risks_checks_the_whole_route_not_first_50_waypoints():
 @pytest.mark.asyncio
 async def test_checkpoints_single_waypoint_route_uses_valid_geometry():
     db = FakeDB([FakeResult(rows=[])])
-    await checkpoints.get_for_route(db, _route(1))
+    await borders.get_for_route(db, _route(1))
     _, params = db.calls[0]
     assert params["wkt"] == "POINT(30.0 -6.0)"
 

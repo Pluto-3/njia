@@ -24,14 +24,16 @@ CREATE TABLE IF NOT EXISTS checkpoints (
     country_from    CHAR(2),
     country_to      CHAR(2),
     location        GEOMETRY(Point, 4326),
-    avg_wait_hours  NUMERIC(4,1),
-    notes           TEXT
+    avg_wait_hours  NUMERIC(4,1),  -- null when not known
+    notes           TEXT,
+    notes_sw        TEXT
 );
 
 -- Seasonal risk zones
 CREATE TABLE IF NOT EXISTS risk_zones (
     id          SERIAL PRIMARY KEY,
     name        TEXT,
+    name_sw     TEXT,
     risk_type   TEXT,  -- flood_zone, poor_road, weighbridge
     severity    TEXT,  -- low, moderate, high, critical
     active_months INT[],  -- e.g. {3,4,5} for Mar-May

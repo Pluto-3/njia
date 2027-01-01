@@ -1,0 +1,5927 @@
+{
+"Dar es Salaam||": [
+{
+"lat": "-6.8160837",
+"lon": "39.2803583",
+"name": "Dar es Salaam",
+"display_name": "Dar es Salaam, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.6087317130423155,
+"boundingbox": [
+"-7.1868448",
+"-6.5661971",
+"39.0070295",
+"39.9280466"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Morogoro||": [
+{
+"lat": "-7.0842931",
+"lon": "37.4232686",
+"name": "Morogoro",
+"display_name": "Morogoro, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.4823081176999452,
+"boundingbox": [
+"-9.9234593",
+"-5.8022719",
+"35.3240558",
+"38.5166016"
+],
+"class": "boundary",
+"address": {
+"state": "Morogoro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8161626",
+"lon": "37.6693891",
+"name": "Morogoro",
+"display_name": "Morogoro, Morogoro Municipal, Morogoro, Coastal Zone, 67104, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.4495825478037806,
+"boundingbox": [
+"-6.9761626",
+"-6.6561626",
+"37.5093891",
+"37.8293891"
+],
+"class": "place",
+"address": {
+"state": "Morogoro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-7.0536105",
+"lon": "38.0796597",
+"name": "Morogoro",
+"display_name": "Morogoro, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.2772938966131108,
+"boundingbox": [
+"-7.9168211",
+"-6.1906589",
+"37.1380538",
+"38.5166016"
+],
+"class": "boundary",
+"address": {
+"state": "Morogoro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Lindi||": [
+{
+"lat": "-9.3985098",
+"lon": "37.8997467",
+"name": "Lindi",
+"display_name": "Lindi, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.4822251132095625,
+"boundingbox": [
+"-10.7375732",
+"-7.9345310",
+"36.8689552",
+"39.9817049"
+],
+"class": "boundary",
+"address": {
+"state": "Lindi",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-9.9989181",
+"lon": "39.7137313",
+"name": "Lindi",
+"display_name": "Lindi, Lindi Municipal, Lindi, Coastal Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.4162648857824267,
+"boundingbox": [
+"-10.0389181",
+"-9.9589181",
+"39.6737313",
+"39.7537313"
+],
+"class": "place",
+"address": {
+"state": "Lindi",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "0.9074804",
+"lon": "27.1851514",
+"name": "Lindi",
+"display_name": "Lindi, République démocratique du Congo",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.3575511715318858,
+"boundingbox": [
+"-0.5075186",
+"1.3606691",
+"25.0534330",
+"28.6016151"
+],
+"class": "waterway",
+"address": {
+"country": "République démocratique du Congo",
+"country_code": "cd"
+}
+},
+{
+"lat": "58.3290912",
+"lon": "24.2416548",
+"name": "Lindi küla",
+"display_name": "Lindi küla, Pärnu linn, Pärnu maakond, 88302, Eesti",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.2909516038077344,
+"boundingbox": [
+"58.3060702",
+"58.3521071",
+"24.1901374",
+"24.2923930"
+],
+"class": "boundary",
+"address": {
+"country": "Eesti",
+"country_code": "ee"
+}
+},
+{
+"lat": "-10.0480175",
+"lon": "39.2938235",
+"name": "Lindi",
+"display_name": "Lindi, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.26124069590558274,
+"boundingbox": [
+"-10.6196682",
+"-9.4761248",
+"39.0186317",
+"39.9817049"
+],
+"class": "boundary",
+"address": {
+"state": "Lindi",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Tanga||": [
+{
+"lat": "-19.9160819",
+"lon": "-175.2026420",
+"name": "Tonga",
+"display_name": "Tonga",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.6915390498980606,
+"boundingbox": [
+"-24.1635435",
+"-15.3655722",
+"-179.3950218",
+"-173.5295458"
+],
+"class": "boundary",
+"address": {
+"country": "Tonga",
+"country_code": "to"
+}
+},
+{
+"lat": "-5.2021340",
+"lon": "38.2275548",
+"name": "Tanga",
+"display_name": "Tanga, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.4896010751520488,
+"boundingbox": [
+"-6.0219155",
+"-4.1109740",
+"37.0197723",
+"39.2204002"
+],
+"class": "boundary",
+"address": {
+"state": "Tanga",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-5.0721976",
+"lon": "39.0993457",
+"name": "Tanga",
+"display_name": "Tanga, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.47012677811623077,
+"boundingbox": [
+"-5.2950707",
+"-4.9619157",
+"38.8992746",
+"39.1537231"
+],
+"class": "boundary",
+"address": {
+"state": "Tanga",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Tanga||en": [
+{
+"lat": "-5.2021340",
+"lon": "38.2275548",
+"name": "Tanga Region",
+"display_name": "Tanga Region, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.4896010751520488,
+"boundingbox": [
+"-6.0219155",
+"-4.1109740",
+"37.0197723",
+"39.2204002"
+],
+"class": "boundary",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-5.0721976",
+"lon": "39.0993457",
+"name": "Tanga",
+"display_name": "Tanga, Tanga Region, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.47012677811623077,
+"boundingbox": [
+"-5.2950707",
+"-4.9619157",
+"38.8992746",
+"39.1537231"
+],
+"class": "boundary",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-19.9160819",
+"lon": "-175.2026420",
+"name": "Tonga",
+"display_name": "Tonga",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.6915390498980606,
+"boundingbox": [
+"-24.1635435",
+"-15.3655722",
+"-179.3950218",
+"-173.5295458"
+],
+"class": "boundary",
+"address": {
+"country": "Tonga",
+"country_code": "to"
+}
+},
+{
+"lat": "-7.3032412",
+"lon": "110.0044145",
+"name": "Central Java",
+"display_name": "Central Java, Indonesia",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.702573304191476,
+"boundingbox": [
+"-8.4411879",
+"-4.0387936",
+"108.5558548",
+"111.8689695"
+],
+"class": "boundary",
+"address": {
+"state": "Central Java",
+"country": "Indonesia",
+"country_code": "id"
+}
+}
+],
+"Tanga|tz,ke,ug|en": [
+{
+"lat": "-5.2021340",
+"lon": "38.2275548",
+"name": "Tanga Region",
+"display_name": "Tanga Region, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.4896010751520488,
+"boundingbox": [
+"-6.0219155",
+"-4.1109740",
+"37.0197723",
+"39.2204002"
+],
+"class": "boundary",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-5.0721976",
+"lon": "39.0993457",
+"name": "Tanga",
+"display_name": "Tanga, Tanga Region, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.47012677811623077,
+"boundingbox": [
+"-5.2950707",
+"-4.9619157",
+"38.8992746",
+"39.1537231"
+],
+"class": "boundary",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Same||": [
+{
+"lat": "-4.0681581",
+"lon": "37.7438080",
+"name": "Same",
+"display_name": "Same, Kilimanjaro, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.38135438604633176,
+"boundingbox": [
+"-4.1081581",
+"-4.0281581",
+"37.7038080",
+"37.7838080"
+],
+"class": "place",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-9.0045304",
+"lon": "125.6481347",
+"name": "Same",
+"display_name": "Same, Manufahi, Timor-Leste",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.38135438604633176,
+"boundingbox": [
+"-9.0445304",
+"-8.9645304",
+"125.6081347",
+"125.6881347"
+],
+"class": "place",
+"address": {
+"state": "Manufahi",
+"country": "Timor-Leste",
+"country_code": "tl"
+}
+},
+{
+"lat": "-32.8311307",
+"lon": "-68.7946628",
+"name": "Aeropuerto Internacional Gobernador Francisco Gabrielli",
+"display_name": "Aeropuerto Internacional Gobernador Francisco Gabrielli, Junín, Tamarindos II, Distrito El Plumerillo, Distrito Ciudad de Las Heras, Departamento Las Heras, Mendoza, M5539HSQ, Argentina",
+"category": "aeroway",
+"type": "aerodrome",
+"addresstype": "aeroway",
+"importance": 0.4156939097669075,
+"boundingbox": [
+"-32.8486413",
+"-32.8148533",
+"-68.8054471",
+"-68.7866449"
+],
+"class": "aeroway",
+"address": {
+"state": "Mendoza",
+"country": "Argentina",
+"country_code": "ar"
+}
+},
+{
+"lat": "-9.0451645",
+"lon": "125.6534297",
+"name": "Same",
+"display_name": "Same, Manufahi, Timor-Leste",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.32592895108882386,
+"boundingbox": [
+"-9.1940800",
+"-8.8960896",
+"125.5860291",
+"125.8103180"
+],
+"class": "boundary",
+"address": {
+"state": "Manufahi",
+"country": "Timor-Leste",
+"country_code": "tl"
+}
+},
+{
+"lat": "-4.2038295",
+"lon": "37.9218661",
+"name": "Same",
+"display_name": "Same, Kilimanjaro, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.3047903492217065,
+"boundingbox": [
+"-4.6160216",
+"-3.7915266",
+"37.4603306",
+"38.4048568"
+],
+"class": "boundary",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Same||en": [
+{
+"lat": "-4.0681581",
+"lon": "37.7438080",
+"name": "Same",
+"display_name": "Same, Kilimanjaro, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.38135438604633176,
+"boundingbox": [
+"-4.1081581",
+"-4.0281581",
+"37.7038080",
+"37.7838080"
+],
+"class": "place",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-9.0045304",
+"lon": "125.6481347",
+"name": "Same",
+"display_name": "Same, Manufahi, East Timor",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.38135438604633176,
+"boundingbox": [
+"-9.0445304",
+"-8.9645304",
+"125.6081347",
+"125.6881347"
+],
+"class": "place",
+"address": {
+"state": "Manufahi",
+"country": "East Timor",
+"country_code": "tl"
+}
+},
+{
+"lat": "40.5306459",
+"lon": "141.5553941",
+"name": "Same",
+"display_name": "Same, 鮫駅, Chikukogai-Daiichifuto, Hachinohe, Aomori Prefecture, 031-0821, Japan",
+"category": "railway",
+"type": "station",
+"addresstype": "railway",
+"importance": 0.3459998341921779,
+"boundingbox": [
+"40.5256459",
+"40.5356459",
+"141.5503941",
+"141.5603941"
+],
+"class": "railway",
+"address": {
+"country": "Japan",
+"country_code": "jp"
+}
+},
+{
+"lat": "-32.8311307",
+"lon": "-68.7946628",
+"name": "Governor Francisco Gabrielli International Airport",
+"display_name": "Governor Francisco Gabrielli International Airport, Junín, Tamarindos II, Distrito El Plumerillo, Distrito Ciudad de Las Heras, Departamento Las Heras, Mendoza, M5539HSQ, Argentina",
+"category": "aeroway",
+"type": "aerodrome",
+"addresstype": "aeroway",
+"importance": 0.4156939097669075,
+"boundingbox": [
+"-32.8486413",
+"-32.8148533",
+"-68.8054471",
+"-68.7866449"
+],
+"class": "aeroway",
+"address": {
+"state": "Mendoza",
+"country": "Argentina",
+"country_code": "ar"
+}
+},
+{
+"lat": "-9.0451645",
+"lon": "125.6534297",
+"name": "Same",
+"display_name": "Same, Manufahi, East Timor",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.32592895108882386,
+"boundingbox": [
+"-9.1940800",
+"-8.8960896",
+"125.5860291",
+"125.8103180"
+],
+"class": "boundary",
+"address": {
+"state": "Manufahi",
+"country": "East Timor",
+"country_code": "tl"
+}
+},
+{
+"lat": "-4.2038295",
+"lon": "37.9218661",
+"name": "Same",
+"display_name": "Same, Kilimanjaro, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.3047903492217065,
+"boundingbox": [
+"-4.6160216",
+"-3.7915266",
+"37.4603306",
+"38.4048568"
+],
+"class": "boundary",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Same|tz,ke,ug|en": [
+{
+"lat": "-4.0681581",
+"lon": "37.7438080",
+"name": "Same",
+"display_name": "Same, Kilimanjaro, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.38135438604633176,
+"boundingbox": [
+"-4.1081581",
+"-4.0281581",
+"37.7038080",
+"37.7838080"
+],
+"class": "place",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-4.2038295",
+"lon": "37.9218661",
+"name": "Same",
+"display_name": "Same, Kilimanjaro, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.3047903492217065,
+"boundingbox": [
+"-4.6160216",
+"-3.7915266",
+"37.4603306",
+"38.4048568"
+],
+"class": "boundary",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Rusumo||": [
+{
+"lat": "-1.6734190",
+"lon": "30.0923635",
+"name": "Rusumo",
+"display_name": "Rusumo, Gicumbi District, Northern Province, Rwanda",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.1600431303883421,
+"boundingbox": [
+"-1.7134190",
+"-1.6334190",
+"30.0523635",
+"30.1323635"
+],
+"class": "place",
+"address": {
+"state": "Northern Province",
+"country": "Rwanda",
+"country_code": "rw"
+}
+},
+{
+"lat": "-1.4243663",
+"lon": "29.8242347",
+"name": "Rusumo",
+"display_name": "Rusumo, Butaro, Burera District, Northern Province, Rwanda",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-1.4268104",
+"-1.4213839",
+"29.8164040",
+"29.8317931"
+],
+"class": "waterway",
+"address": {
+"state": "Northern Province",
+"country": "Rwanda",
+"country_code": "rw"
+}
+},
+{
+"lat": "-2.4488757",
+"lon": "30.8041796",
+"name": "Rusumo",
+"display_name": "Rusumo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-2.4688757",
+"-2.4288757",
+"30.7841796",
+"30.8241796"
+],
+"class": "place",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.4110472",
+"lon": "29.6845176",
+"name": "Rusumo",
+"display_name": "Rusumo, Rwaniro, Huye District, Southern Province, Rwanda",
+"category": "waterway",
+"type": "stream",
+"addresstype": "stream",
+"importance": 0.10671166781109329,
+"boundingbox": [
+"-2.4136636",
+"-2.4087408",
+"29.6815295",
+"29.6879445"
+],
+"class": "waterway",
+"address": {
+"state": "Southern Province",
+"country": "Rwanda",
+"country_code": "rw"
+}
+},
+{
+"lat": "-2.3827946",
+"lon": "30.7833047",
+"name": "Rusumo Falls",
+"display_name": "Rusumo Falls, Rusumo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "waterway",
+"type": "waterfall",
+"addresstype": "waterfall",
+"importance": 0.32076214465567665,
+"boundingbox": [
+"-2.3828446",
+"-2.3827446",
+"30.7832547",
+"30.7833547"
+],
+"class": "waterway",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Rusumo||en": [
+{
+"lat": "-1.6734190",
+"lon": "30.0923635",
+"name": "Rusumo",
+"display_name": "Rusumo, Gicumbi District, Northern Province, Rwanda",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.1600431303883421,
+"boundingbox": [
+"-1.7134190",
+"-1.6334190",
+"30.0523635",
+"30.1323635"
+],
+"class": "place",
+"address": {
+"state": "Northern Province",
+"country": "Rwanda",
+"country_code": "rw"
+}
+},
+{
+"lat": "-1.4243663",
+"lon": "29.8242347",
+"name": "Rusumo",
+"display_name": "Rusumo, Butaro, Burera District, Northern Province, Rwanda",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-1.4268104",
+"-1.4213839",
+"29.8164040",
+"29.8317931"
+],
+"class": "waterway",
+"address": {
+"state": "Northern Province",
+"country": "Rwanda",
+"country_code": "rw"
+}
+},
+{
+"lat": "-2.5483684",
+"lon": "30.8104813",
+"name": "Rusumo",
+"display_name": "Rusumo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-2.5683684",
+"-2.5283684",
+"30.7904813",
+"30.8304813"
+],
+"class": "place",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.4110472",
+"lon": "29.6845176",
+"name": "Rusumo",
+"display_name": "Rusumo, Rwaniro, Huye District, Southern Province, Rwanda",
+"category": "waterway",
+"type": "stream",
+"addresstype": "stream",
+"importance": 0.10671166781109329,
+"boundingbox": [
+"-2.4136636",
+"-2.4087408",
+"29.6815295",
+"29.6879445"
+],
+"class": "waterway",
+"address": {
+"state": "Southern Province",
+"country": "Rwanda",
+"country_code": "rw"
+}
+},
+{
+"lat": "-2.3827946",
+"lon": "30.7833047",
+"name": "Rusumo Falls",
+"display_name": "Rusumo Falls, Rusumo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "waterway",
+"type": "waterfall",
+"addresstype": "waterfall",
+"importance": 0.32076214465567665,
+"boundingbox": [
+"-2.3828446",
+"-2.3827446",
+"30.7832547",
+"30.7833547"
+],
+"class": "waterway",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Rusumo|tz,ke,ug|en": [
+{
+"lat": "-2.5483684",
+"lon": "30.8104813",
+"name": "Rusumo",
+"display_name": "Rusumo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-2.5683684",
+"-2.5283684",
+"30.7904813",
+"30.8304813"
+],
+"class": "place",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.3981796",
+"lon": "30.7698055",
+"name": "Rusumo",
+"display_name": "Rusumo, Ngara-Rusumo Road, Nakatunga, Murukulazo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "amenity",
+"type": "clinic",
+"addresstype": "amenity",
+"importance": 3.750133516437045e-05,
+"boundingbox": [
+"-2.3982326",
+"-2.3981167",
+"30.7697413",
+"30.7698697"
+],
+"class": "amenity",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.3827946",
+"lon": "30.7833047",
+"name": "Rusumo Falls",
+"display_name": "Rusumo Falls, Rusumo, Ngara, Kagera, Lake Zone, Tanzania",
+"category": "waterway",
+"type": "waterfall",
+"addresstype": "waterfall",
+"importance": 0.32076214465567665,
+"boundingbox": [
+"-2.3828446",
+"-2.3827446",
+"30.7832547",
+"30.7833547"
+],
+"class": "waterway",
+"address": {
+"state": "Kagera",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kenya||": [
+{
+"lat": "0.2793165",
+"lon": "37.5164935",
+"name": "Kenya(1986-2011)",
+"display_name": "Kenya(1986-2011), Kenya",
+"category": "boundary",
+"type": "historic:administrative",
+"addresstype": "historic:administrative",
+"importance": 0.783477911008153,
+"boundingbox": [
+"-4.8995204",
+"5.4580800",
+"33.9096888",
+"41.9067502"
+],
+"class": "boundary",
+"address": {
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "1.4419683",
+"lon": "38.4313975",
+"name": "Kenya",
+"display_name": "Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.783477911008153,
+"boundingbox": [
+"-4.8995204",
+"4.6200000",
+"33.9096888",
+"41.9067502"
+],
+"class": "boundary",
+"address": {
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Kenya||en": [
+{
+"lat": "0.2793165",
+"lon": "37.5164935",
+"name": "Kenya",
+"display_name": "Kenya",
+"category": "boundary",
+"type": "historic:administrative",
+"addresstype": "historic:administrative",
+"importance": 0.783477911008153,
+"boundingbox": [
+"-4.8995204",
+"5.4580800",
+"33.9096888",
+"41.9067502"
+],
+"class": "boundary",
+"address": {
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "1.4419683",
+"lon": "38.4313975",
+"name": "Kenya",
+"display_name": "Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.783477911008153,
+"boundingbox": [
+"-4.8995204",
+"4.6200000",
+"33.9096888",
+"41.9067502"
+],
+"class": "boundary",
+"address": {
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Kenya|tz,ke,ug|en": [
+{
+"lat": "0.2793165",
+"lon": "37.5164935",
+"name": "Kenya",
+"display_name": "Kenya",
+"category": "boundary",
+"type": "historic:administrative",
+"addresstype": "historic:administrative",
+"importance": 0.783477911008153,
+"boundingbox": [
+"-4.8995204",
+"5.4580800",
+"33.9096888",
+"41.9067502"
+],
+"class": "boundary",
+"address": {
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "1.4419683",
+"lon": "38.4313975",
+"name": "Kenya",
+"display_name": "Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.783477911008153,
+"boundingbox": [
+"-4.8995204",
+"4.6200000",
+"33.9096888",
+"41.9067502"
+],
+"class": "boundary",
+"address": {
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Uganda||": [
+{
+"lat": "1.5333554",
+"lon": "32.2166578",
+"name": "Uganda",
+"display_name": "Uganda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.7557375338648886,
+"boundingbox": [
+"-1.4823179",
+"4.2340766",
+"29.5734330",
+"35.0003080"
+],
+"class": "boundary",
+"address": {
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.7433309",
+"lon": "29.6303390",
+"name": "Ishasha",
+"display_name": "Ishasha, Nord-Kivu, Uganda, Ishasha",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.34670416800183107,
+"boundingbox": [
+"-0.7610476",
+"-0.7274253",
+"29.6279946",
+"29.6322244"
+],
+"class": "boundary",
+"address": {
+"state": "Nord-Kivu",
+"country": "Ishasha",
+"country_code": "ug"
+}
+}
+],
+"Uganda||en": [
+{
+"lat": "1.5333554",
+"lon": "32.2166578",
+"name": "Uganda",
+"display_name": "Uganda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.7557375338648886,
+"boundingbox": [
+"-1.4823179",
+"4.2340766",
+"29.5734330",
+"35.0003080"
+],
+"class": "boundary",
+"address": {
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"Uganda|tz,ke,ug|en": [
+{
+"lat": "1.5333554",
+"lon": "32.2166578",
+"name": "Uganda",
+"display_name": "Uganda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "country",
+"importance": 0.7557375338648886,
+"boundingbox": [
+"-1.4823179",
+"4.2340766",
+"29.5734330",
+"35.0003080"
+],
+"class": "boundary",
+"address": {
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"Dodma||": [
+{
+"lat": "21.0121363",
+"lon": "79.2566156",
+"name": "Dodma",
+"display_name": "Dodma, Kuhi Taluka, Nagpur, Maharashtra, 441202, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"20.9921363",
+"21.0321363",
+"79.2366156",
+"79.2766156"
+],
+"class": "place",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+}
+],
+"Dodma||en": [
+{
+"lat": "21.0121363",
+"lon": "79.2566156",
+"name": "Dodma",
+"display_name": "Dodma, Kuhi Taluka, Nagpur, Maharashtra, 441202, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"20.9921363",
+"21.0321363",
+"79.2366156",
+"79.2766156"
+],
+"class": "place",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+}
+],
+"Dodma|tz,ke,ug|en": [],
+"Iringa mjini||": [],
+"Iringa mjini||en": [],
+"Iringa mjini|tz,ke,ug|en": [],
+"Mpaka wa Tunduma||": [],
+"Mpaka wa Tunduma||en": [],
+"Mpaka wa Tunduma|tz,ke,ug|en": [],
+"Dar es Salaam Port, Tanzania||": [],
+"Dar es Salaam Port, Tanzania||en": [],
+"Dar es Salaam Port, Tanzania|tz,ke,ug|en": [],
+"Dodoma||": [
+{
+"lat": "-6.1791181",
+"lon": "35.7468174",
+"name": "Dodoma",
+"display_name": "Dodoma, Dodoma City, Dodoma, Central Zone, 41110, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.5367348482060351,
+"boundingbox": [
+"-6.3391181",
+"-6.0191181",
+"35.5868174",
+"35.9068174"
+],
+"class": "place",
+"address": {
+"state": "Dodoma",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.0102878",
+"lon": "35.8245033",
+"name": "Dodoma",
+"display_name": "Dodoma, Central Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.489042119831733,
+"boundingbox": [
+"-7.3793628",
+"-4.3150763",
+"35.0535167",
+"36.9648117"
+],
+"class": "boundary",
+"address": {
+"state": "Dodoma",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Singida||": [
+{
+"lat": "-5.2902148",
+"lon": "34.6367444",
+"name": "Singida",
+"display_name": "Singida, Central Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.48032914674690963,
+"boundingbox": [
+"-7.5368228",
+"-3.8031651",
+"33.4873023",
+"35.3571751"
+],
+"class": "boundary",
+"address": {
+"state": "Singida",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-4.8195746",
+"lon": "34.7498283",
+"name": "Singida",
+"display_name": "Singida, Singida Municipal, Singida, Central Zone, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.38154785896147225,
+"boundingbox": [
+"-4.9795746",
+"-4.6595746",
+"34.5898283",
+"34.9098283"
+],
+"class": "place",
+"address": {
+"state": "Singida",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-4.7254269",
+"lon": "34.9743306",
+"name": "Singida",
+"display_name": "Singida, Central Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.2836220396951343,
+"boundingbox": [
+"-5.0420476",
+"-4.4074266",
+"34.5997061",
+"35.3414422"
+],
+"class": "boundary",
+"address": {
+"state": "Singida",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kigali||": [
+{
+"lat": "-1.9534357",
+"lon": "30.1140089",
+"name": "City of Kigali",
+"display_name": "City of Kigali, Rwanda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.6053227437746358,
+"boundingbox": [
+"-2.0798215",
+"-1.7795809",
+"29.9795259",
+"30.2798704"
+],
+"class": "boundary",
+"address": {
+"country": "Rwanda",
+"country_code": "rw"
+}
+}
+],
+"Kigali||en": [
+{
+"lat": "-1.9534357",
+"lon": "30.1140089",
+"name": "City of Kigali",
+"display_name": "City of Kigali, Rwanda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.6053227437746358,
+"boundingbox": [
+"-2.0798215",
+"-1.7795809",
+"29.9795259",
+"30.2798704"
+],
+"class": "boundary",
+"address": {
+"country": "Rwanda",
+"country_code": "rw"
+}
+}
+],
+"Kigali|tz,ke,ug|en": [
+{
+"lat": "-0.7708950",
+"lon": "30.9575483",
+"name": "Kigali",
+"display_name": "Kigali, Kashojwa, Buganza, Isingiro, Western Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"-0.7908950",
+"-0.7508950",
+"30.9375483",
+"30.9775483"
+],
+"class": "place",
+"address": {
+"state": "Isingiro",
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"Lusaka||": [
+{
+"lat": "-15.4163395",
+"lon": "28.2818414",
+"name": "Lusaka",
+"display_name": "Lusaka, Lusaka District, Lusaka Province, 10101, Zambia",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.602100502612426,
+"boundingbox": [
+"-15.5763395",
+"-15.2563395",
+"28.1218414",
+"28.4418414"
+],
+"class": "place",
+"address": {
+"state": "Lusaka Province",
+"country": "Zambia",
+"country_code": "zm"
+}
+},
+{
+"lat": "-15.3576090",
+"lon": "29.1653092",
+"name": "Lusaka Province",
+"display_name": "Lusaka Province, Zambia",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.44889533757221894,
+"boundingbox": [
+"-15.9700965",
+"-14.6431412",
+"27.7691050",
+"30.4208014"
+],
+"class": "boundary",
+"address": {
+"state": "Lusaka Province",
+"country": "Zambia",
+"country_code": "zm"
+}
+}
+],
+"Lusaka||en": [
+{
+"lat": "-15.4163395",
+"lon": "28.2818414",
+"name": "Lusaka",
+"display_name": "Lusaka, Lusaka District, Lusaka Province, 10101, Zambia",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.602100502612426,
+"boundingbox": [
+"-15.5763395",
+"-15.2563395",
+"28.1218414",
+"28.4418414"
+],
+"class": "place",
+"address": {
+"state": "Lusaka Province",
+"country": "Zambia",
+"country_code": "zm"
+}
+},
+{
+"lat": "-15.3576090",
+"lon": "29.1653092",
+"name": "Lusaka Province",
+"display_name": "Lusaka Province, Zambia",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.44889533757221894,
+"boundingbox": [
+"-15.9700965",
+"-14.6431412",
+"27.7691050",
+"30.4208014"
+],
+"class": "boundary",
+"address": {
+"state": "Lusaka Province",
+"country": "Zambia",
+"country_code": "zm"
+}
+}
+],
+"Lusaka|tz,ke,ug|en": [
+{
+"lat": "0.2876346",
+"lon": "32.5869956",
+"name": "Lusaka",
+"display_name": "Lusaka, Kampala, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467339215686274,
+"boundingbox": [
+"0.2676346",
+"0.3076346",
+"32.5669956",
+"32.6069956"
+],
+"class": "place",
+"address": {
+"state": "Central Region",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "1.0720816",
+"lon": "34.2137387",
+"name": "Lusaka",
+"display_name": "Lusaka, Mbale City, Bugisa sub-region, Eastern Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467146005951018,
+"boundingbox": [
+"1.0520816",
+"1.0920816",
+"34.1937387",
+"34.2337387"
+],
+"class": "place",
+"address": {
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.2024501",
+"lon": "35.9234764",
+"name": "Lusaka",
+"display_name": "Lusaka, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.2224501",
+"-0.1824501",
+"35.9034764",
+"35.9434764"
+],
+"class": "place",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.5404975",
+"lon": "31.6549399",
+"name": "Lusaka",
+"display_name": "Lusaka, Kyotera, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.5604975",
+"-0.5204975",
+"31.6349399",
+"31.6749399"
+],
+"class": "place",
+"address": {
+"state": "Kyotera",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.3270130",
+"lon": "31.3458822",
+"name": "Lusaka",
+"display_name": "Lusaka, Lwengo, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.3470130",
+"-0.3070130",
+"31.3258822",
+"31.3658822"
+],
+"class": "place",
+"address": {
+"state": "Lwengo",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-8.4866498",
+"lon": "32.0225898",
+"name": "Lusaka",
+"display_name": "Lusaka, Sumbawanga Rural, Rukwa Region, Southern Highlands Zone, Tanzania",
+"category": "landuse",
+"type": "residential",
+"addresstype": "residential",
+"importance": 0.08000999999999997,
+"boundingbox": [
+"-8.4981485",
+"-8.4763235",
+"32.0187090",
+"32.0277128"
+],
+"class": "landuse",
+"address": {
+"state": "Rukwa Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-0.2095084",
+"lon": "35.9316235",
+"name": "Lusaka",
+"display_name": "Lusaka, Chergei Road, Lower Mangu C, Menengai West ward, Rongai, Nakuru, Kenya",
+"category": "building",
+"type": "yes",
+"addresstype": "building",
+"importance": 4.5001144426596745e-05,
+"boundingbox": [
+"-0.2095785",
+"-0.2094397",
+"35.9315541",
+"35.9317071"
+],
+"class": "building",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Nzega||": [
+{
+"lat": "-4.4020691",
+"lon": "32.9818284",
+"name": "Nzega",
+"display_name": "Nzega, Tabora, Central Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.3272701010450185,
+"boundingbox": [
+"-4.9030307",
+"-3.9007854",
+"32.5362180",
+"33.4201108"
+],
+"class": "boundary",
+"address": {
+"state": "Tabora",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Nzega||en": [
+{
+"lat": "-4.4020691",
+"lon": "32.9818284",
+"name": "Nzega",
+"display_name": "Nzega, Tabora Region, Central Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.3272701010450185,
+"boundingbox": [
+"-4.9030307",
+"-3.9007854",
+"32.5362180",
+"33.4201108"
+],
+"class": "boundary",
+"address": {
+"state": "Tabora Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Nzega|tz,ke,ug|en": [
+{
+"lat": "-4.4020691",
+"lon": "32.9818284",
+"name": "Nzega",
+"display_name": "Nzega, Tabora Region, Central Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.3272701010450185,
+"boundingbox": [
+"-4.9030307",
+"-3.9007854",
+"32.5362180",
+"33.4201108"
+],
+"class": "boundary",
+"address": {
+"state": "Tabora Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kariakoo||": [
+{
+"lat": "-6.8204216",
+"lon": "39.2758064",
+"name": "Kariakoo",
+"display_name": "Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "ward",
+"importance": 0.16006530327306018,
+"boundingbox": [
+"-6.8237065",
+"-6.8169922",
+"39.2699412",
+"39.2799827"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-5.0519227",
+"lon": "32.8127481",
+"name": "Kariakoo",
+"display_name": "Kariakoo, Tabora, Tabora Muncipal, Tabora, Central Zone, 45102, Tanzania",
+"category": "place",
+"type": "mtaa",
+"addresstype": "mtaa",
+"importance": 0.1067164805065995,
+"boundingbox": [
+"-5.0519727",
+"-5.0518727",
+"32.8126981",
+"32.8127981"
+],
+"class": "place",
+"address": {
+"state": "Tabora",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kariakoo||en": [
+{
+"lat": "-6.8204216",
+"lon": "39.2758064",
+"name": "Kariakoo",
+"display_name": "Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "ward",
+"importance": 0.16006530327306018,
+"boundingbox": [
+"-6.8237065",
+"-6.8169922",
+"39.2699412",
+"39.2799827"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-5.0519227",
+"lon": "32.8127481",
+"name": "Kariakoo",
+"display_name": "Kariakoo, Tabora, Tabora Muncipal, Tabora Region, Central Zone, 45102, Tanzania",
+"category": "place",
+"type": "mtaa",
+"addresstype": "mtaa",
+"importance": 0.1067164805065995,
+"boundingbox": [
+"-5.0519727",
+"-5.0518727",
+"32.8126981",
+"32.8127981"
+],
+"class": "place",
+"address": {
+"state": "Tabora Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kariakoo|tz,ke,ug|en": [
+{
+"lat": "-6.8204216",
+"lon": "39.2758064",
+"name": "Kariakoo",
+"display_name": "Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "ward",
+"importance": 0.16006530327306018,
+"boundingbox": [
+"-6.8237065",
+"-6.8169922",
+"39.2699412",
+"39.2799827"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-5.0519227",
+"lon": "32.8127481",
+"name": "Kariakoo",
+"display_name": "Kariakoo, Tabora, Tabora Muncipal, Tabora Region, Central Zone, 45102, Tanzania",
+"category": "place",
+"type": "mtaa",
+"addresstype": "mtaa",
+"importance": 0.1067164805065995,
+"boundingbox": [
+"-5.0519727",
+"-5.0518727",
+"32.8126981",
+"32.8127981"
+],
+"class": "place",
+"address": {
+"state": "Tabora Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kariakoo Market||": [
+{
+"lat": "-6.8196728",
+"lon": "39.2749308",
+"name": "Kariakoo Market Corporation",
+"display_name": "Kariakoo Market Corporation, Tandamti Street, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "amenity",
+"type": "marketplace",
+"addresstype": "amenity",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8201484",
+"-6.8191973",
+"39.2745395",
+"39.2753220"
+],
+"class": "amenity",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8192860",
+"lon": "39.2753032",
+"name": "Kariakoo Market Cooperation",
+"display_name": "Kariakoo Market Cooperation, Tandamti Street, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "amenity",
+"type": "marketplace",
+"addresstype": "amenity",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8193360",
+"-6.8192360",
+"39.2752532",
+"39.2753532"
+],
+"class": "amenity",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8216436",
+"lon": "39.2773084",
+"name": "Market Makers",
+"display_name": "Market Makers, Agrey Street, Misheni Kota, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "shop",
+"type": "interior_decoration",
+"addresstype": "shop",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8216936",
+"-6.8215936",
+"39.2772584",
+"39.2773584"
+],
+"class": "shop",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kariakoo Market||en": [
+{
+"lat": "-6.8196728",
+"lon": "39.2749308",
+"name": "Kariakoo Market Corporation",
+"display_name": "Kariakoo Market Corporation, Tandamti Street, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "amenity",
+"type": "marketplace",
+"addresstype": "amenity",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8201484",
+"-6.8191973",
+"39.2745395",
+"39.2753220"
+],
+"class": "amenity",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8192860",
+"lon": "39.2753032",
+"name": "Kariakoo Market Cooperation",
+"display_name": "Kariakoo Market Cooperation, Tandamti Street, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "amenity",
+"type": "marketplace",
+"addresstype": "amenity",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8193360",
+"-6.8192360",
+"39.2752532",
+"39.2753532"
+],
+"class": "amenity",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8216436",
+"lon": "39.2773084",
+"name": "Market Makers",
+"display_name": "Market Makers, Agrey Street, Misheni Kota, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "shop",
+"type": "interior_decoration",
+"addresstype": "shop",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8216936",
+"-6.8215936",
+"39.2772584",
+"39.2773584"
+],
+"class": "shop",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kariakoo Market|tz,ke,ug|en": [
+{
+"lat": "-6.8196728",
+"lon": "39.2749308",
+"name": "Kariakoo Market Corporation",
+"display_name": "Kariakoo Market Corporation, Tandamti Street, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "amenity",
+"type": "marketplace",
+"addresstype": "amenity",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8201484",
+"-6.8191973",
+"39.2745395",
+"39.2753220"
+],
+"class": "amenity",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8192860",
+"lon": "39.2753032",
+"name": "Kariakoo Market Cooperation",
+"display_name": "Kariakoo Market Cooperation, Tandamti Street, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "amenity",
+"type": "marketplace",
+"addresstype": "amenity",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8193360",
+"-6.8192360",
+"39.2752532",
+"39.2753532"
+],
+"class": "amenity",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.8216436",
+"lon": "39.2773084",
+"name": "Market Makers",
+"display_name": "Market Makers, Agrey Street, Misheni Kota, Kariakoo, Ilala Municipal, Dar es Salaam, Coastal Zone, 11106, Tanzania",
+"category": "shop",
+"type": "interior_decoration",
+"addresstype": "shop",
+"importance": 6.530327306015132e-05,
+"boundingbox": [
+"-6.8216936",
+"-6.8215936",
+"39.2772584",
+"39.2773584"
+],
+"class": "shop",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Zanzibar||": [
+{
+"lat": "-6.0999709",
+"lon": "39.3209535",
+"name": "Zanzibar زنجبار",
+"display_name": "Zanzibar زنجبار, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "region",
+"importance": 0.6203321721661702,
+"boundingbox": [
+"-6.4780572",
+"-4.8643588",
+"39.1816556",
+"39.8761587"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.1664908",
+"lon": "39.2074312",
+"name": "Zanzibar City مدينة زنجبار",
+"display_name": "Zanzibar City مدينة زنجبار, Mjini, Unguja Mjini Magharibi, Zanzibar زنجبار, 71109, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.4784646759294581,
+"boundingbox": [
+"-6.3264908",
+"-6.0064908",
+"39.0474312",
+"39.3674312"
+],
+"class": "place",
+"address": {
+"state": "Unguja Mjini Magharibi",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Zanzibar||en": [
+{
+"lat": "-6.0999709",
+"lon": "39.3209535",
+"name": "Zanzibar",
+"display_name": "Zanzibar, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "region",
+"importance": 0.6203321721661702,
+"boundingbox": [
+"-6.4780572",
+"-4.8643588",
+"39.1816556",
+"39.8761587"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.1664908",
+"lon": "39.2074312",
+"name": "Zanzibar City",
+"display_name": "Zanzibar City, Mjini, Zanzibar Urban/West, Zanzibar, 71109, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.4784646759294581,
+"boundingbox": [
+"-6.3264908",
+"-6.0064908",
+"39.0474312",
+"39.3674312"
+],
+"class": "place",
+"address": {
+"state": "Zanzibar Urban/West",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Zanzibar|tz,ke,ug|en": [
+{
+"lat": "-6.0999709",
+"lon": "39.3209535",
+"name": "Zanzibar",
+"display_name": "Zanzibar, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "region",
+"importance": 0.6203321721661702,
+"boundingbox": [
+"-6.4780572",
+"-4.8643588",
+"39.1816556",
+"39.8761587"
+],
+"class": "boundary",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.1664908",
+"lon": "39.2074312",
+"name": "Zanzibar City",
+"display_name": "Zanzibar City, Mjini, Zanzibar Urban/West, Zanzibar, 71109, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.4784646759294581,
+"boundingbox": [
+"-6.3264908",
+"-6.0064908",
+"39.0474312",
+"39.3674312"
+],
+"class": "place",
+"address": {
+"state": "Zanzibar Urban/West",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Hoima||": [
+{
+"lat": "1.5661927",
+"lon": "31.1480968",
+"name": "Hoima",
+"display_name": "Hoima, Western Region, Uganda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.46799433978285576,
+"boundingbox": [
+"1.2716957",
+"1.8589575",
+"30.7994797",
+"31.5876580"
+],
+"class": "boundary",
+"address": {
+"state": "Hoima",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "1.4309760",
+"lon": "31.3525120",
+"name": "Hoima City",
+"display_name": "Hoima City, Western Region, Uganda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.35557074529832616,
+"boundingbox": [
+"1.3565951",
+"1.5147661",
+"31.2671684",
+"31.4366164"
+],
+"class": "boundary",
+"address": {
+"state": "Western Region",
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"Himo||": [
+{
+"lat": "-3.3881209",
+"lon": "37.5467977",
+"name": "Himo",
+"display_name": "Himo, Moshi Rural, Kilimanjaro, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.1600375013351644,
+"boundingbox": [
+"-3.4281209",
+"-3.3481209",
+"37.5067977",
+"37.5867977"
+],
+"class": "place",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "64.5062852",
+"lon": "11.9773218",
+"name": "Himo",
+"display_name": "Himo, Ranemsletta, Overhalla, Trøndelag, 7863, Norge",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.13338667200732432,
+"boundingbox": [
+"64.4862852",
+"64.5262852",
+"11.9573218",
+"11.9973218"
+],
+"class": "place",
+"address": {
+"country": "Norge",
+"country_code": "no"
+}
+}
+],
+"Himo||en": [
+{
+"lat": "-3.3881209",
+"lon": "37.5467977",
+"name": "Himo",
+"display_name": "Himo, Moshi Rural, Kilimanjaro, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.1600375013351644,
+"boundingbox": [
+"-3.4281209",
+"-3.3481209",
+"37.5067977",
+"37.5867977"
+],
+"class": "place",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "64.5062852",
+"lon": "11.9773218",
+"name": "Himo",
+"display_name": "Himo, Ranemsletta, Overhalla, Trøndelag, 7863, Norway",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.13338667200732432,
+"boundingbox": [
+"64.4862852",
+"64.5262852",
+"11.9573218",
+"11.9973218"
+],
+"class": "place",
+"address": {
+"country": "Norway",
+"country_code": "no"
+}
+},
+{
+"lat": "37.0473707",
+"lon": "41.1578854",
+"name": "Himu",
+"display_name": "Himu, Al-Qamishli Subdistrict, Al-Qamishli District, Al-Hasaka Governorate, Syria",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14672402761882958,
+"boundingbox": [
+"37.0273707",
+"37.0673707",
+"41.1378854",
+"41.1778854"
+],
+"class": "place",
+"address": {
+"state": "Al-Hasaka Governorate",
+"country": "Syria",
+"country_code": "sy"
+}
+}
+],
+"Himo|tz,ke,ug|en": [
+{
+"lat": "-3.3881209",
+"lon": "37.5467977",
+"name": "Himo",
+"display_name": "Himo, Moshi Rural, Kilimanjaro, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.1600375013351644,
+"boundingbox": [
+"-3.4281209",
+"-3.3481209",
+"37.5067977",
+"37.5867977"
+],
+"class": "place",
+"address": {
+"state": "Kilimanjaro",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Bagamoyo||": [
+{
+"lat": "-6.4422075",
+"lon": "38.9062189",
+"name": "Bagamoyo",
+"display_name": "Bagamoyo, Pwani, Coastal Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.4381868346284336,
+"boundingbox": [
+"-6.4822075",
+"-6.4022075",
+"38.8662189",
+"38.9462189"
+],
+"class": "place",
+"address": {
+"state": "Pwani",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-6.4450266",
+"lon": "38.7746855",
+"name": "Bagamoyo",
+"display_name": "Bagamoyo, Pwani, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.21822785325192331,
+"boundingbox": [
+"-6.6635729",
+"-6.2265867",
+"38.5058451",
+"39.1219352"
+],
+"class": "boundary",
+"address": {
+"state": "Pwani",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-25.8964552",
+"lon": "32.5648535",
+"name": "Bagamoio",
+"display_name": "Bagamoio, Distrito Municipal de KaMubukwana, Cidade de Maputo, Zona Sul, 0105-03, Moçambique",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "neighbourhood",
+"importance": 0.18673393530174712,
+"boundingbox": [
+"-25.9045236",
+"-25.8905865",
+"32.5550641",
+"32.5829058"
+],
+"class": "boundary",
+"address": {
+"country": "Moçambique",
+"country_code": "mz"
+}
+}
+],
+"Tunduma||": [
+{
+"lat": "-9.3101642",
+"lon": "32.7675250",
+"name": "Tunduma",
+"display_name": "Tunduma, Songwe, Southern Highlands Zone, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.26922332516764147,
+"boundingbox": [
+"-9.4701642",
+"-9.1501642",
+"32.6075250",
+"32.9275250"
+],
+"class": "place",
+"address": {
+"state": "Songwe",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "3.3915300",
+"lon": "21.0210260",
+"name": "Tunduma",
+"display_name": "Tunduma, Nord-Ubangi, République démocratique du Congo",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"3.3715300",
+"3.4115300",
+"21.0010260",
+"21.0410260"
+],
+"class": "place",
+"address": {
+"state": "Nord-Ubangi",
+"country": "République démocratique du Congo",
+"country_code": "cd"
+}
+},
+{
+"lat": "-9.3142939",
+"lon": "32.8065513",
+"name": "Tunduma",
+"display_name": "Tunduma, Songwe, Southern Highlands Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.14389741120638372,
+"boundingbox": [
+"-9.3825119",
+"-9.2389020",
+"32.7288573",
+"32.8768653"
+],
+"class": "boundary",
+"address": {
+"state": "Songwe",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-11.5243167",
+"lon": "34.0760612",
+"name": "Tunduma",
+"display_name": "Tunduma, Kavuzi Trading Center, Nkhata Bay, Northern Region, Malawi",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.1333797306782635,
+"boundingbox": [
+"-11.5443167",
+"-11.5043167",
+"34.0560612",
+"34.0960612"
+],
+"class": "place",
+"address": {
+"state": "Nkhata Bay",
+"country": "Malawi",
+"country_code": "mw"
+}
+}
+],
+"Arusha||": [
+{
+"lat": "-3.3696827",
+"lon": "36.6880794",
+"name": "Arusha",
+"display_name": "Arusha, Arusha Municipal, Arusha, Northern Zone, 23103, Tanzania",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.5170519255991147,
+"boundingbox": [
+"-3.5296827",
+"-3.2096827",
+"36.5280794",
+"36.8480794"
+],
+"class": "place",
+"address": {
+"state": "Arusha",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.7170632",
+"lon": "35.6812537",
+"name": "Arusha",
+"display_name": "Arusha, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.5012003947230182,
+"boundingbox": [
+"-4.1505146",
+"-1.6865484",
+"34.7500383",
+"37.4292843"
+],
+"class": "boundary",
+"address": {
+"state": "Arusha",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-3.5238666",
+"lon": "36.8004201",
+"name": "Arusha",
+"display_name": "Arusha, Northern Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.31298735030903774,
+"boundingbox": [
+"-3.6555506",
+"-3.0663996",
+"36.4698111",
+"36.8890600"
+],
+"class": "boundary",
+"address": {
+"state": "Arusha",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Lake Victoria||": [
+{
+"lat": "-1.2659378",
+"lon": "32.8685202",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Lake Zone, Tanzania",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.5827050138394245,
+"boundingbox": [
+"-3.0233812",
+"0.4915544",
+"31.5951025",
+"34.8543808"
+],
+"class": "water",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-38.2730658",
+"lon": "144.5915473",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Point Lonsdale, Victoria, Australia",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.29892160108322774,
+"boundingbox": [
+"-38.2773124",
+"-38.2687980",
+"144.5785847",
+"144.6050117"
+],
+"class": "water",
+"address": {
+"state": "Victoria",
+"country": "Australia",
+"country_code": "au"
+}
+},
+{
+"lat": "-33.9927623",
+"lon": "141.2757557",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, New South Wales, Australia",
+"category": "water",
+"type": "reservoir",
+"addresstype": "reservoir",
+"importance": 0.27236747457604304,
+"boundingbox": [
+"-34.0533419",
+"-33.9320432",
+"141.2123963",
+"141.3346419"
+],
+"class": "water",
+"address": {
+"state": "New South Wales",
+"country": "Australia",
+"country_code": "au"
+}
+},
+{
+"lat": "0.2804216",
+"lon": "32.6567708",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Kampala, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467339215686274,
+"boundingbox": [
+"0.2604216",
+"0.3004216",
+"32.6367708",
+"32.6767708"
+],
+"class": "place",
+"address": {
+"state": "Central Region",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.7607951",
+"lon": "31.8804069",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Masaka, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.7807951",
+"-0.7407951",
+"31.8604069",
+"31.9004069"
+],
+"class": "place",
+"address": {
+"state": "Masaka",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.9494342",
+"lon": "31.8850296",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Kyotera, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.9694342",
+"-0.9294342",
+"31.8650296",
+"31.9050296"
+],
+"class": "place",
+"address": {
+"state": "Kyotera",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "0.2415788",
+"lon": "33.1278647",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Buikwe, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.2215788",
+"0.2615788",
+"33.1078647",
+"33.1478647"
+],
+"class": "place",
+"address": {
+"state": "Buikwe",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "0.1798370",
+"lon": "32.8674889",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Mukono, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.1598370",
+"0.1998370",
+"32.8474889",
+"32.8874889"
+],
+"class": "place",
+"address": {
+"state": "Mukono",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "26.1688989",
+"lon": "-81.7878556",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, East Naples, Collier County, Florida, United States",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.13339265812161438,
+"boundingbox": [
+"26.1680706",
+"26.1697329",
+"-81.7884317",
+"-81.7868159"
+],
+"class": "water",
+"address": {
+"state": "Florida",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"lat": "61.5696796",
+"lon": "-149.4633415",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Wasilla, Matanuska-Susitna Borough, Alaska, United States",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.13339191653315022,
+"boundingbox": [
+"61.5696400",
+"61.5697331",
+"-149.4634957",
+"-149.4632092"
+],
+"class": "water",
+"address": {
+"state": "Alaska",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"Lake Victoria||en": [
+{
+"lat": "-1.2659378",
+"lon": "32.8685202",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Lake Zone, Tanzania",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.5827050138394245,
+"boundingbox": [
+"-3.0233812",
+"0.4915544",
+"31.5951025",
+"34.8543808"
+],
+"class": "water",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-38.2730658",
+"lon": "144.5915473",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Point Lonsdale, Victoria, Australia",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.29892160108322774,
+"boundingbox": [
+"-38.2773124",
+"-38.2687980",
+"144.5785847",
+"144.6050117"
+],
+"class": "water",
+"address": {
+"state": "Victoria",
+"country": "Australia",
+"country_code": "au"
+}
+},
+{
+"lat": "-33.9927623",
+"lon": "141.2757557",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, New South Wales, Australia",
+"category": "water",
+"type": "reservoir",
+"addresstype": "reservoir",
+"importance": 0.27236747457604304,
+"boundingbox": [
+"-34.0533419",
+"-33.9320432",
+"141.2123963",
+"141.3346419"
+],
+"class": "water",
+"address": {
+"state": "New South Wales",
+"country": "Australia",
+"country_code": "au"
+}
+},
+{
+"lat": "16.8386348",
+"lon": "96.1380135",
+"name": "Inya Lake",
+"display_name": "Inya Lake, Mayangon District, Yangon City, Yangon, Myanmar",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.2753675655596695,
+"boundingbox": [
+"16.8245817",
+"16.8526995",
+"96.1347575",
+"96.1550439"
+],
+"class": "water",
+"address": {
+"state": "Yangon",
+"country": "Myanmar",
+"country_code": "mm"
+}
+},
+{
+"lat": "0.2804216",
+"lon": "32.6567708",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Kampala, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467339215686274,
+"boundingbox": [
+"0.2604216",
+"0.3004216",
+"32.6367708",
+"32.6767708"
+],
+"class": "place",
+"address": {
+"state": "Central Region",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.7607951",
+"lon": "31.8804069",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Masaka, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.7807951",
+"-0.7407951",
+"31.8604069",
+"31.9004069"
+],
+"class": "place",
+"address": {
+"state": "Masaka",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.9494342",
+"lon": "31.8850296",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Kyotera, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.9694342",
+"-0.9294342",
+"31.8650296",
+"31.9050296"
+],
+"class": "place",
+"address": {
+"state": "Kyotera",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "0.2415788",
+"lon": "33.1278647",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Buikwe, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.2215788",
+"0.2615788",
+"33.1078647",
+"33.1478647"
+],
+"class": "place",
+"address": {
+"state": "Buikwe",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "0.1798370",
+"lon": "32.8674889",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Mukono, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.1598370",
+"0.1998370",
+"32.8474889",
+"32.8874889"
+],
+"class": "place",
+"address": {
+"state": "Mukono",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "26.1688989",
+"lon": "-81.7878556",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, East Naples, Collier County, Florida, United States",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.13339265812161438,
+"boundingbox": [
+"26.1680706",
+"26.1697329",
+"-81.7884317",
+"-81.7868159"
+],
+"class": "water",
+"address": {
+"state": "Florida",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"Lake Victoria|tz,ke,ug|en": [
+{
+"lat": "-1.2659378",
+"lon": "32.8685202",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Lake Zone, Tanzania",
+"category": "water",
+"type": "lake",
+"addresstype": "lake",
+"importance": 0.5827050138394245,
+"boundingbox": [
+"-3.0233812",
+"0.4915544",
+"31.5951025",
+"34.8543808"
+],
+"class": "water",
+"address": {
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "0.2610852",
+"lon": "32.6448845",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Kampala, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467339215686274,
+"boundingbox": [
+"0.2410852",
+"0.2810852",
+"32.6248845",
+"32.6648845"
+],
+"class": "place",
+"address": {
+"state": "Central Region",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.9494342",
+"lon": "31.8850296",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Kyotera, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.9694342",
+"-0.9294342",
+"31.8650296",
+"31.9050296"
+],
+"class": "place",
+"address": {
+"state": "Kyotera",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.7607951",
+"lon": "31.8804069",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Masaka, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-0.7807951",
+"-0.7407951",
+"31.8604069",
+"31.9004069"
+],
+"class": "place",
+"address": {
+"state": "Masaka",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "0.1798370",
+"lon": "32.8674889",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Mukono, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.1598370",
+"0.1998370",
+"32.8474889",
+"32.8874889"
+],
+"class": "place",
+"address": {
+"state": "Mukono",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "0.2415788",
+"lon": "33.1278647",
+"name": "Lake Victoria",
+"display_name": "Lake Victoria, Buikwe, Central Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.2215788",
+"0.2615788",
+"33.1078647",
+"33.1478647"
+],
+"class": "place",
+"address": {
+"state": "Buikwe",
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"Kampala||": [
+{
+"lat": "0.3177137",
+"lon": "32.5813539",
+"name": "Kampala",
+"display_name": "Kampala, Central Region, Uganda",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city",
+"importance": 0.627252448852867,
+"boundingbox": [
+"0.2143567",
+"0.4057676",
+"32.5098753",
+"32.6687413"
+],
+"class": "boundary",
+"address": {
+"state": "Central Region",
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"xqzvbn||": [],
+"xqzvbn||en": [],
+"xqzvbn|tz,ke,ug|en": [],
+"Kilwa||": [
+{
+"lat": "-9.0873022",
+"lon": "39.0292335",
+"name": "Kilwa",
+"display_name": "Kilwa, Lindi, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.31074813956852465,
+"boundingbox": [
+"-9.9221882",
+"-8.2527382",
+"38.4371090",
+"39.6564748"
+],
+"class": "boundary",
+"address": {
+"state": "Lindi",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-11.6688171",
+"lon": "27.4639992",
+"name": "Kilwa",
+"display_name": "Kilwa, Lido-Golf, Lubumbashi, Ville de Lubumbashi, Haut-Katanga, République démocratique du Congo",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "suburb",
+"importance": 0.16005929427023727,
+"boundingbox": [
+"-11.6748053",
+"-11.6617070",
+"27.4514453",
+"27.4708984"
+],
+"class": "boundary",
+"address": {
+"state": "Haut-Katanga",
+"country": "République démocratique du Congo",
+"country_code": "cd"
+}
+},
+{
+"lat": "-9.2774210",
+"lon": "28.3332110",
+"name": "Kilwa",
+"display_name": "Kilwa, Haut-Katanga, République démocratique du Congo",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"-9.3174210",
+"-9.2374210",
+"28.2932110",
+"28.3732110"
+],
+"class": "place",
+"address": {
+"state": "Haut-Katanga",
+"country": "République démocratique du Congo",
+"country_code": "cd"
+}
+},
+{
+"lat": "-9.5980735",
+"lon": "33.9419067",
+"name": "Kilwa",
+"display_name": "Kilwa, Kyela, Mbeya, Southern Highlands Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"-9.6180735",
+"-9.5780735",
+"33.9219067",
+"33.9619067"
+],
+"class": "place",
+"address": {
+"state": "Mbeya",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kilwa||en": [
+{
+"lat": "-9.0873022",
+"lon": "39.0292335",
+"name": "Kilwa",
+"display_name": "Kilwa, Lindi Region, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.31074813956852465,
+"boundingbox": [
+"-9.9221882",
+"-8.2527382",
+"38.4371090",
+"39.6564748"
+],
+"class": "boundary",
+"address": {
+"state": "Lindi Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-11.6688171",
+"lon": "27.4639992",
+"name": "Kilwa",
+"display_name": "Kilwa, Lido-Golf, Lubumbashi, Ville de Lubumbashi, Haut-Katanga, Democratic Republic of the Congo",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "suburb",
+"importance": 0.16005929427023727,
+"boundingbox": [
+"-11.6748053",
+"-11.6617070",
+"27.4514453",
+"27.4708984"
+],
+"class": "boundary",
+"address": {
+"state": "Haut-Katanga",
+"country": "Democratic Republic of the Congo",
+"country_code": "cd"
+}
+},
+{
+"lat": "-9.2774210",
+"lon": "28.3332110",
+"name": "Kilwa",
+"display_name": "Kilwa, Haut-Katanga, Democratic Republic of the Congo",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"-9.3174210",
+"-9.2374210",
+"28.2932110",
+"28.3732110"
+],
+"class": "place",
+"address": {
+"state": "Haut-Katanga",
+"country": "Democratic Republic of the Congo",
+"country_code": "cd"
+}
+},
+{
+"lat": "-9.5980735",
+"lon": "33.9419067",
+"name": "Kilwa",
+"display_name": "Kilwa, Kyela, Mbeya Region, Southern Highlands Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"-9.6180735",
+"-9.5780735",
+"33.9219067",
+"33.9619067"
+],
+"class": "place",
+"address": {
+"state": "Mbeya Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kilwa|tz,ke,ug|en": [
+{
+"lat": "-9.0873022",
+"lon": "39.0292335",
+"name": "Kilwa",
+"display_name": "Kilwa, Lindi Region, Coastal Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.31074813956852465,
+"boundingbox": [
+"-9.9221882",
+"-8.2527382",
+"38.4371090",
+"39.6564748"
+],
+"class": "boundary",
+"address": {
+"state": "Lindi Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-9.5980735",
+"lon": "33.9419067",
+"name": "Kilwa",
+"display_name": "Kilwa, Kyela, Mbeya Region, Southern Highlands Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"-9.6180735",
+"-9.5780735",
+"33.9219067",
+"33.9619067"
+],
+"class": "place",
+"address": {
+"state": "Mbeya Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Bondo||": [
+{
+"lat": "46.0002980",
+"lon": "10.6919710",
+"name": "Bondo",
+"display_name": "Bondo, Sella Giudicarie, Comunità delle Giudicarie, Provincia di Trento, Trentino-Alto Adige/Südtirol, 38087, Italia",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.5133631098010333,
+"boundingbox": [
+"45.9802980",
+"46.0202980",
+"10.6719710",
+"10.7119710"
+],
+"class": "place",
+"address": {
+"state": "Trentino-Alto Adige/Südtirol",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "45.8381592",
+"lon": "9.8541113",
+"name": "Bondo",
+"display_name": "Bondo, Colzate, Comunità Montana della Valle Seriana, Bergamo, Lombardia, 24020, Italia",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.4519984561927137,
+"boundingbox": [
+"45.8181592",
+"45.8581592",
+"9.8341113",
+"9.8741113"
+],
+"class": "place",
+"address": {
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "11.7666670",
+"lon": "-3.4333330",
+"name": "Bondo",
+"display_name": "Bondo, Yaho, Balé, Boucle du Mouhoun, Burkina Faso",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.39589062692589233,
+"boundingbox": [
+"11.7466670",
+"11.7866670",
+"-3.4533330",
+"-3.4133330"
+],
+"class": "place",
+"address": {
+"country": "Burkina Faso",
+"country_code": "bf"
+}
+},
+{
+"lat": "46.3348819",
+"lon": "9.5546105",
+"name": "Bondo",
+"display_name": "Bondo, Bregaglia, Maloja, Graubünden/Grischun/Grigioni, 7606, Schweiz / Suisse / Svizzera / Svizra",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.3649233439058235,
+"boundingbox": [
+"46.3148819",
+"46.3548819",
+"9.5346105",
+"9.5746105"
+],
+"class": "place",
+"address": {
+"state": "Graubünden/Grischun/Grigioni",
+"country": "Schweiz / Suisse / Svizzera / Svizra",
+"country_code": "ch"
+}
+},
+{
+"lat": "-0.1006181",
+"lon": "34.2253023",
+"name": "Bondo",
+"display_name": "Bondo, Siaya, Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "county",
+"importance": 0.24004500114442662,
+"boundingbox": [
+"-0.2465432",
+"0.0453239",
+"33.9846452",
+"34.3818334"
+],
+"class": "boundary",
+"address": {
+"state": "Siaya",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Bondo||en": [
+{
+"lat": "46.0002980",
+"lon": "10.6919710",
+"name": "Bondo",
+"display_name": "Bondo, Sella Giudicarie, Comunità delle Giudicarie, Provincia di Trento, Trentino – Alto Adige/Südtirol, 38087, Italy",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.5133631098010333,
+"boundingbox": [
+"45.9802980",
+"46.0202980",
+"10.6719710",
+"10.7119710"
+],
+"class": "place",
+"address": {
+"state": "Trentino – Alto Adige/Südtirol",
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "45.8381592",
+"lon": "9.8541113",
+"name": "Bondo",
+"display_name": "Bondo, Colzate, Comunità Montana della Valle Seriana, Bergamo, Lombardy, 24020, Italy",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.4519984561927137,
+"boundingbox": [
+"45.8181592",
+"45.8581592",
+"9.8341113",
+"9.8741113"
+],
+"class": "place",
+"address": {
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "11.7666670",
+"lon": "-3.4333330",
+"name": "Bondo",
+"display_name": "Bondo, Yaho, Balé, Boucle du Mouhoun, Burkina Faso",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.39589062692589233,
+"boundingbox": [
+"11.7466670",
+"11.7866670",
+"-3.4533330",
+"-3.4133330"
+],
+"class": "place",
+"address": {
+"country": "Burkina Faso",
+"country_code": "bf"
+}
+},
+{
+"lat": "46.3348819",
+"lon": "9.5546105",
+"name": "Bondo",
+"display_name": "Bondo, Bregaglia, Maloja, Grisons, 7606, Switzerland",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.3649233439058235,
+"boundingbox": [
+"46.3148819",
+"46.3548819",
+"9.5346105",
+"9.5746105"
+],
+"class": "place",
+"address": {
+"state": "Grisons",
+"country": "Switzerland",
+"country_code": "ch"
+}
+},
+{
+"lat": "-0.1006181",
+"lon": "34.2253023",
+"name": "Bondo",
+"display_name": "Bondo, Siaya County, Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "county",
+"importance": 0.24004500114442662,
+"boundingbox": [
+"-0.2465432",
+"0.0453239",
+"33.9846452",
+"34.3818334"
+],
+"class": "boundary",
+"address": {
+"state": "Siaya County",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Bondo|tz,ke,ug|en": [
+{
+"lat": "-0.1006181",
+"lon": "34.2253023",
+"name": "Bondo",
+"display_name": "Bondo, Siaya County, Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "county",
+"importance": 0.24004500114442662,
+"boundingbox": [
+"-0.2465432",
+"0.0453239",
+"33.9846452",
+"34.3818334"
+],
+"class": "boundary",
+"address": {
+"state": "Siaya County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0993654",
+"lon": "34.2739935",
+"name": "Bondo",
+"display_name": "Bondo, Siaya County, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"-0.1128671",
+"-0.0851889",
+"34.2559299",
+"34.2937641"
+],
+"class": "place",
+"address": {
+"state": "Siaya County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "2.8247630",
+"lon": "30.9953510",
+"name": "Bondo",
+"display_name": "Bondo, Ajia, Arua, Northern Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"2.8047630",
+"2.8447630",
+"30.9753510",
+"31.0153510"
+],
+"class": "place",
+"address": {
+"state": "Arua",
+"country": "Uganda",
+"country_code": "ug"
+}
+},
+{
+"lat": "-0.0819582",
+"lon": "34.9511622",
+"name": "Bondo",
+"display_name": "Bondo, Ombeyi ward, Muhoroni, Kisumu County, Kenya",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1019582",
+"-0.0619582",
+"34.9311622",
+"34.9711622"
+],
+"class": "place",
+"address": {
+"state": "Kisumu County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-5.3817702",
+"lon": "38.5763406",
+"name": "Bondo",
+"display_name": "Bondo, Handeni, Tanga Region, Northern Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-5.4017702",
+"-5.3617702",
+"38.5563406",
+"38.5963406"
+],
+"class": "place",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Soni||": [
+{
+"lat": "12.8589994",
+"lon": "-3.3684617",
+"name": "Soni",
+"display_name": "Soni, Gassan, Nayala, Boucle du Mouhoun, Burkina Faso",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.30723887866744215,
+"boundingbox": [
+"12.8389994",
+"12.8789994",
+"-3.3884617",
+"-3.3484617"
+],
+"class": "place",
+"address": {
+"country": "Burkina Faso",
+"country_code": "bf"
+}
+},
+{
+"lat": "0.7662000",
+"lon": "120.1958000",
+"name": "Soni",
+"display_name": "Soni, Tolitoli, Sulawesi Tengah, Indonesia",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.19938740066310082,
+"boundingbox": [
+"0.7462000",
+"0.7862000",
+"120.1758000",
+"120.2158000"
+],
+"class": "place",
+"address": {
+"state": "Sulawesi Tengah",
+"country": "Indonesia",
+"country_code": "id"
+}
+},
+{
+"lat": "26.2115980",
+"lon": "78.3195861",
+"name": "Soni",
+"display_name": "Soni, Murar Tahsil, Gwalior, Madhya Pradesh, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"26.1956305",
+"26.2276094",
+"78.3036194",
+"78.3380405"
+],
+"class": "boundary",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "20.6865313",
+"lon": "79.9243417",
+"name": "Soni",
+"display_name": "Soni, Lakhandur Taluka, Bhandara, Maharashtra, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"20.6688476",
+"20.7035664",
+"79.9123594",
+"79.9349940"
+],
+"class": "boundary",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "26.5298896",
+"lon": "78.5493924",
+"name": "Soni",
+"display_name": "Soni, Mehgaon Tahsil, Bhind, Madhya Pradesh, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"26.5186966",
+"26.5428007",
+"78.5415919",
+"78.5597251"
+],
+"class": "boundary",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "24.2199972",
+"lon": "74.9689418",
+"name": "Soni",
+"display_name": "Soni, Malhargarh Tahsil, Mandsaur, Madhya Pradesh, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"24.2080783",
+"24.2303466",
+"74.9619814",
+"74.9748097"
+],
+"class": "boundary",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "-4.8463535",
+"lon": "38.3672549",
+"name": "Soni",
+"display_name": "Soni, Bumbuli, Tanga, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"-4.8863535",
+"-4.8063535",
+"38.3272549",
+"38.4072549"
+],
+"class": "place",
+"address": {
+"state": "Tanga",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "16.9529147",
+"lon": "74.6887332",
+"name": "Soni",
+"display_name": "Soni, Miraj, Sangli, Maharashtra, 416420, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14672050278477144,
+"boundingbox": [
+"16.9329147",
+"16.9729147",
+"74.6687332",
+"74.7087332"
+],
+"class": "place",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "20.6884379",
+"lon": "79.9218867",
+"name": "Soni",
+"display_name": "Soni, Lakhandur Taluka, Bhandara, Maharashtra, 441803, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"20.6684379",
+"20.7084379",
+"79.9018867",
+"79.9418867"
+],
+"class": "place",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "24.2250893",
+"lon": "74.9667549",
+"name": "Soni",
+"display_name": "Soni, Malhargarh Tahsil, Mandsaur, Madhya Pradesh, 458664, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"24.2050893",
+"24.2450893",
+"74.9467549",
+"74.9867549"
+],
+"class": "place",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+}
+],
+"Soni||en": [
+{
+"lat": "34.5142190",
+"lon": "136.1216085",
+"name": "Soni",
+"display_name": "Soni, Uda County, Nara Prefecture, Japan",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "village",
+"importance": 0.43213988084490856,
+"boundingbox": [
+"34.4732480",
+"34.5609980",
+"136.0682350",
+"136.1717740"
+],
+"class": "boundary",
+"address": {
+"country": "Japan",
+"country_code": "jp"
+}
+},
+{
+"lat": "12.8589994",
+"lon": "-3.3684617",
+"name": "Soni",
+"display_name": "Soni, Gassan, Nayala, Boucle du Mouhoun, Burkina Faso",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.30723887866744215,
+"boundingbox": [
+"12.8389994",
+"12.8789994",
+"-3.3884617",
+"-3.3484617"
+],
+"class": "place",
+"address": {
+"country": "Burkina Faso",
+"country_code": "bf"
+}
+},
+{
+"lat": "0.7662000",
+"lon": "120.1958000",
+"name": "Soni",
+"display_name": "Soni, Tolitoli, Central Sulawesi, Indonesia",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.19938740066310082,
+"boundingbox": [
+"0.7462000",
+"0.7862000",
+"120.1758000",
+"120.2158000"
+],
+"class": "place",
+"address": {
+"state": "Central Sulawesi",
+"country": "Indonesia",
+"country_code": "id"
+}
+},
+{
+"lat": "26.2115980",
+"lon": "78.3195861",
+"name": "Soni",
+"display_name": "Soni, Murar Tahsil, Gwalior, Madhya Pradesh, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"26.1956305",
+"26.2276094",
+"78.3036194",
+"78.3380405"
+],
+"class": "boundary",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "20.6865313",
+"lon": "79.9243417",
+"name": "Soni",
+"display_name": "Soni, Lakhandur Taluka, Bhandara, Maharashtra, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"20.6688476",
+"20.7035664",
+"79.9123594",
+"79.9349940"
+],
+"class": "boundary",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "26.5298896",
+"lon": "78.5493924",
+"name": "Soni",
+"display_name": "Soni, Mehgaon Tahsil, Bhind, Madhya Pradesh, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"26.5186966",
+"26.5428007",
+"78.5415919",
+"78.5597251"
+],
+"class": "boundary",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "24.2199972",
+"lon": "74.9689418",
+"name": "Soni",
+"display_name": "Soni, Malhargarh Tahsil, Mandsaur, Madhya Pradesh, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "city_district",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"24.2080783",
+"24.2303466",
+"74.9619814",
+"74.9748097"
+],
+"class": "boundary",
+"address": {
+"state": "Madhya Pradesh",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "-4.8463535",
+"lon": "38.3672549",
+"name": "Soni",
+"display_name": "Soni, Bumbuli, Tanga Region, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"-4.8863535",
+"-4.8063535",
+"38.3272549",
+"38.4072549"
+],
+"class": "place",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "16.9529147",
+"lon": "74.6887332",
+"name": "Soni",
+"display_name": "Soni, Miraj, Sangli District, Maharashtra, 416420, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14672050278477144,
+"boundingbox": [
+"16.9329147",
+"16.9729147",
+"74.6687332",
+"74.7087332"
+],
+"class": "place",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "20.6884379",
+"lon": "79.9218867",
+"name": "Soni",
+"display_name": "Soni, Lakhandur Taluka, Bhandara, Maharashtra, 441803, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670666742961772,
+"boundingbox": [
+"20.6684379",
+"20.7084379",
+"79.9018867",
+"79.9418867"
+],
+"class": "place",
+"address": {
+"state": "Maharashtra",
+"country": "India",
+"country_code": "in"
+}
+}
+],
+"Soni|tz,ke,ug|en": [
+{
+"lat": "-4.8463535",
+"lon": "38.3672549",
+"name": "Soni",
+"display_name": "Soni, Bumbuli, Tanga Region, Northern Zone, Tanzania",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"-4.8863535",
+"-4.8063535",
+"38.3272549",
+"38.4072549"
+],
+"class": "place",
+"address": {
+"state": "Tanga Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "0.7666670",
+"lon": "33.9500000",
+"name": "Soni",
+"display_name": "Soni, Tororo, Eastern Region, Uganda",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"0.7466670",
+"0.7866670",
+"33.9300000",
+"33.9700000"
+],
+"class": "place",
+"address": {
+"state": "Tororo",
+"country": "Uganda",
+"country_code": "ug"
+}
+}
+],
+"Sega||": [
+{
+"lat": "45.7942744",
+"lon": "11.1004365",
+"name": "Sega",
+"display_name": "Sega, Vallarsa, Comunità della Vallagarina, Provincia di Trento, Trentino-Alto Adige/Südtirol, 38060, Italia",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.4441693804222088,
+"boundingbox": [
+"45.7742744",
+"45.8142744",
+"11.0804365",
+"11.1204365"
+],
+"class": "place",
+"address": {
+"state": "Trentino-Alto Adige/Südtirol",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "0.2558000",
+"lon": "34.2258000",
+"name": "Sega",
+"display_name": "Sega, North Ugenya ward, Ugenya, Siaya, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"0.2158000",
+"0.2958000",
+"34.1858000",
+"34.2658000"
+],
+"class": "place",
+"address": {
+"state": "Siaya",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "29.7541894",
+"lon": "76.4695018",
+"name": "Sega",
+"display_name": "Sega, Kaithal, Haryana, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467212932021057,
+"boundingbox": [
+"29.7341894",
+"29.7741894",
+"76.4495018",
+"76.4895018"
+],
+"class": "place",
+"address": {
+"state": "Haryana",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "45.8834867",
+"lon": "11.0593125",
+"name": "Sega",
+"display_name": "Sega, Porte, Trambileno, Comunità della Vallagarina, Provincia di Trento, Trentino-Alto Adige/Südtirol, 38068, Italia",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.13339809491111618,
+"boundingbox": [
+"45.8634867",
+"45.9034867",
+"11.0393125",
+"11.0793125"
+],
+"class": "place",
+"address": {
+"state": "Trentino-Alto Adige/Südtirol",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "45.7447032",
+"lon": "11.2446124",
+"name": "Sega",
+"display_name": "Sega, Valli del Pasubio, Vicenza, Veneto, 36030, Italia",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.1333943854428931,
+"boundingbox": [
+"45.7247032",
+"45.7647032",
+"11.2246124",
+"11.2646124"
+],
+"class": "place",
+"address": {
+"state": "Veneto",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "45.5180354",
+"lon": "10.8021072",
+"name": "Sega",
+"display_name": "Sega, Cavaion Veronese, Verona, Veneto, 37010, Italia",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.13339314641031508,
+"boundingbox": [
+"45.4980354",
+"45.5380354",
+"10.7821072",
+"10.8221072"
+],
+"class": "place",
+"address": {
+"state": "Veneto",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "45.6859891",
+"lon": "11.8253996",
+"name": "Sega",
+"display_name": "Sega, Castione, Loria, Fonte, Treviso, Veneto, 31037, Italia",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.1333895681696803,
+"boundingbox": [
+"45.6659891",
+"45.7059891",
+"11.8053996",
+"11.8453996"
+],
+"class": "place",
+"address": {
+"state": "Veneto",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "45.8657301",
+"lon": "11.1756518",
+"name": "Sega",
+"display_name": "Sega, Geroli, Piazza, Terragnolo, Comunità della Vallagarina, Provincia di Trento, Trentino-Alto Adige/Südtirol, 38060, Italia",
+"category": "place",
+"type": "isolated_dwelling",
+"addresstype": "isolated_dwelling",
+"importance": 0.10672748226138702,
+"boundingbox": [
+"45.8656801",
+"45.8657801",
+"11.1756018",
+"11.1757018"
+],
+"class": "place",
+"address": {
+"state": "Trentino-Alto Adige/Südtirol",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "46.5767150",
+"lon": "13.0073751",
+"name": "Sega",
+"display_name": "Sega, Villa Belvedere, Timau, Paluzza, Udine, Friuli-Venezia Giulia, 33026, Italia",
+"category": "place",
+"type": "isolated_dwelling",
+"addresstype": "isolated_dwelling",
+"importance": 0.10672628595407031,
+"boundingbox": [
+"46.5766650",
+"46.5767650",
+"13.0073251",
+"13.0074251"
+],
+"class": "place",
+"address": {
+"state": "Friuli-Venezia Giulia",
+"country": "Italia",
+"country_code": "it"
+}
+},
+{
+"lat": "44.4632330",
+"lon": "9.4961935",
+"name": "Sega",
+"display_name": "Sega, Mazzi, Tornolo, Parma, Emilia-Romagna, 43059, Italia",
+"category": "place",
+"type": "isolated_dwelling",
+"addresstype": "isolated_dwelling",
+"importance": 0.1067233638513771,
+"boundingbox": [
+"44.4631830",
+"44.4632830",
+"9.4961435",
+"9.4962435"
+],
+"class": "place",
+"address": {
+"state": "Emilia-Romagna",
+"country": "Italia",
+"country_code": "it"
+}
+}
+],
+"Sega||en": [
+{
+"lat": "45.7942744",
+"lon": "11.1004365",
+"name": "Sega",
+"display_name": "Sega, Vallarsa, Comunità della Vallagarina, Provincia di Trento, Trentino – Alto Adige/Südtirol, 38060, Italy",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.4441693804222088,
+"boundingbox": [
+"45.7742744",
+"45.8142744",
+"11.0804365",
+"11.1204365"
+],
+"class": "place",
+"address": {
+"state": "Trentino – Alto Adige/Südtirol",
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "29.9115031",
+"lon": "89.3874337",
+"name": "Lhabupu township",
+"display_name": "Lhabupu township, Namling County, Shigatse Prefecture, Xizang, China",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "town",
+"importance": 0.24782860043147328,
+"boundingbox": [
+"29.7977512",
+"30.2590884",
+"89.2716837",
+"89.8974322"
+],
+"class": "boundary",
+"address": {
+"state": "Xizang",
+"country": "China",
+"country_code": "cn"
+}
+},
+{
+"lat": "0.2558000",
+"lon": "34.2258000",
+"name": "Sega",
+"display_name": "Sega, North Ugenya ward, Ugenya, Siaya County, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"0.2158000",
+"0.2958000",
+"34.1858000",
+"34.2658000"
+],
+"class": "place",
+"address": {
+"state": "Siaya County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "29.7541894",
+"lon": "76.4695018",
+"name": "Sega",
+"display_name": "Sega, Kaithal, Haryana, India",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.1467212932021057,
+"boundingbox": [
+"29.7341894",
+"29.7741894",
+"76.4495018",
+"76.4895018"
+],
+"class": "place",
+"address": {
+"state": "Haryana",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "45.8834867",
+"lon": "11.0593125",
+"name": "Sega",
+"display_name": "Sega, Porte, Trambileno, Comunità della Vallagarina, Provincia di Trento, Trentino – Alto Adige/Südtirol, 38068, Italy",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.13339809491111618,
+"boundingbox": [
+"45.8634867",
+"45.9034867",
+"11.0393125",
+"11.0793125"
+],
+"class": "place",
+"address": {
+"state": "Trentino – Alto Adige/Südtirol",
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "45.7447032",
+"lon": "11.2446124",
+"name": "Sega",
+"display_name": "Sega, Valli del Pasubio, Vicenza, Veneto, 36030, Italy",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.1333943854428931,
+"boundingbox": [
+"45.7247032",
+"45.7647032",
+"11.2246124",
+"11.2646124"
+],
+"class": "place",
+"address": {
+"state": "Veneto",
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "45.5180354",
+"lon": "10.8021072",
+"name": "Sega",
+"display_name": "Sega, Cavaion Veronese, Verona, Veneto, 37010, Italy",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.13339314641031508,
+"boundingbox": [
+"45.4980354",
+"45.5380354",
+"10.7821072",
+"10.8221072"
+],
+"class": "place",
+"address": {
+"state": "Veneto",
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "45.6859891",
+"lon": "11.8253996",
+"name": "Sega",
+"display_name": "Sega, Castione, Loria, Fonte, Province of Treviso, Veneto, 31037, Italy",
+"category": "place",
+"type": "hamlet",
+"addresstype": "hamlet",
+"importance": 0.1333895681696803,
+"boundingbox": [
+"45.6659891",
+"45.7059891",
+"11.8053996",
+"11.8453996"
+],
+"class": "place",
+"address": {
+"state": "Veneto",
+"country": "Italy",
+"country_code": "it"
+}
+},
+{
+"lat": "30.6577200",
+"lon": "97.5756150",
+"name": "Sigar",
+"display_name": "Sigar, Chamdo City, Xizang, China",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14672697566186002,
+"boundingbox": [
+"30.6377200",
+"30.6777200",
+"97.5556150",
+"97.5956150"
+],
+"class": "place",
+"address": {
+"state": "Xizang",
+"country": "China",
+"country_code": "cn"
+}
+},
+{
+"lat": "31.0834665",
+"lon": "97.9430484",
+"name": "Serka",
+"display_name": "Serka, Chamdo City, Xizang, China",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14672697566186002,
+"boundingbox": [
+"31.0634665",
+"31.1034665",
+"97.9230484",
+"97.9630484"
+],
+"class": "place",
+"address": {
+"state": "Xizang",
+"country": "China",
+"country_code": "cn"
+}
+}
+],
+"Sega|tz,ke,ug|en": [
+{
+"lat": "0.2558000",
+"lon": "34.2258000",
+"name": "Sega",
+"display_name": "Sega, North Ugenya ward, Ugenya, Siaya County, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"0.2158000",
+"0.2958000",
+"34.1858000",
+"34.2658000"
+],
+"class": "place",
+"address": {
+"state": "Siaya County",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Mansa||": [
+{
+"lat": "29.8764133",
+"lon": "75.4889564",
+"name": "Mansa",
+"display_name": "Mansa, Punjab, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.5240788011048406,
+"boundingbox": [
+"29.5429378",
+"30.2098028",
+"75.1675551",
+"75.7757562"
+],
+"class": "boundary",
+"address": {
+"state": "Punjab",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "-11.2006743",
+"lon": "28.8893922",
+"name": "Mansa",
+"display_name": "Mansa, Mansa District, Luapula Province, Zambia",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.3668857539234569,
+"boundingbox": [
+"-11.2406743",
+"-11.1606743",
+"28.8493922",
+"28.9293922"
+],
+"class": "place",
+"address": {
+"state": "Luapula Province",
+"country": "Zambia",
+"country_code": "zm"
+}
+},
+{
+"lat": "29.9946852",
+"lon": "75.4022224",
+"name": "Mansa",
+"display_name": "Mansa, Mansa Tehsil, Mansa, Punjab, 151505, India",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.3172483997907332,
+"boundingbox": [
+"29.8346852",
+"30.1546852",
+"75.2422224",
+"75.5622224"
+],
+"class": "place",
+"address": {
+"state": "Punjab",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "23.4251030",
+"lon": "72.6583024",
+"name": "Mansa",
+"display_name": "Mansa, Mansa Taluka, Gandhinagar, Gujarat, 382845, India",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.2733828520337679,
+"boundingbox": [
+"23.3851030",
+"23.4651030",
+"72.6183024",
+"72.6983024"
+],
+"class": "place",
+"address": {
+"state": "Gujarat",
+"country": "India",
+"country_code": "in"
+}
+}
+],
+"Mansa||en": [
+{
+"lat": "29.8764133",
+"lon": "75.4889564",
+"name": "Mansa",
+"display_name": "Mansa, Punjab, India",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.5240788011048406,
+"boundingbox": [
+"29.5429378",
+"30.2098028",
+"75.1675551",
+"75.7757562"
+],
+"class": "boundary",
+"address": {
+"state": "Punjab",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "-11.2006743",
+"lon": "28.8893922",
+"name": "Mansa",
+"display_name": "Mansa, Mansa District, Luapula Province, Zambia",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.3668857539234569,
+"boundingbox": [
+"-11.2406743",
+"-11.1606743",
+"28.8493922",
+"28.9293922"
+],
+"class": "place",
+"address": {
+"state": "Luapula Province",
+"country": "Zambia",
+"country_code": "zm"
+}
+},
+{
+"lat": "29.9946852",
+"lon": "75.4022224",
+"name": "Mansa",
+"display_name": "Mansa, Mansa Tehsil, Mansa, Punjab, 151505, India",
+"category": "place",
+"type": "city",
+"addresstype": "city",
+"importance": 0.3172483997907332,
+"boundingbox": [
+"29.8346852",
+"30.1546852",
+"75.2422224",
+"75.5622224"
+],
+"class": "place",
+"address": {
+"state": "Punjab",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "23.4251030",
+"lon": "72.6583024",
+"name": "Mansa",
+"display_name": "Mansa, Mansa Taluka, Gandhinagar, Gujarat, 382845, India",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.2733828520337679,
+"boundingbox": [
+"23.3851030",
+"23.4651030",
+"72.6183024",
+"72.6983024"
+],
+"class": "place",
+"address": {
+"state": "Gujarat",
+"country": "India",
+"country_code": "in"
+}
+},
+{
+"lat": "61.8793428",
+"lon": "68.6418156",
+"name": "Khanty-Mansiysk Autonomous Okrug – Ugra",
+"display_name": "Khanty-Mansiysk Autonomous Okrug – Ugra, Ural Federal District, Russia",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state",
+"importance": 0.6298925143522539,
+"boundingbox": [
+"58.5798531",
+"65.7177356",
+"59.2037939",
+"85.9766731"
+],
+"class": "boundary",
+"address": {
+"state": "Khanty-Mansiysk Autonomous Okrug – Ugra",
+"country": "Russia",
+"country_code": "ru"
+}
+}
+],
+"Mansa|tz,ke,ug|en": [
+{
+"lat": "2.5315072",
+"lon": "40.2213727",
+"name": "Mansa",
+"display_name": "Mansa, Tarbaj, Wajir County, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004000076295108,
+"boundingbox": [
+"2.4915072",
+"2.5715072",
+"40.1813727",
+"40.2613727"
+],
+"class": "place",
+"address": {
+"state": "Wajir County",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Kisumo||": [
+{
+"lat": "0.1000000",
+"lon": "34.7500000",
+"name": "Kisumo",
+"display_name": "Kisumo, Lyaduywa/Izava ward, Sabatia, Vihiga, Kenya",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"0.0800000",
+"0.1200000",
+"34.7300000",
+"34.7700000"
+],
+"class": "place",
+"address": {
+"state": "Vihiga",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-3.4102913",
+"lon": "32.0768824",
+"name": "Kisumo",
+"display_name": "Kisumo, Mbogwe, Geita, Lake Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-3.4302913",
+"-3.3902913",
+"32.0568824",
+"32.0968824"
+],
+"class": "place",
+"address": {
+"state": "Geita",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kisumo||en": [
+{
+"lat": "0.1000000",
+"lon": "34.7500000",
+"name": "Kisumo",
+"display_name": "Kisumo, Lyaduywa/Izava ward, Sabatia, Vihiga County, Kenya",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"0.0800000",
+"0.1200000",
+"34.7300000",
+"34.7700000"
+],
+"class": "place",
+"address": {
+"state": "Vihiga County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-3.4102913",
+"lon": "32.0768824",
+"name": "Kisumo",
+"display_name": "Kisumo, Mbogwe, Geita, Lake Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-3.4302913",
+"-3.3902913",
+"32.0568824",
+"32.0968824"
+],
+"class": "place",
+"address": {
+"state": "Geita",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Kisumo|tz,ke,ug|en": [
+{
+"lat": "0.1000000",
+"lon": "34.7500000",
+"name": "Kisumo",
+"display_name": "Kisumo, Lyaduywa/Izava ward, Sabatia, Vihiga County, Kenya",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"0.0800000",
+"0.1200000",
+"34.7300000",
+"34.7700000"
+],
+"class": "place",
+"address": {
+"state": "Vihiga County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-3.4102913",
+"lon": "32.0768824",
+"name": "Kisumo",
+"display_name": "Kisumo, Mbogwe, Geita, Lake Zone, Tanzania",
+"category": "place",
+"type": "village",
+"addresstype": "village",
+"importance": 0.14670416800183103,
+"boundingbox": [
+"-3.4302913",
+"-3.3902913",
+"32.0568824",
+"32.0968824"
+],
+"class": "place",
+"address": {
+"state": "Geita",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Ukerewe||": [
+{
+"lat": "-2.0314803",
+"lon": "32.9760175",
+"name": "Ukerewe",
+"display_name": "Ukerewe, Mwanza, Lake Zone, Tanzania",
+"category": "place",
+"type": "island",
+"addresstype": "island",
+"importance": 0.349558219859191,
+"boundingbox": [
+"-2.1776291",
+"-1.8853170",
+"32.8202337",
+"33.1858376"
+],
+"class": "place",
+"address": {
+"state": "Mwanza",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.0314803",
+"lon": "32.9760175",
+"name": "Ukerewe",
+"display_name": "Ukerewe, Mwanza, Lake Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.29396319343666205,
+"boundingbox": [
+"-2.1776291",
+"-1.6695649",
+"32.7685328",
+"33.4320308"
+],
+"class": "boundary",
+"address": {
+"state": "Mwanza",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Ukerewe||en": [
+{
+"lat": "-2.0314803",
+"lon": "32.9760175",
+"name": "Ukerewe",
+"display_name": "Ukerewe, Mwanza Region, Lake Zone, Tanzania",
+"category": "place",
+"type": "island",
+"addresstype": "island",
+"importance": 0.349558219859191,
+"boundingbox": [
+"-2.1776291",
+"-1.8853170",
+"32.8202337",
+"33.1858376"
+],
+"class": "place",
+"address": {
+"state": "Mwanza Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.0314803",
+"lon": "32.9760175",
+"name": "Ukerewe",
+"display_name": "Ukerewe, Mwanza Region, Lake Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.29396319343666205,
+"boundingbox": [
+"-2.1776291",
+"-1.6695649",
+"32.7685328",
+"33.4320308"
+],
+"class": "boundary",
+"address": {
+"state": "Mwanza Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Ukerewe|tz,ke,ug|en": [
+{
+"lat": "-2.0314803",
+"lon": "32.9760175",
+"name": "Ukerewe",
+"display_name": "Ukerewe, Mwanza Region, Lake Zone, Tanzania",
+"category": "place",
+"type": "island",
+"addresstype": "island",
+"importance": 0.349558219859191,
+"boundingbox": [
+"-2.1776291",
+"-1.8853170",
+"32.8202337",
+"33.1858376"
+],
+"class": "place",
+"address": {
+"state": "Mwanza Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+},
+{
+"lat": "-2.0314803",
+"lon": "32.9760175",
+"name": "Ukerewe",
+"display_name": "Ukerewe, Mwanza Region, Lake Zone, Tanzania",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "state_district",
+"importance": 0.29396319343666205,
+"boundingbox": [
+"-2.1776291",
+"-1.6695649",
+"32.7685328",
+"33.4320308"
+],
+"class": "boundary",
+"address": {
+"state": "Mwanza Region",
+"country": "Tanzania",
+"country_code": "tz"
+}
+}
+],
+"Rongai||": [
+{
+"lat": "-1.3959680",
+"lon": "36.7520106",
+"name": "Ongata Rongai",
+"display_name": "Ongata Rongai, Kajiado North, Kajiado, 00511, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.35263345776344923,
+"boundingbox": [
+"-1.4088432",
+"-1.3852674",
+"36.7287701",
+"36.7670948"
+],
+"class": "place",
+"address": {
+"state": "Kajiado",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0628353",
+"lon": "36.0285480",
+"name": "Rongai",
+"display_name": "Rongai, Nakuru, Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "county",
+"importance": 0.24004500114442662,
+"boundingbox": [
+"-0.3270803",
+"0.2014641",
+"35.7861061",
+"36.2412652"
+],
+"class": "boundary",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1736647",
+"lon": "35.8620545",
+"name": "Rongai",
+"display_name": "Rongai, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"-0.2136647",
+"-0.1336647",
+"35.8220545",
+"35.9020545"
+],
+"class": "place",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0841131",
+"lon": "35.9554039",
+"name": "Rongai",
+"display_name": "Rongai, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1010464",
+"-0.0643923",
+"35.9359914",
+"35.9677091"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0067686",
+"lon": "35.9942971",
+"name": "Rongai",
+"display_name": "Rongai, Lomolo, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.0283896",
+"0.0168162",
+"35.9844923",
+"35.9988915"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1626711",
+"lon": "35.8807277",
+"name": "Rongai",
+"display_name": "Rongai, Kayole, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1818541",
+"-0.1504073",
+"35.8742812",
+"35.8912218"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1977424",
+"lon": "35.8655177",
+"name": "Rongai",
+"display_name": "Rongai, Rongai Phase 3, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.2129574",
+"-0.1819521",
+"35.8607112",
+"35.8742521"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1321327",
+"lon": "35.9233518",
+"name": "Rongai",
+"display_name": "Rongai, Lower Kampi Ya Moto, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1397155",
+"-0.1204795",
+"35.9090947",
+"35.9281892"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1103494",
+"lon": "35.9305234",
+"name": "Rongai",
+"display_name": "Rongai, Ranjuera, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1204439",
+"-0.1013574",
+"35.9276186",
+"35.9351622"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1012011",
+"lon": "35.9355648",
+"name": "Rongai",
+"display_name": "Rongai, Malkelwet, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1013061",
+"-0.1011569",
+"35.9352738",
+"35.9358513"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Rongai||en": [
+{
+"lat": "-1.3959680",
+"lon": "36.7520106",
+"name": "Ongata Rongai",
+"display_name": "Ongata Rongai, Kajiado North, Kajiado County, 00511, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.35263345776344923,
+"boundingbox": [
+"-1.4088432",
+"-1.3852674",
+"36.7287701",
+"36.7670948"
+],
+"class": "place",
+"address": {
+"state": "Kajiado County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0628353",
+"lon": "36.0285480",
+"name": "Rongai",
+"display_name": "Rongai, Nakuru, Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "county",
+"importance": 0.24004500114442662,
+"boundingbox": [
+"-0.3270803",
+"0.2014641",
+"35.7861061",
+"36.2412652"
+],
+"class": "boundary",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1736647",
+"lon": "35.8620545",
+"name": "Rongai",
+"display_name": "Rongai, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"-0.2136647",
+"-0.1336647",
+"35.8220545",
+"35.9020545"
+],
+"class": "place",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0841131",
+"lon": "35.9554039",
+"name": "Rongai",
+"display_name": "Rongai, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1010464",
+"-0.0643923",
+"35.9359914",
+"35.9677091"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "0.0399038",
+"lon": "35.9956934",
+"name": "Rongai",
+"display_name": "Rongai, Lomolo, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"0.0168845",
+"0.0571596",
+"35.9826824",
+"35.9989371"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1626711",
+"lon": "35.8807277",
+"name": "Rongai",
+"display_name": "Rongai, Kayole, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1818541",
+"-0.1504073",
+"35.8742812",
+"35.8912218"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1977424",
+"lon": "35.8655177",
+"name": "Rongai",
+"display_name": "Rongai, Rongai Phase 3, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.2129574",
+"-0.1819521",
+"35.8607112",
+"35.8742521"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1321327",
+"lon": "35.9233518",
+"name": "Rongai",
+"display_name": "Rongai, Lower Kampi Ya Moto, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1397155",
+"-0.1204795",
+"35.9090947",
+"35.9281892"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0500774",
+"lon": "35.9723813",
+"name": "Rongai",
+"display_name": "Rongai, Koyomtich, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.0643923",
+"-0.0350379",
+"35.9677091",
+"35.9769828"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1456416",
+"lon": "35.8987480",
+"name": "Rongai",
+"display_name": "Rongai, Gachau B, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1503412",
+"-0.1396685",
+"35.8902104",
+"35.9090947"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+],
+"Rongai|tz,ke,ug|en": [
+{
+"lat": "-1.3959680",
+"lon": "36.7520106",
+"name": "Ongata Rongai",
+"display_name": "Ongata Rongai, Kajiado North, Kajiado County, 00511, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.35263345776344923,
+"boundingbox": [
+"-1.4088432",
+"-1.3852674",
+"36.7287701",
+"36.7670948"
+],
+"class": "place",
+"address": {
+"state": "Kajiado County",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0628353",
+"lon": "36.0285480",
+"name": "Rongai",
+"display_name": "Rongai, Nakuru, Kenya",
+"category": "boundary",
+"type": "administrative",
+"addresstype": "county",
+"importance": 0.24004500114442662,
+"boundingbox": [
+"-0.3270803",
+"0.2014641",
+"35.7861061",
+"36.2412652"
+],
+"class": "boundary",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1736647",
+"lon": "35.8620545",
+"name": "Rongai",
+"display_name": "Rongai, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "place",
+"type": "town",
+"addresstype": "town",
+"importance": 0.16004500114442663,
+"boundingbox": [
+"-0.2136647",
+"-0.1336647",
+"35.8220545",
+"35.9020545"
+],
+"class": "place",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0841131",
+"lon": "35.9554039",
+"name": "Rongai",
+"display_name": "Rongai, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1010464",
+"-0.0643923",
+"35.9359914",
+"35.9677091"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "0.0399038",
+"lon": "35.9956934",
+"name": "Rongai",
+"display_name": "Rongai, Lomolo, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"0.0168845",
+"0.0571596",
+"35.9826824",
+"35.9989371"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1626711",
+"lon": "35.8807277",
+"name": "Rongai",
+"display_name": "Rongai, Kayole, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1818541",
+"-0.1504073",
+"35.8742812",
+"35.8912218"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1321327",
+"lon": "35.9233518",
+"name": "Rongai",
+"display_name": "Rongai, Lower Kampi Ya Moto, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1397155",
+"-0.1204795",
+"35.9090947",
+"35.9281892"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.0500774",
+"lon": "35.9723813",
+"name": "Rongai",
+"display_name": "Rongai, Koyomtich, Soin ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.0643923",
+"-0.0350379",
+"35.9677091",
+"35.9769828"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1456416",
+"lon": "35.8987480",
+"name": "Rongai",
+"display_name": "Rongai, Gachau B, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1503412",
+"-0.1396685",
+"35.8902104",
+"35.9090947"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+},
+{
+"lat": "-0.1103494",
+"lon": "35.9305234",
+"name": "Rongai",
+"display_name": "Rongai, Ranjuera, Visoi ward, Rongai, Nakuru, Kenya",
+"category": "waterway",
+"type": "river",
+"addresstype": "river",
+"importance": 0.14671166781109327,
+"boundingbox": [
+"-0.1204439",
+"-0.1013574",
+"35.9276186",
+"35.9351622"
+],
+"class": "waterway",
+"address": {
+"state": "Nakuru",
+"country": "Kenya",
+"country_code": "ke"
+}
+}
+]
+}
