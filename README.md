@@ -30,7 +30,7 @@ Authorization: Bearer <api-key>
 }
 ```
 
-Places more than `MAX_SNAP_KM` (default 50 km) from the road network get a 422. The network covers Tanzania, Kenya and Uganda, so Rwanda and Zambia destinations are refused until their data is added.
+Places more than `MAX_SNAP_KM` (default 25 km) from the road network get a 422. The network covers Tanzania, Kenya and Uganda, so Rwanda and Zambia destinations are refused until their data is added.
 
 Returns a primary route plus alternatives, each with waypoints (road-quality-scored), distance, checkpoints, risk flags, seasonal risk level, and fuel/time estimates.
 

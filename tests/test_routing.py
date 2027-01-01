@@ -5,6 +5,7 @@ from datetime import date
 import httpx
 import pytest
 
+from app.core.config import Settings
 from app.schemas.route import RouteOption, RouteRequest, Waypoint
 from app.services import checkpoints, routing
 from tests.fakes import FakeDB, FakeResult, row
@@ -102,6 +103,25 @@ def _km_north(lng, lat, km):
     return lng, lat + km / 111.195  # 1 degree of latitude ~ 111.195 km
 
 
+def _default_snap_limit(monkeypatch):
+    monkeypatch.setattr(
+        routing.settings, "MAX_SNAP_KM", Settings.model_fields["MAX_SNAP_KM"].default
+    )
+
+
+@pytest.mark.asyncio
+async def test_compute_rejects_kigali(monkeypatch):
+    _default_snap_limit(monkeypatch)
+    kigali = (30.1140089, -1.9534357)
+    _patch(
+        monkeypatch,
+        {"Dar es Salaam": DAR, "Dodoma": kigali},
+        {DAR: (1, *DAR), kigali: (442275, 30.1027488, -1.6290307)},
+    )
+    with pytest.raises(ValueError, match="Destination is too far from the road network: 36 km"):
+        await routing.compute(FakeDB(), REQ)
+
+
 @pytest.mark.asyncio
 async def test_compute_rejects_destination_far_from_network(monkeypatch):
     # "Dodoma" geocodes to Paris; nearest vertex is in East Africa, ~6,100 km off
@@ -115,9 +135,9 @@ async def test_compute_rejects_destination_far_from_network(monkeypatch):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("km,ok", [(49.0, True), (51.0, False)])
+@pytest.mark.parametrize("km,ok", [(24.0, True), (26.0, False)])
 async def test_compute_snap_limit_boundary_on_origin(monkeypatch, km, ok):
-    monkeypatch.setattr(routing.settings, "MAX_SNAP_KM", 50.0)
+    _default_snap_limit(monkeypatch)
     vertex = _km_north(*DAR, km)
     _patch(
         monkeypatch,

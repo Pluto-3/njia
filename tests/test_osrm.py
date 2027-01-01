@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from app.core.config import settings
+from app.core.config import Settings, settings
 from app.services import osrm, routing
 
 
@@ -90,6 +90,14 @@ async def test_no_route_does_not_fall_back(monkeypatch):
 @pytest.mark.asyncio
 async def test_place_far_from_any_road_is_rejected(monkeypatch):
     answer(monkeypatch, lambda r: httpx.Response(200, json=body(waypoints=[{"distance": 10}, {"distance": 90_000}])))
+    with pytest.raises(ValueError, match="too far"):
+        await find()
+
+
+@pytest.mark.asyncio
+async def test_kigali_snap_distance_is_rejected(monkeypatch):
+    monkeypatch.setattr(settings, "MAX_SNAP_KM", Settings.model_fields["MAX_SNAP_KM"].default)
+    answer(monkeypatch, lambda r: httpx.Response(200, json=body(waypoints=[{"distance": 10}, {"distance": 36_094}])))
     with pytest.raises(ValueError, match="too far"):
         await find()
 

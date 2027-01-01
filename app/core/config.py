@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     PAID_TIER_DAILY_LIMIT: int = 10000
     # Max distance (km) between a geocoded place and the road vertex it snaps
     # to before the request is rejected as outside the network.
-    MAX_SNAP_KM: float = 50.0
+    MAX_SNAP_KM: float = 25.0
 
     model_config = SettingsConfigDict(env_file=".env")
 
