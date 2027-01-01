@@ -2,7 +2,7 @@ DB_URL ?= postgresql://njia:njia@localhost:5433/njia
 PBF_DIR := data/raw
 PIPELINE := data/pipeline
 
-.PHONY: help setup db-up db-down pipeline download merge filter load classify topology tarmac-vertices seed verify osrm-build osrm-up
+.PHONY: help setup db-up db-down pipeline download merge filter load classify topology tarmac-vertices seed places-borders verify osrm-build osrm-up
 
 help:
 	@echo "Njia pipeline commands:"
@@ -20,6 +20,7 @@ help:
 	@echo "  make osrm-build Build the fast routing network (needs about 6 GB of free memory)"
 	@echo "  make osrm-up    Start the fast routing engine"
 	@echo "  make seed       Insert known checkpoints and risk zones"
+	@echo "  make places-borders  Rebuild the town list and country outlines from the OSM extracts"
 	@echo "  make verify     Run test route query (Dar → Dodoma)"
 
 setup:
@@ -60,11 +61,15 @@ tarmac-vertices:
 	psql "$(DB_URL)" -f $(PIPELINE)/06_tarmac_vertices.sql
 
 seed:
+	psql "$(DB_URL)" -v ON_ERROR_STOP=1 -q -f data/seed/countries.sql
 	psql "$(DB_URL)" -f data/seed/checkpoints.sql
 	psql "$(DB_URL)" -f data/seed/risk_zones.sql
 
 verify:
 	psql "$(DB_URL)" -f $(PIPELINE)/verify.sql
+
+places-borders:
+	python3 $(PIPELINE)/08_places_borders.py $(PBF_DIR) "$(DB_URL)"
 
 osrm-build:
 	bash $(PIPELINE)/07_osrm_build.sh $(PBF_DIR)
