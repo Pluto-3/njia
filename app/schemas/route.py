@@ -100,7 +100,7 @@ class AlternativeRoute(RouteOption):
 
 
 class Notice(BaseModel):
-    code: Literal["cargo_not_used", "no_alternatives"]
+    code: Literal["cargo_not_used", "no_alternatives", "alternatives_not_checked"]
     message: str
 
 

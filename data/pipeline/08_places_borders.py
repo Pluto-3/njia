@@ -45,14 +45,16 @@ def population(tags: dict) -> int:
 
 async def main(raw: Path, db_url: str) -> None:
     conn = await asyncpg.connect(db_url.replace("postgresql+asyncpg://", "postgresql://"))
-    outlines, towns = [], {}
+    outlines, regions, towns = [], [], {}
     with tempfile.TemporaryDirectory() as tmp:
         for name in EXTRACTS:
             pbf = raw / f"{name}-latest.osm.pbf"
-            for f in export(pbf, Path(tmp), "polygon", "r/admin_level=2", "r/ISO3166-2"):
+            for f in export(pbf, Path(tmp), "polygon", "r/admin_level=2,4", "r/ISO3166-2"):
                 tags = f["properties"]
                 if tags.get("boundary") != "administrative":
                     continue
+                if tags.get("admin_level") == "4" and names(tags):
+                    regions.append((names(tags)[0], json.dumps(f["geometry"])))
                 code = None
                 if tags.get("admin_level") == "2":
                     code = tags.get("ISO3166-1")
@@ -75,12 +77,18 @@ async def main(raw: Path, db_url: str) -> None:
     if [r["code"] for r in rows] != ["KE", "TZ", "UG"]:
         sys.exit(f"expected KE, TZ and UG outlines, got {[r['code'] for r in rows]}")
 
+    await conn.execute("CREATE TEMP TABLE region (name text, geom geometry)")
+    await conn.executemany("INSERT INTO region VALUES ($1, ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON($2), 4326)))", regions)
+
     places = []
     for (lng, lat), tags in towns.items():
         code = await conn.fetchval(
             "SELECT code FROM outline WHERE ST_Covers(geom, ST_SetSRID(ST_MakePoint($1, $2), 4326)) LIMIT 1", lng, lat)
+        region = await conn.fetchval(
+            "SELECT name FROM region WHERE ST_Covers(geom, ST_SetSRID(ST_MakePoint($1, $2), 4326)) "
+            "ORDER BY ST_Area(geom), name LIMIT 1", lng, lat)
         if code:
-            places.append({"names": names(tags), "country": code, "kind": tags["place"],
+            places.append({"names": names(tags), "country": code, "region": region, "kind": tags["place"],
                            "population": population(tags), "lat": lat, "lng": lng})
     await conn.close()
     places.sort(key=lambda p: (p["country"], p["names"][0], p["lat"]))

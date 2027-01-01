@@ -190,9 +190,110 @@ async def test_16_a_blank_place_gets_a_plain_message(njia):
 
 
 @pytest.mark.asyncio
-async def test_17_an_island_mentions_the_ferry(njia, monkeypatch):
+async def test_17_an_island_by_name_mentions_the_ferry(njia):
+    status, body = await njia("Dar es Salaam", "Ukerewe")
+    assert status == 422 and "island" in body["detail"] and "ferry" in body["detail"]
+
+
+@pytest.mark.asyncio
+async def test_17_an_island_town_mentions_the_ferry(njia, monkeypatch):
     real = world._route
     monkeypatch.setattr(world, "_route", lambda r, n: httpx.Response(400, json={"code": "NoRoute", "message": ""}))
     status, body = await njia("Dar es Salaam", "Zanzibar")
     monkeypatch.setattr(world, "_route", real)
     assert status == 422 and "ferry" in body["detail"]
+
+
+@pytest.mark.asyncio
+async def test_01_a_hamlet_far_away_does_not_replace_the_district_of_its_name(njia):
+    status, body = await njia("Dodoma", "Kilwa")
+    assert status == 200 and "Lindi" in body["destination"]["name"] and "district" in body["destination"]["notice"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("town,country", [("Bondo", "Kenya"), ("Sega", "Kenya"), ("Soni", "Tanzania"), ("Mansa", "")])
+async def test_05_a_town_on_our_list_is_not_refused_for_a_village_abroad(njia, town, country):
+    status, body = await njia("Dodoma", town)
+    assert status == 200 and country in body["destination"]["name"]
+
+
+@pytest.mark.asyncio
+async def test_08_a_trip_to_a_named_border_post_has_no_wait_added(njia):
+    for post in ("Mpaka wa Namanga", "Mpaka wa Tunduma"):
+        _, body = await njia("Dodoma", post)
+        assert body["estimates"]["border_wait_hours"] == 0
+        assert body["checkpoints"][-1]["crossed"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("more,word", [({"origin": "  "}, "Andika"), ({"origin": "dodoma"}, "tofauti"), ({"alternatives": 9}, "si sahihi")])
+async def test_11_invalid_requests_are_answered_in_kiswahili(njia, more, word):
+    fields = {"origin": "Kampala", "language": "sw", **more}
+    status, body = await njia(fields.pop("origin"), "Dodoma", **fields)
+    assert status == 422 and word in body["detail"][0]["msg"]
+
+
+@pytest.mark.asyncio
+async def test_11_risks_are_named_in_kiswahili():
+    from tests.fakes import FakeDB, FakeResult, row
+    from app.schemas.route import RouteOption, Waypoint
+    route = RouteOption(distance_km=1, optimized_for="time", waypoints=[Waypoint(lat=0, lng=0, name="r", road_quality_score=1)])
+    for lang, name in (("sw", "Mizani"), ("en", "Scale")):
+        zone = FakeDB([FakeResult([row(name="Scale", name_sw="Mizani", risk_type="weighbridge", severity="low")])])
+        assert (await routing.get_risks(zone, route, world.TODAY, lang))[0].segment == name
+
+
+@pytest.mark.asyncio
+async def test_13_each_other_route_has_its_own_borders_times_and_language(njia, monkeypatch):
+    real = world._osrm_route
+    made = []
+
+    def second_is_the_trip_inside_tanzania(points):
+        made.append(points)
+        return real(points if len(made) == 1 else [p[:2] for p in world.ROUTES["Himo to Bagamoyo"]])
+
+    monkeypatch.setattr(world, "_route", lambda r, n: httpx.Response(200, json={
+        "code": "Ok", "waypoints": [{"distance": 5}] * 2,
+        "routes": [second_is_the_trip_inside_tanzania([p[:2] for p in world.ROUTES["Dar es Salaam to Hoima"]]) for _ in "ab"]}))
+    _, body = await njia("Dar es Salaam", "Hoima", language="sw")
+    (other,) = body["alternatives"]
+    assert [c["name"] for c in body["checkpoints"]] == ["Mpaka wa Tarakea", "Mpaka wa Malaba"]
+    assert other["checkpoints"] == [] and other["estimates"]["border_wait_hours"] == 0
+    assert other["estimates"]["transit_hours_min"] < body["estimates"]["transit_hours_min"]
+
+
+@pytest.mark.asyncio
+async def test_13_and_17_the_backup_engine_does_not_claim_what_it_cannot_know(njia, monkeypatch):
+    edge = {"lng": 39.0, "lat": -6.5, "name": "A7", "name_sw": None, "quality": 0.9, "length_m": 1500.0}
+    edges = [edge]
+
+    async def backup(db, *points):
+        return edges
+
+    monkeypatch.setattr(routing, "_pgrouting_route", backup)
+    monkeypatch.setattr(world, "_route", lambda r, n: httpx.Response(502))
+    _, body = await njia("Dar es Salaam", "Arusha")
+    assert [n["code"] for n in body["notices"]] == ["alternatives_not_checked"]
+    edges.clear()
+    status, body = await njia("Dar es Salaam", "Arusha")
+    assert status == 422 and "backup route engine" in body["detail"] and "ferry" not in body["detail"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("side,crossed", [("Tanzania", False), ("Kenya", True)])
+async def test_08_the_country_named_with_a_border_post_decides_the_wait_both_ways(njia, side, crossed):
+    post = f"Mpaka wa Namanga, {side}"
+    _, there = await njia("Dodoma", post)
+    _, back = await njia(post, "Dodoma")
+    for body in (there, back):
+        assert [c["crossed"] for c in body["checkpoints"] if c["name"] == "Namanga Border"] == [crossed]
+        assert body["estimates"]["border_wait_hours"] == (8 if crossed else 0)
+
+
+@pytest.mark.asyncio
+async def test_11_borders_on_other_routes_are_named_in_kiswahili(njia, monkeypatch):
+    points = [p[:2] for p in world.ROUTES["Dar es Salaam to Hoima"]]
+    monkeypatch.setattr(world, "_route", lambda r, n: httpx.Response(200, json={
+        "code": "Ok", "waypoints": [{"distance": 5}] * 2, "routes": [world._osrm_route(points) for _ in "ab"]}))
+    _, body = await njia("Dar es Salaam", "Hoima", language="sw")
+    assert [c["name"] for c in body["alternatives"][0]["checkpoints"]] == ["Mpaka wa Tarakea", "Mpaka wa Malaba"]

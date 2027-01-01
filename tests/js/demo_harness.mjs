@@ -75,7 +75,7 @@ check('422 Kigali: API message shown, map cleared', async () => {
 check('422 validation list: field names kept', async () => {
   const p = boot();
   await p.submit(res(422, {detail: [{loc: ['body', 'origin'], msg: 'String should have at least 2 characters'}, {loc: ['body'], msg: 'origin and destination must be different places'}]}));
-  assert.equal(p.els.msg.textContent, 'origin: String should have at least 2 characters. origin and destination must be different places');
+  assert.equal(p.els.msg.textContent, 'origin: String should have at least 2 characters. origin and destination must be different places.');
 });
 check('401, 429, 503 and a non-JSON 500', async () => {
   const p = boot();
@@ -137,9 +137,9 @@ check('rain is shown as a warning', async () => {
 check('other routes are asked for, drawn and listed; none is said', async () => {
   const p = boot(); await p.submit(res(200, ok));
   assert.equal(JSON.parse(p.st.req.init.body).alternatives, 2); assert.match(p.els.alts.innerHTML, /None found/);
-  const other = {...ok.route, distance_km: 500.5, checkpoints: [{name: 'Busia'}], estimates: {...ok.estimates, total_hours_min: 9, total_hours_max: 12}};
+  const other = {...ok.route, distance_km: 500.5, checkpoints: [{name: 'Busia <s>'}], estimates: {...ok.estimates, total_hours_min: 9, total_hours_max: 12}};
   await p.submit(res(200, {...ok, alternatives: [other]}));
-  assert.match(p.els.alts.innerHTML, /500\.5 km, 9–12 h: Busia/);
+  assert.match(p.els.alts.innerHTML, /500\.5 km, 9–12 h: Busia &lt;s&gt;/);
   assert.equal(p.shapes('line').filter(l => l.color === '#7a8594').length, 1);
 });
 check('Kiswahili: every label and message changes, and nothing is missing', async () => {
@@ -156,7 +156,7 @@ check('Kiswahili: every label and message changes, and nothing is missing', asyn
   assert.notEqual(p.els.figs.innerHTML, figs);
   const shown = ['figs', 'places', 'cps', 'risks', 'alts'].map(i => p.els[i].innerHTML).join() + p.els.msg.textContent;
   assert.doesNotMatch(shown, /undefined|wait|Distance|poor road|moderate|None/);
-  const errors = [[401, {detail: 'Invalid or inactive API key'}], [429, {detail: 'Daily limit'}], [500, null], [422, {detail: [{loc: ['body', 'origin'], type: 'string_too_short', msg: 'Type a place'}]}]];
+  const errors = [[401, {detail: 'Invalid or inactive API key'}], [429, {detail: 'Daily limit'}], [500, null], [422, {detail: [{loc: ['body', 'origin'], type: 'string_too_short', msg: 'Andika jina.'}]}]];
   for (const [status, body] of errors) { await p.submit(res(status, body)); assert.doesNotMatch(p.els.msg.textContent, /undefined|Invalid|limit|failed|Type/); }
   await p.submit(() => { throw new TypeError('Failed to fetch'); }); assert.match(p.els.msg.textContent, /Imeshindikana/);
 });

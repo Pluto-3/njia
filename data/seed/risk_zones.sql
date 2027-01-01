@@ -2,6 +2,8 @@
 -- active_months: PostgreSQL int array — months when zone is active
 -- Flood zones active during long rains (3,4,5) and short rains (10,11,12)
 
+BEGIN;
+
 ALTER TABLE risk_zones ADD COLUMN IF NOT EXISTS name_sw TEXT;
 
 TRUNCATE risk_zones;
@@ -48,3 +50,5 @@ VALUES
 
 ('Mikese Weighbridge', 'Mizani ya Mikese', 'weighbridge', 'low', ARRAY[1,2,3,4,5,6,7,8,9,10,11,12],
  ST_Buffer(ST_SetSRID(ST_MakePoint(37.7594, -6.8235), 4326)::geography, 500)::geometry);
+
+COMMIT;

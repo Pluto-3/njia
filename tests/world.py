@@ -43,16 +43,22 @@ class WorldDB:
     async def execute(self, stmt, params=None):
         sql, params = str(stmt), params or {}
         points = [tuple(map(float, p.split())) for p in re.findall(r"[-\d.]+ [-\d.]+", params.get("wkt") or "")]
-        if "country_areas" in sql:
+        if "country_areas" in sql and "wkt" in params:
+            assert "ORDER BY p.path" in sql
             known = [p for route in ROUTES.values() for p in route]
             return FakeResult([
                 SimpleNamespace(code=min(known, key=lambda k: _km(k, p))[2]) for p in points
             ])
+        if "country_areas" in sql:
+            return FakeResult([SimpleNamespace(one=1)] if 29.3 < params["lng"] < 42 and -12 < params["lat"] < 5 else [])
         if "FROM checkpoints" in sql and "ST_DWithin" in sql:
             return FakeResult([c for c in seeded_posts() if any(_km((c.lng, c.lat), p) <= 15 for p in points)])
         if "FROM checkpoints" in sql and "query" in params:
             wanted = params["query"].lower()
-            return FakeResult([c for c in seeded_posts() if wanted in (c.name.lower(), c.name_sw.lower())])
+            return FakeResult([c for c in seeded_posts() if wanted in (c.name.lower(), c.name_sw.lower(), c.name.lower().replace(" border", ""))])
+        if "FROM checkpoints" in sql and "town" in params:
+            wanted = params["town"].lower()
+            return FakeResult([c for c in seeded_posts() if c.name.lower() in (wanted, f"{wanted} border")])
         if "FROM checkpoints" in sql:
             return FakeResult(seeded_posts())
         return FakeResult([])

@@ -15,6 +15,8 @@ TEXT = {
         "outside": "{side}: '{query}' is {name}, which is outside the area Njia covers (Tanzania, Kenya and Uganda).",
         "namesake": " If you meant the smaller {query} in {country}, type '{query}, {country}'.",
         "area": "{side}: '{query}' is a large area, not a town ({name}). Type a town in it.",
+        "island": "{side}: '{query}' is an island. The truck needs a ferry to reach it, and Njia does not plan ferries.",
+        "outside_point": "{side}: the point {name} is not in Tanzania, Kenya or Uganda.",
         "did_you_mean": " Did you mean {names}?",
         "or": " or ",
         "too_far": "{side} is too far from the road network: {km} km to the nearest road (limit {limit} km). "
@@ -24,6 +26,8 @@ TEXT = {
         "same_point": "Origin and destination resolve to the same point on the road network.",
         "no_route": "No route found by road between {origin} and {destination}. "
                     "If one of them is on an island, the truck needs a ferry, and Njia does not plan ferries.",
+        "no_route_backup": "No route found between {origin} and {destination}. The backup route engine answered, and it "
+                           "can miss long or roundabout routes. Try again shortly.",
         "geocoder_down": "Geocoding service is unavailable. Please retry shortly.",
         "date_past": "The departure date {date} has already passed.",
         "date_far": "The departure date {date} is more than a year away.",
@@ -32,6 +36,11 @@ TEXT = {
                        "and check the road before leaving.",
         "cargo_not_used": "Cargo type is not used yet. It does not change the route, the time or the fuel.",
         "no_alternatives": "No other sensible route was found.",
+        "alternatives_not_checked": "Other routes could not be checked just now.",
+        "similar_town": "'{query}' was read as {name}, a small place. Did you mean {other}?",
+        "several_towns": "There is more than one {query}: {others}. The route uses {name}. "
+                         "For another, type its name and district, or its coordinates.",
+        "both_sides": "{query} is on both sides of the border. The route uses {name}. For the other side, type '{other}'.",
         "approximate": "'{query}' was not found exactly. The route uses {name}.",
         "approximate_district": "'{query}' was only found as a district, so the route uses the middle of it. "
                                 "Type a town for a better answer.",
@@ -42,6 +51,8 @@ TEXT = {
         "outside": "{side}: '{query}' ni {name}, nje ya eneo la Njia (Tanzania, Kenya na Uganda).",
         "namesake": " Kama ulimaanisha {query} ndogo iliyopo {country}, andika '{query}, {country}'.",
         "area": "{side}: '{query}' ni eneo kubwa, si mji ({name}). Andika mji uliomo ndani yake.",
+        "island": "{side}: '{query}' ni kisiwa. Lori linahitaji kivuko kufika huko, na Njia haipangi safari za kivuko.",
+        "outside_point": "{side}: sehemu {name} haiko Tanzania, Kenya wala Uganda.",
         "did_you_mean": " Je, ulimaanisha {names}?",
         "or": " au ",
         "too_far": "{side} pako mbali sana na barabara: km {km} hadi barabara ya karibu (kikomo ni km {limit}). "
@@ -51,6 +62,8 @@ TEXT = {
         "same_point": "Mahali pa kuanzia na pa kufika vinaangukia sehemu moja ya barabara.",
         "no_route": "Hakuna njia ya barabara kati ya {origin} na {destination}. "
                     "Kama mmojawapo uko kisiwani, lori linahitaji kivuko, na Njia haipangi safari za kivuko.",
+        "no_route_backup": "Hakuna njia iliyopatikana kati ya {origin} na {destination}. Jibu limetoka kwenye mfumo wa "
+                           "akiba, ambao unaweza kukosa njia ndefu au za kuzunguka. Jaribu tena baada ya muda mfupi.",
         "geocoder_down": "Huduma ya kutafuta maeneo haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
         "date_past": "Tarehe ya kuondoka {date} imeshapita.",
         "date_far": "Tarehe ya kuondoka {date} ni zaidi ya mwaka mmoja kutoka leo.",
@@ -60,12 +73,29 @@ TEXT = {
                        "ya mvua, hivyo jipe muda wa ziada na uulize hali ya barabara kabla ya kuondoka.",
         "cargo_not_used": "Aina ya mzigo bado haitumiki. Haibadilishi njia, muda wala mafuta.",
         "no_alternatives": "Hakuna njia nyingine inayofaa iliyopatikana.",
+        "alternatives_not_checked": "Njia nyingine hazikuweza kuangaliwa kwa sasa.",
+        "similar_town": "'{query}' imesomwa kama {name}, sehemu ndogo. Je, ulimaanisha {other}?",
+        "several_towns": "Kuna zaidi ya {query} moja: {others}. Njia imetumia {name}. "
+                         "Kwa nyingine, andika jina lake na wilaya yake, au latitudo na longitudo zake.",
+        "both_sides": "{query} iko pande zote mbili za mpaka. Njia imetumia {name}. Kwa upande mwingine, andika '{other}'.",
         "approximate": "'{query}' haikupatikana moja kwa moja. Njia imetumia {name}.",
         "approximate_district": "'{query}' imepatikana kama wilaya tu, hivyo njia imetumia katikati ya wilaya. "
                                 "Andika mji ili upate jibu sahihi zaidi.",
         "unlisted_border": "Mpaka usio kwenye orodha ya Njia ({from_} kwenda {to})",
     },
 }
+
+
+# Pydantic's error types, for bodies that ask for Kiswahili. English keeps the original text.
+INVALID_SW = {
+    "string_too_short": "Andika jina la mahali, angalau herufi 2.",
+    "string_too_long": "Jina la mahali ni refu mno. Tumia herufi 200 au pungufu.",
+    "same_place": "Mahali pa kuanzia na pa kufika lazima pawe tofauti.",
+    "missing": "Taarifa hii inahitajika.",
+    "date_from_datetime_parsing": "Tarehe si sahihi. Tumia mfumo huu: 2027-01-31.",
+    "date_parsing": "Tarehe si sahihi. Tumia mfumo huu: 2027-01-31.",
+}
+INVALID_SW_OTHER = "Taarifa hii si sahihi."
 
 
 def say(code: str, lang: str = "en", **params) -> str:
@@ -84,7 +114,7 @@ class RouteProblem(ValueError):
         super().__init__(code)
 
     def text(self, lang: str = "en") -> str:
-        params = dict(self.params)
+        params = {k: v.label(lang) if hasattr(v, "label") else v for k, v in self.params.items()}
         if self.side:
             params["side"] = SIDES[lang][self.side]
         out = say(self.code, lang, **params)

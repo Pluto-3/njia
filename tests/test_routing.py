@@ -96,7 +96,7 @@ async def test_compute_snap_limit_boundary_on_origin(monkeypatch, km, ok):
         primary = (await routing.compute(FakeDB(), REQ)).primary
         assert primary.distance_km == 1.5
     else:
-        with pytest.raises(ValueError, match="Origin is too far"):
+        with pytest.raises(ValueError, match="Origin is too far.*'Dar es Salaam' was read as"):
             await routing.compute(FakeDB(), REQ)
 
 

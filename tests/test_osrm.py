@@ -42,7 +42,7 @@ def answer(monkeypatch, handler):
 
 
 async def find():
-    return await routing.find_routes(None, 39.0, -6.0, 39.0, -6.003)
+    return (await routing.find_routes(None, 39.0, -6.0, 39.0, -6.003)).routes
 
 
 @pytest.mark.asyncio
@@ -124,5 +124,5 @@ async def test_alternatives_are_asked_for_and_never_more_than_wanted(monkeypatch
         return httpx.Response(200, json=body(routes=body()["routes"] * 3))
 
     answer(monkeypatch, three)
-    found = await routing.find_routes(None, 39.0, -6.0, 39.0, -6.003, wanted)
+    found = (await routing.find_routes(None, 39.0, -6.0, 39.0, -6.003, wanted)).routes
     assert len(found) == expected and asked == [str(wanted) if wanted else "false"]

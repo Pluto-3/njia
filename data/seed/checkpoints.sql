@@ -1,6 +1,8 @@
 -- Known East African border crossings with freight wait time estimates
 -- Source: corridor operator reports, manual field data — update monthly
 
+BEGIN;
+
 ALTER TABLE checkpoints ADD COLUMN IF NOT EXISTS notes_sw TEXT;
 
 TRUNCATE checkpoints;
@@ -73,3 +75,5 @@ VALUES
  ST_SetSRID(ST_MakePoint(30.0125, -1.4275), 4326), 5.0,
  'UG-RW crossing. EAC integration improving clearance times.',
  'Mpaka wa Uganda na Rwanda. Ushirikiano wa EAC unapunguza muda wa ukaguzi.');
+
+COMMIT;

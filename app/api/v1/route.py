@@ -35,10 +35,14 @@ async def calculate_route(
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
 
-    checkpoints = await borders.get_for_route(db, plan.primary, lang)
+    ends = {
+        "starts_at": plan.origin.post, "ends_at": plan.destination.post,
+        "starts_in": plan.origin.side_of_border, "ends_in": plan.destination.side_of_border,
+    }
+    checkpoints = await borders.get_for_route(db, plan.primary, lang, **ends)
     alternatives = []
     for option in plan.alternatives:
-        posts = await borders.get_for_route(db, option, lang)
+        posts = await borders.get_for_route(db, option, lang, **ends)
         alternatives.append(AlternativeRoute(
             **dict(option), checkpoints=posts, estimates=await fuel.estimate(body.truck_class, option, posts)
         ))
@@ -47,7 +51,8 @@ async def calculate_route(
     if "cargo_type" in body.model_fields_set:
         notices.append(Notice(code="cargo_not_used", message=say("cargo_not_used", lang)))
     if body.alternatives and not alternatives:
-        notices.append(Notice(code="no_alternatives", message=say("no_alternatives", lang)))
+        code = "no_alternatives" if plan.alternatives_checked else "alternatives_not_checked"
+        notices.append(Notice(code=code, message=say(code, lang)))
 
     return RouteResponse(
         origin=_place(plan.origin, lang),
@@ -64,5 +69,6 @@ async def calculate_route(
 
 
 def _place(place: Place, lang: str) -> RoutePlace:
-    notice = say(place.notice, lang, query=place.query, name=place.name) if place.notice else None
-    return RoutePlace(query=place.query, name=place.name, lat=place.lat, lng=place.lng, notice=notice)
+    return RoutePlace(
+        query=place.query, name=place.label(lang), lat=place.lat, lng=place.lng, notice=place.notice_text(lang)
+    )

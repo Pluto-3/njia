@@ -127,10 +127,6 @@ ul{margin:0;padding-left:18px;font-size:14px}
       keyChars: 'Ufunguo huo una herufi zisizoweza kutumwa. Uangalie kisha ujaribu tena.',
       offline: 'Imeshindikana kuifikia API ya Njia. Je, inafanya kazi?', unreadable: 'API imetuma jibu ambalo ukurasa huu haukuweza kulisoma.',
       field: {origin: 'Kutoka', destination: 'Kwenda', departure_date: 'Tarehe ya kuondoka'},
-      invalid: {
-        string_too_short: 'Andika jina la mahali, angalau herufi 2.', string_too_long: 'Jina la mahali ni refu mno. Tumia herufi 200 au pungufu.',
-        same_place: 'Mahali pa kuanzia na pa kufika lazima pawe tofauti.', date_from_datetime_parsing: 'Tarehe si sahihi.', other: 'Taarifa hii si sahihi.',
-      },
     },
   };
   let t = TEXT.en;
@@ -229,7 +225,7 @@ ul{margin:0;padding-left:18px;font-size:14px}
     $('alts').innerHTML = d.alternatives.length
       ? d.alternatives.map(a => `<li>${esc(a.distance_km.toLocaleString())} km, ${esc(total(a.estimates))}${
           a.checkpoints.length ? `: ${esc(a.checkpoints.map(c => c.name).join(', '))}` : ''}</li>`).join('')
-      : `<li>${esc(t.noOthers)}</li>`;
+      : `<li>${esc(d.notices.find(n => n.code !== 'cargo_not_used')?.message ?? t.noOthers)}</li>`;
     $('out').style.display = 'block';
     const season = t.season(d.season.name, t.level[d.season.risk_level]);
     show(d.season.warning ? 'warn' : 'info', d.season.warning ? `${season} ${d.season.warning}` : season);
@@ -243,7 +239,7 @@ ul{margin:0;padding-left:18px;font-size:14px}
     const name = x => { const f = Array.isArray(x.loc) ? x.loc.at(-1) : null; return f && f !== 'body' ? f : null; };
     const field = x => { const f = name(x); return f ? `${t.field?.[f] ?? String(f).replaceAll('_', ' ')}: ` : ''; };
     const text = Array.isArray(d)
-      ? d.map(x => field(x) + (t.invalid ? t.invalid[x.type] ?? t.invalid.other : x.msg ?? '')).filter(Boolean).join(t.invalid ? ' ' : '. ')
+      ? d.map(x => field(x) + (x.msg ?? '').replace(/\.$/, '')).filter(Boolean).join('. ') + '.'
       : d;
     // The key is checked before the language is read, so those two answers are always English.
     const own = t !== TEXT.en;

@@ -62,8 +62,8 @@ tarmac-vertices:
 
 seed:
 	psql "$(DB_URL)" -v ON_ERROR_STOP=1 -q -f data/seed/countries.sql
-	psql "$(DB_URL)" -f data/seed/checkpoints.sql
-	psql "$(DB_URL)" -f data/seed/risk_zones.sql
+	psql "$(DB_URL)" -v ON_ERROR_STOP=1 -q -f data/seed/checkpoints.sql
+	psql "$(DB_URL)" -v ON_ERROR_STOP=1 -q -f data/seed/risk_zones.sql
 
 verify:
 	psql "$(DB_URL)" -f $(PIPELINE)/verify.sql

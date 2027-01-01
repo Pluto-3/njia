@@ -37,6 +37,13 @@ class Plan:
     destination: Place
     primary: RouteOption
     alternatives: list[RouteOption]
+    alternatives_checked: bool
+
+
+@dataclass(frozen=True)
+class Found:
+    routes: list[list[dict]]
+    backup: bool
 
 
 async def _nearest_vertex(
@@ -213,14 +220,14 @@ async def _pgrouting_route(
 
 async def find_routes(
     db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float, alternatives: int = 0
-) -> list[list[dict]]:
+) -> Found:
     if settings.ROUTING_ENGINE == "osrm":
         try:
-            return await osrm.routes(origin_lng, origin_lat, dest_lng, dest_lat, alternatives)
+            return Found(await osrm.routes(origin_lng, origin_lat, dest_lng, dest_lat, alternatives), backup=False)
         except osrm.OsrmUnavailable as e:
             logger.warning("OSRM unavailable, using pgRouting: %s", e)
     edges = await _pgrouting_route(db, origin_lng, origin_lat, dest_lng, dest_lat)
-    return [edges] if edges else []
+    return Found([edges] if edges else [], backup=True)
 
 
 def _option(edges: list[dict]) -> RouteOption:
@@ -246,7 +253,7 @@ async def compute(db: AsyncSession, req: RouteRequest) -> Plan:
     destination = await places.resolve(db, req.destination, "destination")
     # Engine-independent: two different names can resolve to one spot.
     if haversine_km(origin.lng, origin.lat, destination.lng, destination.lat) < SAME_PLACE_KM:
-        raise RouteProblem("same_place", name=origin.name)
+        raise RouteProblem("same_place", name=origin)
 
     try:
         found = await find_routes(
@@ -255,13 +262,12 @@ async def compute(db: AsyncSession, req: RouteRequest) -> Plan:
     except RouteProblem as problem:
         if problem.code == "too_far":
             place = origin if problem.side == "origin" else destination
-            problem.params.update(query=place.query, name=place.name)
+            problem.params.update(query=place.query, name=place)
         raise
-    if not found or not found[0]:
-        raise RouteProblem("no_route", origin=origin.name, destination=destination.name)
-
-    primary, *others = (_option(edges) for edges in found if edges)
-    return Plan(origin, destination, primary, others)
+    options = [_option(edges) for edges in found.routes if edges]
+    if not options:
+        raise RouteProblem("no_route_backup" if found.backup else "no_route", origin=origin, destination=destination)
+    return Plan(origin, destination, options[0], options[1:], alternatives_checked=not found.backup)
 
 
 async def get_risks(

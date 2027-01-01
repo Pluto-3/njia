@@ -1,9 +1,12 @@
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse
 from app.api.v1.route import router as route_router
 from app.core.config import settings
+from app.services.messages import INVALID_SW, INVALID_SW_OTHER
 
 app = FastAPI(
     title="Njia — East African Predictive Routing Engine",
@@ -13,6 +16,15 @@ app = FastAPI(
 )
 
 app.include_router(route_router, prefix="/v1")
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    if isinstance(exc.body, dict) and exc.body.get("language") == "sw":
+        errors = [{**e, "msg": INVALID_SW.get(e["type"], INVALID_SW_OTHER)} for e in exc.errors()]
+        exc = RequestValidationError(errors, body=exc.body)
+    return await request_validation_exception_handler(request, exc)
+
 
 DEMO_PAGE = Path(__file__).resolve().parent.parent / "demo" / "index.html"
 
