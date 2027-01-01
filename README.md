@@ -52,6 +52,8 @@ uvicorn app.main:app --reload
 
 `GET /health` for a liveness check, `GET /docs` for the interactive API docs.
 
+`GET /demo` opens a map page: enter two places and an API key (from `data/pipeline/create_api_key.py`) and it draws the route, coloured by road quality, with checkpoints, risks and estimates. Places outside the network show the API's "too far from the road network" message. The page never stores the key (your browser may offer to). The line joins the start of each road segment, so it is approximate near the destination. The map uses OpenStreetMap tiles, so the browser needs internet access.
+
 ## Tests
 
 ```bash
