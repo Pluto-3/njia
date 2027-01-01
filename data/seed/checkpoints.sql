@@ -13,7 +13,7 @@ VALUES
 ('Namanga Border', 'Mpaka wa Namanga',     'TZ', 'KE',
  ST_SetSRID(ST_MakePoint(36.7923, -2.5462), 4326), 8.0,
  'Main TZ-KE crossing on A104. Heavy truck queues Mon-Fri. TRA/KRA dual processing.',
- 'Mpaka mkuu wa Tanzania na Kenya kwenye A104. Foleni kubwa za malori Jumatatu hadi Ijumaa. TRA na KRA hushughulikia kwa pamoja.'),
+ 'Mpaka mkuu wa Tanzania na Kenya kwenye A104. Foleni kubwa za malori Jumatatu hadi Ijumaa. TRA na KRA hutoa huduma kwa pamoja.'),
 
 ('Holili / Taveta', 'Mpaka wa Holili',     'TZ', 'KE',
  ST_SetSRID(ST_MakePoint(37.6422, -3.3812), 4326), 6.0,
@@ -39,7 +39,7 @@ VALUES
 ('Mutukula', 'Mpaka wa Mutukula',          'TZ', 'UG',
  ST_SetSRID(ST_MakePoint(31.4197, -0.9831), 4326), 10.0,
  'Main TZ-UG crossing. Known for long delays; customs scanning equipment slow.',
- 'Mpaka mkuu wa Tanzania na Uganda. Unajulikana kwa ucheleweshaji; mashine za ukaguzi wa forodha ni za polepole.'),
+ 'Mpaka mkuu wa Tanzania na Uganda. Unajulikana kwa ucheleweshaji; mashine za ukaguzi wa forodha hufanya kazi taratibu.'),
 
 -- Tanzania → Rwanda (via Rusumo)
 ('Rusumo Falls', 'Maporomoko ya Rusumo',   'TZ', 'RW',

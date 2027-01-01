@@ -50,23 +50,23 @@ TEXT = {
         "not_found": "{side}: '{query}' haipatikani Tanzania, Kenya wala Uganda.",
         "outside": "{side}: '{query}' ni {name}, nje ya eneo la Njia (Tanzania, Kenya na Uganda).",
         "namesake": " Kama ulimaanisha {query} ndogo iliyopo {country}, andika '{query}, {country}'.",
-        "area": "{side}: '{query}' ni eneo kubwa, si mji ({name}). Andika mji uliomo ndani yake.",
+        "area": "{side}: '{query}' ni eneo kubwa, si mji ({name}). Andika mji uliopo ndani yake.",
         "island": "{side}: '{query}' ni kisiwa. Lori linahitaji kivuko kufika huko, na Njia haipangi safari za kivuko.",
-        "outside_point": "{side}: sehemu {name} haiko Tanzania, Kenya wala Uganda.",
+        "outside_point": "{side}: {name} haiko Tanzania, Kenya wala Uganda.",
         "did_you_mean": " Je, ulimaanisha {names}?",
         "or": " au ",
-        "too_far": "{side} pako mbali sana na barabara: km {km} hadi barabara ya karibu (kikomo ni km {limit}). "
+        "too_far": "{side} pako mbali sana na barabara: km {km} hadi barabara ya karibu zaidi (kikomo ni km {limit}). "
                    "Kwa sasa Njia inahudumia Tanzania, Kenya na Uganda.",
-        "read_as": " '{query}' imesomwa kama {name}.",
-        "same_place": "Mahali pa kuanzia na pa kufika ni pamoja ({name}).",
-        "same_point": "Mahali pa kuanzia na pa kufika vinaangukia sehemu moja ya barabara.",
+        "read_as": " '{query}' imetambuliwa kama {name}.",
+        "same_place": "Mahali pa kuanzia na pa kufika ni sehemu moja ({name}).",
+        "same_point": "Mahali pa kuanzia na pa kufika pako kwenye sehemu moja ya barabara.",
         "no_route": "Hakuna njia ya barabara kati ya {origin} na {destination}. "
-                    "Kama mmojawapo uko kisiwani, lori linahitaji kivuko, na Njia haipangi safari za kivuko.",
+                    "Kama mojawapo iko kisiwani, lori linahitaji kivuko, na Njia haipangi safari za kivuko.",
         "no_route_backup": "Hakuna njia iliyopatikana kati ya {origin} na {destination}. Jibu limetoka kwenye mfumo wa "
                            "akiba, ambao unaweza kukosa njia ndefu au za kuzunguka. Jaribu tena baada ya muda mfupi.",
         "geocoder_down": "Huduma ya kutafuta maeneo haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
         "date_past": "Tarehe ya kuondoka {date} imeshapita.",
-        "date_far": "Tarehe ya kuondoka {date} ni zaidi ya mwaka mmoja kutoka leo.",
+        "date_far": "Tarehe ya kuondoka {date} ni zaidi ya mwaka mmoja kuanzia leo.",
         "season_moderate": "Kuna uwezekano wa mvua tarehe hii. Njia haiongezi muda kwa sababu ya mvua, "
                            "hivyo jipe muda wa ziada.",
         "season_high": "Msimu wa mvua kubwa. Barabara zinaweza kufurika au kufungwa. Njia haiongezi muda kwa sababu "
@@ -74,12 +74,12 @@ TEXT = {
         "cargo_not_used": "Aina ya mzigo bado haitumiki. Haibadilishi njia, muda wala mafuta.",
         "no_alternatives": "Hakuna njia nyingine inayofaa iliyopatikana.",
         "alternatives_not_checked": "Njia nyingine hazikuweza kuangaliwa kwa sasa.",
-        "similar_town": "'{query}' imesomwa kama {name}, sehemu ndogo. Je, ulimaanisha {other}?",
+        "similar_town": "'{query}' imetambuliwa kama {name}, sehemu ndogo. Je, ulimaanisha {other}?",
         "several_towns": "Kuna zaidi ya {query} moja: {others}. Njia imetumia {name}. "
-                         "Kwa nyingine, andika jina lake na wilaya yake, au latitudo na longitudo zake.",
-        "both_sides": "{query} iko pande zote mbili za mpaka. Njia imetumia {name}. Kwa upande mwingine, andika '{other}'.",
+                         "Ili kupata nyingine, andika jina lake na wilaya yake, au latitudo na longitudo zake.",
+        "both_sides": "{query} iko pande zote mbili za mpaka. Njia imetumia {name}. Kama unataka upande mwingine, andika '{other}'.",
         "approximate": "'{query}' haikupatikana moja kwa moja. Njia imetumia {name}.",
-        "approximate_district": "'{query}' imepatikana kama wilaya tu, hivyo njia imetumia katikati ya wilaya. "
+        "approximate_district": "'{query}' imepatikana kama wilaya tu, hivyo Njia imetumia katikati ya wilaya. "
                                 "Andika mji ili upate jibu sahihi zaidi.",
         "unlisted_border": "Mpaka usio kwenye orodha ya Njia ({from_} kwenda {to})",
     },
@@ -92,8 +92,8 @@ INVALID_SW = {
     "string_too_long": "Jina la mahali ni refu mno. Tumia herufi 200 au pungufu.",
     "same_place": "Mahali pa kuanzia na pa kufika lazima pawe tofauti.",
     "missing": "Taarifa hii inahitajika.",
-    "date_from_datetime_parsing": "Tarehe si sahihi. Tumia mfumo huu: 2027-01-31.",
-    "date_parsing": "Tarehe si sahihi. Tumia mfumo huu: 2027-01-31.",
+    "date_from_datetime_parsing": "Tarehe si sahihi. Tumia muundo huu: 2027-01-31.",
+    "date_parsing": "Tarehe si sahihi. Tumia muundo huu: 2027-01-31.",
 }
 INVALID_SW_OTHER = "Taarifa hii si sahihi."
 

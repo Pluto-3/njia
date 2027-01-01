@@ -40,7 +40,7 @@ VALUES
  ST_Buffer(ST_SetSRID(ST_MakePoint(36.9322, -1.3772), 4326)::geography, 500)::geometry),
 
 -- Chalinze junction flooding (TZ, A7 + A14 fork)
-('Chalinze Junction Flood', 'Mafuriko ya makutano ya Chalinze', 'flood_zone', 'moderate', ARRAY[3,4,5],
+('Chalinze Junction Flood', 'Mafuriko kwenye makutano ya Chalinze', 'flood_zone', 'moderate', ARRAY[3,4,5],
  ST_Buffer(ST_SetSRID(ST_MakePoint(38.3325, -6.5633), 4326)::geography, 15000)::geometry),
 
 -- Tanzania weighbridges (TANZAM Highway, Dar-Lusaka corridor)
