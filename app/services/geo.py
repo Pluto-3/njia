@@ -3,6 +3,9 @@ without a running PostGIS."""
 import math
 from typing import Iterable
 
+from app.core.config import settings
+from app.services.messages import RouteProblem
+
 EARTH_RADIUS_KM = 6371.0088
 
 
@@ -36,3 +39,11 @@ def route_wkt(points: Iterable[tuple[float, float]]) -> str | None:
     if len(coords) == 1:
         return f"POINT({coords[0]})"
     return f"LINESTRING({', '.join(coords)})"
+
+
+def check_snap(side: str, km: float) -> None:
+    """Reject a point whose nearest road is too far away. Without this a place
+    outside the network is silently moved to whatever road is closest and the
+    route is returned as if it went there. Both engines use it."""
+    if km > settings.MAX_SNAP_KM:
+        raise RouteProblem("too_far", side, km=f"{km:.0f}", limit=f"{settings.MAX_SNAP_KM:g}")

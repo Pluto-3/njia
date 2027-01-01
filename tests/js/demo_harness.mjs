@@ -21,22 +21,27 @@ function boot({leaflet = true} = {}) {
     circleMarker: (p, o) => chain({kind: 'dot', p, fill: o.fillColor}),
   };
   const fetch = async (url, init) => { st.req = {url, init}; return st.next(); };
+  const doc = {getElementById: el, documentElement: {}, title: ''};
   const window = {matchMedia: () => ({matches: false})};
   const console = {error() {}};
-  new Function('document', 'L', 'fetch', 'window', 'console', script)({getElementById: el}, leaflet ? L : undefined, fetch, window, console);
+  new Function('document', 'L', 'fetch', 'window', 'console', script)(doc, leaflet ? L : undefined, fetch, window, console);
   el('key').value = ' k123 ';
   const submit = async next => { st.next = next; await listeners['f:submit']({preventDefault() {}}); };
   const shapes = kind => drawn.filter(d => d.kind === kind);
-  return {els, st, submit, shapes, listeners};
+  const speak = lang => { el('language').value = lang; listeners['language:change'](); };
+  return {els, st, submit, shapes, listeners, doc, speak};
 }
 const res = (status, body, raw) => () => ({ok: status < 300, status, json: async () => { if (raw) throw new SyntaxError('bad'); return body; }});
 const wp = (lat, lng, q) => ({lat, lng, name: 'r', road_quality_score: q});
 const ok = {
   route: {distance_km: 450.9, waypoints: [wp(-6.8, 39.28, .9), wp(-6.7, 38.9, .9), wp(-6.6, 38.3, .6), wp(-6.5, 37.7, .3), wp(-6.2, 35.74, .9)]},
-  estimates: {transit_hours_min: 5.1, transit_hours_max: 7.3, fuel_litres: 171.2, fuel_cost_tzs: 547840},
-  checkpoints: [{name: 'Vigwaza <b>', lat: -6.6, lng: 38.49, avg_wait_hours: 1}],
+  origin: {query: 'dar', name: 'Dar <u>', lat: -6.8, lng: 39.28, notice: null},
+  destination: {query: 'x', name: 'Dodoma, Tanzania', lat: -6.2, lng: 35.74, notice: 'Close & near'},
+  estimates: {transit_hours_min: 5.1, transit_hours_max: 7.3, border_wait_hours: 1, border_waits_unknown: 0,
+    total_hours_min: 6.1, total_hours_max: 8.3, fuel_litres: 171.2, fuel_cost_tzs: 547840},
+  checkpoints: [{name: 'Vigwaza <b>', lat: -6.6, lng: 38.49, avg_wait_hours: 1, crossed: true}],
   risks: [{segment: 'Mikumi <i>', type: 'poor_road', severity: 'moderate'}],
-  season: {name: 'Dry Season (Kiangazi)', risk_level: 'low'}, alternatives: [], meta: {data_freshness: 'x'},
+  season: {name: 'Dry Season (Kiangazi)', risk_level: 'low', warning: null}, alternatives: [], notices: [], meta: {data_freshness: 'x'},
 };
 const KIGALI = 'Destination is too far from the road network: 36 km to the nearest road (limit 25 km). Njia currently covers Tanzania, Kenya and Uganda.';
 const checks = [];
@@ -95,6 +100,65 @@ check('no Leaflet: form still works and shows the figures', async () => {
   assert.match(p.els.msg.textContent, /map library did not load/);
   assert.ok(p.listeners['f:submit']);
   await p.submit(res(200, ok)); assert.match(p.els.figs.innerHTML, /450\.9 km/);
+});
+
+check('place names read by the API are shown, with any notice, escaped', async () => {
+  const p = boot(); await p.submit(res(200, ok));
+  assert.match(p.els.places.innerHTML, /From: <b>Dar &lt;u&gt;<\/b>/);
+  assert.match(p.els.places.innerHTML, /Dodoma, Tanzania<\/b> <span class="n">Close &amp; near/);
+});
+check('driving, border waits and total are separate figures', async () => {
+  const p = boot(); await p.submit(res(200, ok));
+  for (const f of ['<b>5.1–7.3 h</b><span>Driving time', '<b>1 h</b><span>Border waits', '<b>6.1–8.3 h</b><span>Total time']) assert.ok(p.els.figs.innerHTML.includes(f), f);
+});
+check('a border with no wait data is said, not counted as zero', async () => {
+  const p = boot();
+  const post = {name: 'Tarakea', lat: -3, lng: 37.5, avg_wait_hours: null, crossed: true};
+  await p.submit(res(200, {...ok, checkpoints: [post], estimates: {...ok.estimates, border_wait_hours: 0, border_waits_unknown: 1}}));
+  assert.match(p.els.cps.innerHTML, /Tarakea, wait not known/);
+  assert.match(p.els.figs.innerHTML, /<b>wait not known<\/b><span>Border waits/);
+  assert.match(p.els.figs.innerHTML, /6\.1–8\.3 h plus unknown<\/b><span>Total time/);
+});
+check('a post at the end of the trip is marked as not crossed', async () => {
+  const p = boot();
+  await p.submit(res(200, {...ok, checkpoints: [{name: 'Tunduma', lat: -9.3, lng: 32.7, avg_wait_hours: 14, crossed: false}]}));
+  assert.match(p.els.cps.innerHTML, /Tunduma, about 14 h wait \(at the border, not crossed on this trip\)/);
+});
+check('a trip under an hour is shown in minutes', async () => {
+  const p = boot();
+  await p.submit(res(200, {...ok, estimates: {...ok.estimates, transit_hours_min: 0.03, transit_hours_max: 0.04}}));
+  assert.match(p.els.figs.innerHTML, /<b>2 min<\/b><span>Driving time/);
+});
+check('rain is shown as a warning', async () => {
+  const p = boot();
+  await p.submit(res(200, {...ok, season: {name: 'Masika', risk_level: 'high', warning: 'Allow extra.'}}));
+  assert.equal(p.els.msg.className, 'warn'); assert.equal(p.els.msg.textContent, 'Masika: high seasonal risk. Allow extra.');
+});
+check('other routes are asked for, drawn and listed; none is said', async () => {
+  const p = boot(); await p.submit(res(200, ok));
+  assert.equal(JSON.parse(p.st.req.init.body).alternatives, 2); assert.match(p.els.alts.innerHTML, /None found/);
+  const other = {...ok.route, distance_km: 500.5, checkpoints: [{name: 'Busia'}], estimates: {...ok.estimates, total_hours_min: 9, total_hours_max: 12}};
+  await p.submit(res(200, {...ok, alternatives: [other]}));
+  assert.match(p.els.alts.innerHTML, /500\.5 km, 9–12 h: Busia/);
+  assert.equal(p.shapes('line').filter(l => l.color === '#7a8594').length, 1);
+});
+check('Kiswahili: every label and message changes, and nothing is missing', async () => {
+  const p = boot(); await p.submit(res(200, ok));
+  const ids = [...html.matchAll(/id="(t_\w+)"/g)].map(m => m[1]);
+  p.speak('en'); const en = Object.fromEntries(ids.map(i => [i, p.els[i].textContent]));
+  await p.submit(res(200, ok)); const figs = p.els.figs.innerHTML;
+  p.speak('sw');
+  assert.equal(p.doc.documentElement.lang, 'sw'); assert.equal(p.els.out.style.display, 'none');
+  for (const i of ids) assert.ok(p.els[i].textContent && p.els[i].textContent !== en[i], i);
+  assert.equal(p.els.go.textContent, 'Tafuta njia');
+  await p.submit(res(200, {...ok, checkpoints: [{...ok.checkpoints[0], avg_wait_hours: null, crossed: false}]}));
+  assert.equal(JSON.parse(p.st.req.init.body).language, 'sw');
+  assert.notEqual(p.els.figs.innerHTML, figs);
+  const shown = ['figs', 'places', 'cps', 'risks', 'alts'].map(i => p.els[i].innerHTML).join() + p.els.msg.textContent;
+  assert.doesNotMatch(shown, /undefined|wait|Distance|poor road|moderate|None/);
+  const errors = [[401, {detail: 'Invalid or inactive API key'}], [429, {detail: 'Daily limit'}], [500, null], [422, {detail: [{loc: ['body', 'origin'], type: 'string_too_short', msg: 'Type a place'}]}]];
+  for (const [status, body] of errors) { await p.submit(res(status, body)); assert.doesNotMatch(p.els.msg.textContent, /undefined|Invalid|limit|failed|Type/); }
+  await p.submit(() => { throw new TypeError('Failed to fetch'); }); assert.match(p.els.msg.textContent, /Imeshindikana/);
 });
 
 let failed = 0;

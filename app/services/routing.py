@@ -2,71 +2,41 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text, bindparam, BigInteger
 from app.core.config import settings
 from app.schemas.route import RouteRequest, RouteOption, Waypoint, RiskFlag, SeasonInfo
-from app.services import osrm
-from app.services.geo import haversine_km, route_wkt
+from app.services import osrm, places
+from app.services.geo import check_snap, haversine_km, route_wkt
+from app.services.messages import RouteProblem
+from app.services.places import Place
 from app.services.season import season_for
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
 import logging
-import httpx
 
 logger = logging.getLogger(__name__)
-
-NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-
-
-class GeocodingUnavailable(Exception):
-    """The geocoding service failed (network error, timeout, non-2xx or a
-    malformed body). Distinct from ValueError, which means the place itself
-    couldn't be resolved — that's the caller's input, this is ours/upstream."""
-
-
-async def geocode(place: str, client: httpx.AsyncClient | None = None) -> tuple[float, float]:
-    """Resolve place name to (lng, lat) using Nominatim."""
-    owns_client = client is None
-    client = client or httpx.AsyncClient()
-    try:
-        r = await client.get(
-            NOMINATIM_URL,
-            params={"q": place, "format": "json", "limit": 1},
-            headers={"User-Agent": "Njia-RoutingEngine/1.0"},
-            timeout=10,
-        )
-        r.raise_for_status()
-        results = r.json()
-    except (httpx.HTTPError, ValueError) as e:
-        # httpx.HTTPError covers timeouts, connection errors and 4xx/5xx
-        # (raise_for_status); ValueError covers a non-JSON body.
-        raise GeocodingUnavailable(f"Geocoding service error for {place!r}: {e}") from e
-    finally:
-        if owns_client:
-            await client.aclose()
-
-    if not results:
-        raise ValueError(f"Could not geocode: {place!r}")
-    try:
-        lng, lat = float(results[0]["lon"]), float(results[0]["lat"])
-    except (KeyError, TypeError, ValueError, IndexError) as e:
-        raise GeocodingUnavailable(f"Unexpected geocoding response for {place!r}") from e
-    return lng, lat
-
 
 # Two places closer than this are treated as the same place.
 SAME_PLACE_KM = 0.1
 
+EAST_AFRICA_TIME = timezone(timedelta(hours=3))
+MAX_DAYS_AHEAD = 365
 
-def _check_snap(label: str, lng: float, lat: float, v_lng: float, v_lat: float) -> None:
-    """pgRouting path: reject a point whose nearest road vertex is too far away.
-    Without this a place outside the network (outside TZ/KE/UG, or a namesake
-    abroad) is silently snapped to whatever vertex is closest, possibly hundreds
-    of km off, and the route is returned as if it went there. OSRM does the same
-    check with its own snap distances (osrm.route), against the same setting."""
-    dist = haversine_km(lng, lat, v_lng, v_lat)
-    if dist > settings.MAX_SNAP_KM:
-        raise ValueError(
-            f"{label} is too far from the road network: {dist:.0f} km to the nearest "
-            f"road (limit {settings.MAX_SNAP_KM:g} km). Njia currently covers "
-            f"Tanzania, Kenya and Uganda."
-        )
+
+def today() -> date:
+    return datetime.now(EAST_AFRICA_TIME).date()
+
+
+def check_departure(departure: date) -> None:
+    if departure < today():
+        raise RouteProblem("date_past", date=departure.isoformat())
+    if departure > today() + timedelta(days=MAX_DAYS_AHEAD):
+        raise RouteProblem("date_far", date=departure.isoformat())
+
+
+@dataclass(frozen=True)
+class Plan:
+    origin: Place
+    destination: Place
+    primary: RouteOption
+    alternatives: list[RouteOption]
 
 
 async def _nearest_vertex(
@@ -222,16 +192,14 @@ async def _pgrouting_route(
     db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float
 ) -> list[dict]:
     start_node, start_lng, start_lat = await _nearest_vertex(db, origin_lng, origin_lat)
-    _check_snap("Origin", origin_lng, origin_lat, start_lng, start_lat)
+    check_snap("origin", haversine_km(origin_lng, origin_lat, start_lng, start_lat))
     end_node, end_lng, end_lat = await _nearest_vertex(db, dest_lng, dest_lat)
-    _check_snap("Destination", dest_lng, dest_lat, end_lng, end_lat)
+    check_snap("destination", haversine_km(dest_lng, dest_lat, end_lng, end_lat))
 
     if start_node == end_node:
         # pgr_dijkstra returns no rows for start == end, which used to surface
         # as a misleading "No route found".
-        raise ValueError(
-            "Origin and destination resolve to the same point on the road network."
-        )
+        raise RouteProblem("same_point")
 
     edges = await _try_hierarchical_route(
         db, start_node, start_lng, start_lat, end_node, end_lng, end_lat
@@ -243,52 +211,61 @@ async def _pgrouting_route(
     return edges
 
 
-async def find_edges(
-    db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float
-) -> list[dict]:
+async def find_routes(
+    db: AsyncSession, origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float, alternatives: int = 0
+) -> list[list[dict]]:
     if settings.ROUTING_ENGINE == "osrm":
         try:
-            return await osrm.route(origin_lng, origin_lat, dest_lng, dest_lat)
+            return await osrm.routes(origin_lng, origin_lat, dest_lng, dest_lat, alternatives)
         except osrm.OsrmUnavailable as e:
             logger.warning("OSRM unavailable, using pgRouting: %s", e)
-    return await _pgrouting_route(db, origin_lng, origin_lat, dest_lng, dest_lat)
+    edges = await _pgrouting_route(db, origin_lng, origin_lat, dest_lng, dest_lat)
+    return [edges] if edges else []
 
 
-async def compute(
-    db: AsyncSession, req: RouteRequest
-) -> tuple[RouteOption, list[RouteOption]]:
-    origin_lng, origin_lat = await geocode(req.origin)
-    dest_lng, dest_lat = await geocode(req.destination)
-    # Engine-independent: two different names can geocode to one spot.
-    if haversine_km(origin_lng, origin_lat, dest_lng, dest_lat) < SAME_PLACE_KM:
-        raise ValueError("Origin and destination are the same place.")
-
-    edges = await find_edges(db, origin_lng, origin_lat, dest_lng, dest_lat)
-    if not edges:
-        raise ValueError("No route found between the given points.")
-
-    waypoints = [
-        Waypoint(
-            lat=e["lat"],
-            lng=e["lng"],
-            name=e["name"],
-            name_sw=e["name_sw"],
-            road_quality_score=round(float(e["quality"]), 2),
-        )
-        for e in edges
-    ]
-    distance_km = sum(e["length_m"] for e in edges) / 1000
-
-    primary = RouteOption(
-        waypoints=waypoints,
-        distance_km=round(distance_km, 2),
+def _option(edges: list[dict]) -> RouteOption:
+    return RouteOption(
+        waypoints=[
+            Waypoint(
+                lat=e["lat"],
+                lng=e["lng"],
+                name=e["name"],
+                name_sw=e["name_sw"],
+                road_quality_score=round(float(e["quality"]), 2),
+            )
+            for e in edges
+        ],
+        distance_km=round(sum(e["length_m"] for e in edges) / 1000, 2),
         optimized_for="time",
     )
-    return primary, []
+
+
+async def compute(db: AsyncSession, req: RouteRequest) -> Plan:
+    check_departure(req.departure_date)
+    origin = await places.resolve(db, req.origin, "origin")
+    destination = await places.resolve(db, req.destination, "destination")
+    # Engine-independent: two different names can resolve to one spot.
+    if haversine_km(origin.lng, origin.lat, destination.lng, destination.lat) < SAME_PLACE_KM:
+        raise RouteProblem("same_place", name=origin.name)
+
+    try:
+        found = await find_routes(
+            db, origin.lng, origin.lat, destination.lng, destination.lat, req.alternatives
+        )
+    except RouteProblem as problem:
+        if problem.code == "too_far":
+            place = origin if problem.side == "origin" else destination
+            problem.params.update(query=place.query, name=place.name)
+        raise
+    if not found or not found[0]:
+        raise RouteProblem("no_route", origin=origin.name, destination=destination.name)
+
+    primary, *others = (_option(edges) for edges in found if edges)
+    return Plan(origin, destination, primary, others)
 
 
 async def get_risks(
-    db: AsyncSession, route: RouteOption, departure: date
+    db: AsyncSession, route: RouteOption, departure: date, lang: str = "en"
 ) -> list[RiskFlag]:
     if not route.waypoints:
         return []
@@ -299,7 +276,7 @@ async def get_risks(
     wkt = route_wkt((w.lng, w.lat) for w in route.waypoints)
     rows = await db.execute(
         text("""
-            SELECT DISTINCT rz.name, rz.risk_type, rz.severity
+            SELECT DISTINCT rz.name, rz.name_sw, rz.risk_type, rz.severity
             FROM risk_zones rz
             WHERE :month = ANY(rz.active_months)
               AND ST_DWithin(
@@ -311,10 +288,14 @@ async def get_risks(
         {"month": departure.month, "wkt": wkt},
     )
     return [
-        RiskFlag(segment=row.name, type=row.risk_type, severity=row.severity)
+        RiskFlag(
+            segment=row.name_sw if lang == "sw" and row.name_sw else row.name,
+            type=row.risk_type,
+            severity=row.severity,
+        )
         for row in rows.fetchall()
     ]
 
 
-async def get_season(departure: date) -> SeasonInfo:
-    return season_for(departure)
+async def get_season(departure: date, lang: str = "en") -> SeasonInfo:
+    return season_for(departure, lang)

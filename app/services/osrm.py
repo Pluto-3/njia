@@ -1,6 +1,7 @@
 import httpx
 
 from app.core.config import settings
+from app.services.geo import check_snap
 
 RATE = 22
 
@@ -42,9 +43,13 @@ def to_edges(route: dict) -> list[dict]:
     return edges
 
 
-async def route(origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float) -> list[dict]:
+async def routes(
+    origin_lng: float, origin_lat: float, dest_lng: float, dest_lat: float, alternatives: int = 0
+) -> list[list[dict]]:
+    """The best route first, then up to `alternatives` others the engine finds worth taking."""
     url = f"{settings.OSRM_URL}/route/v1/driving/{origin_lng},{origin_lat};{dest_lng},{dest_lat}"
-    params = {"geometries": "geojson", "overview": "full", "steps": "true", "annotations": "distance,weight"}
+    params = {"geometries": "geojson", "overview": "full", "steps": "true", "annotations": "distance,weight",
+              "alternatives": str(alternatives) if alternatives else "false"}
     try:
         async with httpx.AsyncClient(timeout=settings.OSRM_TIMEOUT_SECONDS) as client:
             r = await client.get(url, params=params)
@@ -55,9 +60,11 @@ async def route(origin_lng: float, origin_lat: float, dest_lng: float, dest_lat:
         if code != "Ok":
             raise OsrmUnavailable(f"{code}: {body.get('message', '')}")
         snaps = [w["distance"] for w in body["waypoints"]]
-        edges = to_edges(body["routes"][0])
+        found = [to_edges(r) for r in body["routes"]]
+        if not found:
+            raise ValueError("no routes in an Ok answer")
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as e:
         raise OsrmUnavailable(repr(e)) from e
-    if max(snaps) > settings.MAX_SNAP_KM * 1000:
-        raise ValueError("Origin or destination is too far from the road network.")
-    return edges
+    for side, metres in zip(("origin", "destination"), snaps):
+        check_snap(side, metres / 1000)
+    return found[: alternatives + 1]

@@ -25,8 +25,9 @@ button{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:8px;b
 button:disabled{opacity:.6;cursor:wait}
 #msg{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:15px}#msg:empty{padding:0}
 #msg.err{display:block;background:light-dark(#fde8e7,#3a1614);color:light-dark(#8a1410,#ffb3ad)}
+#msg.warn{display:block;background:light-dark(#fff2d6,#3a2c0c);color:light-dark(#6b4700,#ffd98a)}
 #msg.info{display:block;background:light-dark(#e8f0ff,#12203d)}
-#out{margin-top:14px;display:none}
+#out{margin-top:14px;display:none}#places{margin-bottom:10px}#places .n{color:light-dark(#6b4700,#ffd98a)}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fig{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .fig b{display:block;font-size:20px}
@@ -41,33 +42,36 @@ ul{margin:0;padding-left:18px;font-size:14px}
 </head>
 <body>
 <header>
-  <h1>Njia route map</h1>
-  <p>Plan a freight route across Tanzania, Kenya and Uganda and see it on the map.</p>
+  <h1 id="t_title">Njia route map</h1>
+  <p id="t_intro">Plan a freight route across Tanzania, Kenya and Uganda and see it on the map.</p>
 </header>
 <main>
   <aside>
     <form id="f">
-      <label>From <input id="origin" required value="Dar es Salaam" autocomplete="off"></label>
-      <label>To <input id="destination" required value="Dodoma" autocomplete="off"></label>
+      <label><span id="t_from">From</span> <input id="origin" required value="Dar es Salaam" autocomplete="off"></label>
+      <label><span id="t_to">To</span> <input id="destination" required value="Dodoma" autocomplete="off"></label>
       <div class="row">
-        <label>Departure <input id="departure_date" type="date" required></label>
-        <label>Truck
-          <select id="truck_class"><option value="semi">Semi</option><option value="rigid">Rigid</option><option value="tanker">Tanker</option></select>
+        <label><span id="t_departure">Departure</span> <input id="departure_date" type="date" required></label>
+        <label><span id="t_truck">Truck</span>
+          <select id="truck_class"><option value="semi" id="t_semi">Semi</option><option value="rigid" id="t_rigid">Rigid</option><option value="tanker" id="t_tanker">Tanker</option></select>
         </label>
       </div>
-      <label>Language
+      <label><span id="t_language">Language</span>
         <select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
       </label>
-      <label>API key <input id="key" type="password" required autocomplete="new-password" placeholder="Issued with create_api_key.py"></label>
+      <label><span id="t_key">API key</span> <input id="key" type="password" required autocomplete="new-password" placeholder="Issued with create_api_key.py"></label>
       <button id="go" type="submit">Find route</button>
     </form>
     <div id="msg" aria-live="polite"></div>
     <div id="out">
+      <ul id="places"></ul>
       <div class="figs" id="figs"></div>
-      <div class="key"><span><i style="background:var(--good)"></i>Good road (0.75 and up)</span><span><i style="background:var(--mid)"></i>Fair (0.5 to 0.75, or unknown)</span><span><i style="background:var(--bad)"></i>Poor (under 0.5)</span></div>
-      <p class="note">The line joins the start of each road segment, so it stops just short of the destination.</p>
-      <h2>Checkpoints</h2><ul id="cps"></ul>
-      <h2>Risks</h2><ul id="risks"></ul>
+      <p class="note" id="t_rest">Rest and night stops are not included.</p>
+      <div class="key"><span><i style="background:var(--good)"></i><span id="t_good">Good road (0.75 and up)</span></span><span><i style="background:var(--mid)"></i><span id="t_fair">Fair (0.5 to 0.75, or unknown)</span></span><span><i style="background:var(--bad)"></i><span id="t_poor">Poor (under 0.5)</span></span></div>
+      <p class="note" id="t_line">The line joins the start of each road segment, so it stops just short of the destination.</p>
+      <h2 id="t_borders">Borders</h2><ul id="cps"></ul>
+      <h2 id="t_risks">Risks</h2><ul id="risks"></ul>
+      <h2 id="t_others">Other routes</h2><ul id="alts"></ul>
     </div>
   </aside>
   <div id="map" role="region" aria-label="Route map"></div>
@@ -80,6 +84,56 @@ ul{margin:0;padding-left:18px;font-size:14px}
   // The API key is typed in and kept only in memory for this tab; it is never stored.
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const TEXT = {
+    en: {
+      title: 'Njia route map', intro: 'Plan a freight route across Tanzania, Kenya and Uganda and see it on the map.',
+      from: 'From', to: 'To', departure: 'Departure', truck: 'Truck', semi: 'Semi', rigid: 'Rigid', tanker: 'Tanker',
+      language: 'Language', key: 'API key', go: 'Find route', going: 'Finding route…', looking: 'Looking up places and the route…',
+      rest: 'Rest and night stops are not included.',
+      good: 'Good road (0.75 and up)', fair: 'Fair (0.5 to 0.75, or unknown)', poor: 'Poor (under 0.5)',
+      line: 'The line joins the start of each road segment, so it stops just short of the destination.',
+      borders: 'Borders', risks: 'Risks', others: 'Other routes',
+      distance: 'Distance', driving: 'Driving time', waits: 'Border waits', total: 'Total time', fuel: 'Fuel', cost: 'Fuel cost',
+      start: 'Start', end: 'End', min: 'min', hour: 'h', unknownWait: 'wait not known', plusUnknown: 'plus unknown',
+      wait: h => `about ${h} h wait`, notCrossed: 'at the border, not crossed on this trip',
+      noBorders: 'None on this route', noRisks: 'None flagged for this month', noOthers: 'None found',
+      season: (n, l) => `${n}: ${l} seasonal risk.`,
+      level: {low: 'low', moderate: 'moderate', high: 'high', critical: 'critical'},
+      type: {flood_zone: 'flood zone', poor_road: 'poor road', weighbridge: 'weighbridge', seasonal_closure: 'seasonal closure'},
+      noMap: 'The map library did not load, so routes show as figures only. Check internet access.',
+      badKey: 'That API key was not accepted.', spentKey: 'This key has used its requests for today.',
+      down: 'A service Njia depends on is down. Try again shortly.', failed: s => `Request failed (${s}).`,
+      keyChars: 'That API key has characters that can\'t be sent. Check it and try again.',
+      offline: 'Could not reach the Njia API. Is it running?', unreadable: 'The API sent back an answer this page could not read.',
+    },
+    sw: {
+      title: 'Ramani ya njia ya Njia', intro: 'Panga safari ya mzigo Tanzania, Kenya na Uganda na uione kwenye ramani.',
+      from: 'Kutoka', to: 'Kwenda', departure: 'Tarehe ya kuondoka', truck: 'Lori', semi: 'Semi-trela', rigid: 'Lori la kawaida', tanker: 'Lori la tangi',
+      language: 'Lugha', key: 'Ufunguo wa API', go: 'Tafuta njia', going: 'Inatafuta njia…', looking: 'Inatafuta maeneo na njia…',
+      rest: 'Muda wa kupumzika na kulala haujajumuishwa.',
+      good: 'Barabara nzuri (0.75 na zaidi)', fair: 'Ya wastani (0.5 hadi 0.75, au haijulikani)', poor: 'Mbaya (chini ya 0.5)',
+      line: 'Mstari unaunganisha mwanzo wa kila kipande cha barabara, hivyo unaishia karibu kidogo na mwisho wa safari.',
+      borders: 'Mipaka', risks: 'Hatari', others: 'Njia nyingine',
+      distance: 'Umbali', driving: 'Muda wa kuendesha', waits: 'Kusubiri mipakani', total: 'Jumla ya muda', fuel: 'Mafuta', cost: 'Gharama ya mafuta',
+      start: 'Mwanzo', end: 'Mwisho', min: 'dakika', hour: 'saa', unknownWait: 'muda wa kusubiri haujulikani', plusUnknown: 'na muda usiojulikana',
+      wait: h => `kusubiri takriban saa ${h}`, notCrossed: 'mpakani, safari hii haivuki',
+      noBorders: 'Hakuna kwenye njia hii', noRisks: 'Hakuna iliyoripotiwa kwa mwezi huu', noOthers: 'Hakuna iliyopatikana',
+      season: (n, l) => `${n}: hatari ya msimu ni ${l}.`,
+      level: {low: 'ndogo', moderate: 'ya wastani', high: 'kubwa', critical: 'kubwa sana'},
+      type: {flood_zone: 'eneo la mafuriko', poor_road: 'barabara mbaya', weighbridge: 'mizani', seasonal_closure: 'hufungwa kwa msimu'},
+      noMap: 'Ramani haikupakia, hivyo njia zitaonekana kwa takwimu tu. Angalia intaneti.',
+      badKey: 'Ufunguo huo wa API haukukubaliwa.', spentKey: 'Ufunguo huu umemaliza maombi yake ya leo.',
+      down: 'Huduma ambayo Njia inaitegemea haipatikani. Jaribu tena baada ya muda mfupi.', failed: s => `Ombi limeshindikana (${s}).`,
+      keyChars: 'Ufunguo huo una herufi zisizoweza kutumwa. Uangalie kisha ujaribu tena.',
+      offline: 'Imeshindikana kuifikia API ya Njia. Je, inafanya kazi?', unreadable: 'API imetuma jibu ambalo ukurasa huu haukuweza kulisoma.',
+      field: {origin: 'Kutoka', destination: 'Kwenda', departure_date: 'Tarehe ya kuondoka'},
+      invalid: {
+        string_too_short: 'Andika jina la mahali, angalau herufi 2.', string_too_long: 'Jina la mahali ni refu mno. Tumia herufi 200 au pungufu.',
+        same_place: 'Mahali pa kuanzia na pa kufika lazima pawe tofauti.', date_from_datetime_parsing: 'Tarehe si sahihi.', other: 'Taarifa hii si sahihi.',
+      },
+    },
+  };
+  let t = TEXT.en;
   const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   $('departure_date').value = today.toISOString().slice(0, 10);
 
@@ -93,9 +147,22 @@ ul{margin:0;padding-left:18px;font-size:14px}
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
   } else {
-    show('err', 'The map library did not load, so routes show as figures only. Check internet access.');
+    show('err', t.noMap);
   }
   const clearMap = () => { if (layer) layer.clearLayers(); };
+
+  const STATIC = ['title', 'intro', 'from', 'to', 'departure', 'truck', 'semi', 'rigid', 'tanker', 'language', 'key',
+    'rest', 'good', 'fair', 'poor', 'line', 'borders', 'risks', 'others'];
+  // A result already on screen is in the other language, so it is cleared.
+  function setLanguage(lang) {
+    t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    for (const k of STATIC) $('t_' + k).textContent = t[k];
+    $('go').textContent = t.go;
+    $('out').style.display = 'none'; clearMap(); show('', '');
+  }
+  $('language').addEventListener('change', () => setLanguage($('language').value));
 
   // Same thresholds as the key under the figures.
   const band = q => q >= 0.75 ? '#00a05a' : q >= 0.5 ? '#ffb400' : '#e6261f';
@@ -118,33 +185,54 @@ ul{margin:0;padding-left:18px;font-size:14px}
     }
     flush();
     const s = wps[0], e = wps[wps.length - 1];
-    L.circleMarker([s.lat, s.lng], {radius: 8, color: '#fff', weight: 2, fillColor: '#0a5cff', fillOpacity: 1}).bindTooltip('Start').addTo(layer);
-    L.circleMarker([e.lat, e.lng], {radius: 8, color: '#fff', weight: 2, fillColor: '#111418', fillOpacity: 1}).bindTooltip('End').addTo(layer);
+    L.circleMarker([s.lat, s.lng], {radius: 8, color: '#fff', weight: 2, fillColor: '#0a5cff', fillOpacity: 1}).bindTooltip(t.start).addTo(layer);
+    L.circleMarker([e.lat, e.lng], {radius: 8, color: '#fff', weight: 2, fillColor: '#111418', fillOpacity: 1}).bindTooltip(t.end).addTo(layer);
     map.fitBounds(wps.map(w => [w.lat, w.lng]), {padding: [30, 30]});
   }
 
+  const hours = h => h < 1 ? `${Math.max(1, Math.round(h * 60))} ${t.min}` : `${h} ${t.hour}`;
+  const range = (a, b) => a >= 1 ? `${a}–${b} ${t.hour}` : hours(a) === hours(b) ? hours(a) : `${hours(a)} – ${hours(b)}`;
+  const wait = c => c.avg_wait_hours == null ? t.unknownWait : t.wait(c.avg_wait_hours);
+  function waits(e) {
+    if (!e.border_waits_unknown) return e.border_wait_hours ? hours(e.border_wait_hours) : `0 ${t.hour}`;
+    return e.border_wait_hours ? `${hours(e.border_wait_hours)} ${t.plusUnknown}` : t.unknownWait;
+  }
+  const total = e => range(e.total_hours_min, e.total_hours_max) + (e.border_waits_unknown ? ` ${t.plusUnknown}` : '');
+
   function render(d) {
     clearMap();
+    if (layer) for (const a of d.alternatives) {
+      L.polyline(a.waypoints.map(w => [w.lat, w.lng]), {color: '#7a8594', weight: 4, opacity: .7}).addTo(layer);
+    }
     drawRoute(d.route.waypoints);
     if (layer) for (const c of d.checkpoints) {
       L.circleMarker([c.lat, c.lng], {radius: 7, color: '#111418', weight: 2, fillColor: '#ffb400', fillOpacity: 1})
-        .bindTooltip(`${esc(c.name)}: about ${esc(c.avg_wait_hours)} h wait`).addTo(layer);
+        .bindTooltip(`${esc(c.name)}: ${esc(c.crossed ? wait(c) : t.notCrossed)}`).addTo(layer);
     }
     const e = d.estimates;
+    $('places').innerHTML = [[t.from, d.origin], [t.to, d.destination]].map(([l, p]) =>
+      `<li>${esc(l)}: <b>${esc(p.name)}</b>${p.notice ? ` <span class="n">${esc(p.notice)}</span>` : ''}</li>`).join('');
     $('figs').innerHTML = [
-      [`${d.route.distance_km.toLocaleString()} km`, 'Distance'],
-      [`${e.transit_hours_min}–${e.transit_hours_max} h`, 'Driving time'],
-      [`${Math.round(e.fuel_litres).toLocaleString()} L`, 'Fuel'],
-      [`${Math.round(e.fuel_cost_tzs).toLocaleString()} TZS`, 'Fuel cost'],
+      [`${d.route.distance_km.toLocaleString()} km`, t.distance],
+      [range(e.transit_hours_min, e.transit_hours_max), t.driving],
+      [waits(e), t.waits],
+      [total(e), t.total],
+      [`${Math.round(e.fuel_litres).toLocaleString()} L`, t.fuel],
+      [`${Math.round(e.fuel_cost_tzs).toLocaleString()} TZS`, t.cost],
     ].map(([v, l]) => `<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
     $('cps').innerHTML = d.checkpoints.length
-      ? d.checkpoints.map(c => `<li>${esc(c.name)}, about ${esc(c.avg_wait_hours)} h wait</li>`).join('')
-      : '<li>None on this route</li>';
+      ? d.checkpoints.map(c => `<li>${esc(c.name)}, ${esc(wait(c))}${c.crossed ? '' : ` (${esc(t.notCrossed)})`}</li>`).join('')
+      : `<li>${esc(t.noBorders)}</li>`;
     $('risks').innerHTML = d.risks.length
-      ? d.risks.map(r => `<li>${esc(r.segment)}: ${esc(r.type.replaceAll('_', ' '))}, ${esc(r.severity)}</li>`).join('')
-      : '<li>None flagged for this month</li>';
+      ? d.risks.map(r => `<li>${esc(r.segment)}: ${esc(t.type[r.type] ?? r.type)}, ${esc(t.level[r.severity] ?? r.severity)}</li>`).join('')
+      : `<li>${esc(t.noRisks)}</li>`;
+    $('alts').innerHTML = d.alternatives.length
+      ? d.alternatives.map(a => `<li>${esc(a.distance_km.toLocaleString())} km, ${esc(total(a.estimates))}${
+          a.checkpoints.length ? `: ${esc(a.checkpoints.map(c => c.name).join(', '))}` : ''}</li>`).join('')
+      : `<li>${esc(t.noOthers)}</li>`;
     $('out').style.display = 'block';
-    show('info', `${d.season.name}: ${d.season.risk_level} seasonal risk.`);
+    const season = t.season(d.season.name, t.level[d.season.risk_level]);
+    show(d.season.warning ? 'warn' : 'info', d.season.warning ? `${season} ${d.season.warning}` : season);
     if (map && window.matchMedia('(max-width: 760px)').matches) $('map').scrollIntoView({behavior: 'smooth'});
   }
 
@@ -152,24 +240,29 @@ ul{margin:0;padding-left:18px;font-size:14px}
   // validation errors.
   function errorText(status, body) {
     const d = body && body.detail;
-    const field = x => { const f = Array.isArray(x.loc) ? x.loc.at(-1) : null; return f && f !== 'body' ? `${String(f).replaceAll('_', ' ')}: ` : ''; };
-    const text = Array.isArray(d) ? d.map(x => field(x) + (x.msg ?? '')).filter(Boolean).join('. ') : d;
-    if (status === 401) return text || 'That API key was not accepted.';
-    if (status === 429) return text || 'This key has used its requests for today.';
-    if (status === 503) return text || 'A service Njia depends on is down. Try again shortly.';
-    return text || `Request failed (${status}).`;
+    const name = x => { const f = Array.isArray(x.loc) ? x.loc.at(-1) : null; return f && f !== 'body' ? f : null; };
+    const field = x => { const f = name(x); return f ? `${t.field?.[f] ?? String(f).replaceAll('_', ' ')}: ` : ''; };
+    const text = Array.isArray(d)
+      ? d.map(x => field(x) + (t.invalid ? t.invalid[x.type] ?? t.invalid.other : x.msg ?? '')).filter(Boolean).join(t.invalid ? ' ' : '. ')
+      : d;
+    // The key is checked before the language is read, so those two answers are always English.
+    const own = t !== TEXT.en;
+    if (status === 401) return (!own && text) || t.badKey;
+    if (status === 429) return (!own && text) || t.spentKey;
+    if (status === 503) return text || t.down;
+    return text || t.failed(status);
   }
 
   $('f').addEventListener('submit', async ev => {
     ev.preventDefault();
-    const go = $('go'); go.disabled = true; go.textContent = 'Finding route…';
-    $('out').style.display = 'none'; show('info', 'Looking up places and the route…');
+    const go = $('go'); $('language').disabled = true; go.disabled = true; go.textContent = t.going;
+    $('out').style.display = 'none'; show('info', t.looking);
     const body = {
       origin: $('origin').value, destination: $('destination').value,
       departure_date: $('departure_date').value, truck_class: $('truck_class').value,
-      language: $('language').value,
+      language: $('language').value, alternatives: 2,
     };
-    const done = () => { go.disabled = false; go.textContent = 'Find route'; };
+    const done = () => { $('language').disabled = false; go.disabled = false; go.textContent = t.go; };
     let r;
     try {
       r = await fetch('/v1/route', {
@@ -181,18 +274,17 @@ ul{margin:0;padding-left:18px;font-size:14px}
       // fetch also throws here for a key with characters a header can't carry
       clearMap(); done();
       show('err', err instanceof TypeError && /header/i.test(err.message)
-        ? 'That API key has characters that can\'t be sent. Check it and try again.'
-        : 'Could not reach the Njia API. Is it running?');
+        ? t.keyChars : t.offline);
       return;
     }
     let data = null; try { data = await r.json(); } catch {}
     done();
     if (!r.ok) { clearMap(); show('err', errorText(r.status, data)); return; }
     if (!data || !data.route || !Array.isArray(data.route.waypoints) || !data.route.waypoints.length) {
-      clearMap(); show('err', 'The API sent back an answer this page could not read.'); return;
+      clearMap(); show('err', t.unreadable); return;
     }
     try { render(data); }
-    catch (err) { console.error(err); clearMap(); show('err', 'The API sent back an answer this page could not read.'); }
+    catch (err) { console.error(err); clearMap(); show('err', t.unreadable); }
   });
 }
 </script>

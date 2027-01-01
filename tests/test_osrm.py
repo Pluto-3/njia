@@ -42,13 +42,13 @@ def answer(monkeypatch, handler):
 
 
 async def find():
-    return await routing.find_edges(None, 39.0, -6.0, 39.0, -6.003)
+    return await routing.find_routes(None, 39.0, -6.0, 39.0, -6.003)
 
 
 @pytest.mark.asyncio
 async def test_route_carries_names_quality_and_length(monkeypatch):
     answer(monkeypatch, lambda r: httpx.Response(200, json=body()))
-    edges = await find()
+    (edges,) = await find()
     assert [e["name"] for e in edges] == ["Morogoro Road", "Morogoro Road", "T1"]
     assert [e["name_sw"] for e in edges] == ["Barabara ya Morogoro", "Barabara ya Morogoro", None]
     assert [round(e["quality"], 2) for e in edges] == [1.0, 1.0, 0.5]
@@ -78,7 +78,7 @@ def too_slow(request):
 )
 async def test_broken_engine_falls_back_to_pgrouting(monkeypatch, handler):
     answer(monkeypatch, handler)
-    assert await find() == [{"engine": "pgrouting"}]
+    assert await find() == [[{"engine": "pgrouting"}]]
 
 
 @pytest.mark.asyncio
@@ -110,5 +110,19 @@ async def test_switch_off_never_calls_osrm(monkeypatch):
     async def fail(*points):
         raise AssertionError("OSRM was called")
 
-    monkeypatch.setattr(osrm, "route", fail)
-    assert await find() == [{"engine": "pgrouting"}]
+    monkeypatch.setattr(osrm, "routes", fail)
+    assert await find() == [[{"engine": "pgrouting"}]]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("wanted,expected", [(0, 1), (1, 2), (3, 3)])
+async def test_alternatives_are_asked_for_and_never_more_than_wanted(monkeypatch, wanted, expected):
+    asked = []
+
+    def three(request):
+        asked.append(request.url.params["alternatives"])
+        return httpx.Response(200, json=body(routes=body()["routes"] * 3))
+
+    answer(monkeypatch, three)
+    found = await routing.find_routes(None, 39.0, -6.0, 39.0, -6.003, wanted)
+    assert len(found) == expected and asked == [str(wanted) if wanted else "false"]
